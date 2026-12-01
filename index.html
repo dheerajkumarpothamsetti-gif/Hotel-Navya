@@ -316,12 +316,12 @@ function sheetHtml(){const d=sheetData();
  <table class="xs"><thead><tr>${HEAD.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${sheetRows(d).map(r=>`<tr>${r.map((c,i)=>`<td class="${num.has(i)?'n':''}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody>
  <tfoot><tr><td colspan="7">Total</td><td class="n">${d.guests}</td><td colspan="2"></td><td class="n">${d.total}</td><td class="n">${d.paid}</td><td class="n">${Math.max(0,d.total-d.paid)}</td><td></td></tr></tfoot></table>
  <p class="xt" style="font-size:13px">Kitchen totals (members per dish)</p>
- <table class="xs" style="width:auto;min-width:50%"><thead><tr><th>Section</th><th>Dish</th><th>Total members</th><th>Orders</th></tr></thead><tbody>${d.dishes.map(x=>`<tr><td>${esc(x.sec)}</td><td>${esc(x.n)}</td><td class="n">${x.tot}</td><td>${x.parts.join(' + ')}</td></tr>`).join('')}</tbody></table>`}
+ <table class="xs" style="width:auto;min-width:50%"><thead><tr><th>Section</th><th>Dish</th><th>Total members</th></tr></thead><tbody>${d.dishes.map(x=>`<tr><td>${esc(x.sec)}</td><td>${esc(x.n)}</td><td class="n">${x.tot}</td></tr>`).join('')}</tbody></table>`}
 function openSheet(){$('sheetbox').innerHTML=sheetHtml();$('sheetd').showModal()}
 function printSheet(){$('psheet').innerHTML=sheetHtml();document.body.classList.add('ps');const done=()=>document.body.classList.remove('ps');window.addEventListener('afterprint',done,{once:true});setTimeout(()=>{window.print();setTimeout(done,1500)},50)}
 function downloadExcel(){const d=sheetData();
  const q=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
- const rows=[['Hotel Navya & Catering - Order summary'],[fd(selDate)+' - '+d.l.length+' orders - '+d.guests+' guests'],[],HEAD,...sheetRows(d),['Total','','','','','','',d.guests,'','',d.total,d.paid,Math.max(0,d.total-d.paid),''],[],['Kitchen totals (members per dish)'],['Section','Dish','Total members','Orders'],...d.dishes.map(x=>[x.sec,x.n,x.tot,x.parts.join(' + ')])];
+ const rows=[['Hotel Navya & Catering - Order summary'],[fd(selDate)+' - '+d.l.length+' orders - '+d.guests+' guests'],[],HEAD,...sheetRows(d),['Total','','','','','','',d.guests,'','',d.total,d.paid,Math.max(0,d.total-d.paid),''],[],['Kitchen totals (members per dish)'],['Section','Dish','Total members'],...d.dishes.map(x=>[x.sec,x.n,x.tot])];
  const csv='﻿'+rows.map(r=>r.map(q).join(',')).join('\r\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='Navya-Orders-'+selDate+'.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('Excel file downloaded')}
 function inView(o){return o.date===selDate}
@@ -353,7 +353,7 @@ function agg(list){
  $('aggsub').textContent=`${fd(selDate)} · ${list.length} orders · ${list.reduce((s,o)=>s+o.guests,0)} guests`;
  const names=Object.keys(m);$('kd').textContent=names.length+' dishes';$('pr').innerHTML='<h3>Dispatch checklist</h3>'+list.map(o=>`<p><b>${esc(o.id)} ${esc(o.name)}</b> · ${o.guests} guests · ${fd(o.date)} ${ft(o.time)}<br>${o.items.map(i=>esc(i.n)).join(' • ')}<br>${esc(o.venue||'')} ${esc(o.notes||'')}</p>`).join('');
  if(!names.length){$('agg').innerHTML='<div class="empty">Nothing to prepare.</div>';return}
- $('agg').innerHTML=SECS.map(s=>{const it=names.filter(n=>m[n].sec===s);return it.length?`<h3>${esc(s)}</h3>`+it.map(n=>`<div class="dish"><label style="margin:0;text-transform:none;font-size:14px;color:inherit"><input type="checkbox" style="width:auto"> ${esc(n)}${m[n].parts.length>1?` <span class="mut">(${m[n].parts.join(' + ')})</span>`:''}</label><span class="num">${m[n].tot}</span></div>`).join(''):''}).join('');
+ $('agg').innerHTML=SECS.map(s=>{const it=names.filter(n=>m[n].sec===s);return it.length?`<h3>${esc(s)}</h3>`+it.map(n=>`<div class="dish"><label style="margin:0;text-transform:none;font-size:14px;color:inherit"><input type="checkbox" style="width:auto"> ${esc(n)}</label><span class="num">${m[n].tot}</span></div>`).join(''):''}).join('');
 }
 
 /* orders */
