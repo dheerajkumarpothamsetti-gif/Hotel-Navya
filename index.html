@@ -623,10 +623,12 @@ const rcptDoc=(inner,paper)=>`<!doctype html><html><head><meta charset="utf-8"><
 window.addEventListener('beforeprint',()=>{if($('rcd').open&&rcur){$('rcpt').innerHTML=rcptHtml(rcur);document.body.classList.add('pt')}});
 window.addEventListener('afterprint',()=>document.body.classList.remove('pt'));
 function printBill(b){if(!b)return;
- const html=rcptDoc(rcptHtml(b),DC.paper),f=document.createElement('iframe');
- f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0';
- f.onload=()=>{setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){toast('Could not open the print screen. Try the Print button in the bill view.')}setTimeout(()=>f.remove(),120000)},250)};
- f.srcdoc=html;document.body.appendChild(f)}
+ /* print the page itself with only the receipt visible: the only method iPhone Safari honours (it ignores iframe printing) */
+ $('rcpt').innerHTML=rcptHtml(b);document.body.classList.add('pt');
+ const done=()=>{document.body.classList.remove('pt');document.removeEventListener('pointerdown',later,true)};
+ const t0=Date.now(),later=()=>{if(Date.now()-t0>1500)done()};
+ window.addEventListener('afterprint',done,{once:true});document.addEventListener('pointerdown',later,true);
+ setTimeout(()=>{try{window.print()}catch(e){done();toast('Could not open the print screen on this device.')}},150)}
 function viewBill(id){const b=S.bills.find(x=>x.id===id);if(!b)return;rcur=b;$('rcd-b').innerHTML=rcptHtml(b);$('rcd').showModal()}
 function delBill(id){if(bpend!==id){bpend=id;const b=event.target;b.textContent='Tap again to delete';setTimeout(()=>{bpend='';rblist()},3000);return}bpend='';S.bills=S.bills.filter(b=>b.id!==id);S.tx=S.tx.filter(t=>t.billId!==id);save();rblist();toast('Bill deleted')}
 function rblist(){const d=$('bdate').value||day(0),l=S.bills.filter(b=>b.date===d).sort((a,b)=>b.time.localeCompare(a.time));
