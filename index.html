@@ -57,7 +57,14 @@ button:disabled{opacity:.5;cursor:default}
 .xt{font-size:15px;font-weight:700;margin:0 0 2px}.xsub{color:#555;margin:0 0 8px;font-size:12px}
 #psheet{display:none}
 #sheetd{width:min(1100px,96vw)}#sheetbox{overflow:auto;max-height:68vh;color:#000;background:#fff}
-@page{size:A4 landscape;margin:10mm}
+@page{size:A4 landscape;margin:10mm}@page prep{size:A4 portrait;margin:10mm}
+.pp{page:prep;font-size:13px;color:#000}.ph{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #000;padding-bottom:6px;margin-bottom:10px}
+.pt1{font-size:13px;letter-spacing:.3px;font-weight:600}.pt2{font-size:26px;font-weight:800;line-height:1.1}.pt3{text-align:right;font-size:14px;line-height:1.35}.pt3 b{font-size:20px}
+.psec{font-size:15px;margin:14px 0 6px;padding:3px 8px;background:#000;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pcols{columns:2;column-gap:22px}.pcol{break-inside:avoid;margin-bottom:10px}.pcol h4{margin:0 0 3px;font-size:14px;border-bottom:1.5px solid #000}
+.pdish{display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px dotted #888;font-size:14px}.pdish .pn{flex:1}.pdish .pq{font:800 19px system-ui,Arial,sans-serif;min-width:48px;text-align:right}
+.bx{width:15px;height:15px;border:2px solid #000;border-radius:2px;flex:none}
+.pord td,.pord th{font-size:12px}.pord tr{break-inside:avoid}.pord td.pt{white-space:nowrap}
 @media print{body.ps main,body.ps header,body.ps nav,body.ps dialog,body.ps #toasts{display:none!important}body.ps #psheet{display:block;color:#000;background:#fff}body.ps{padding:0;background:#fff}}
 .bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:8px}
 .bgrid button{text-align:left;padding:10px;display:flex;flex-direction:column;gap:2px;min-height:58px}
@@ -246,7 +253,7 @@ dialog,dialog.full{border-top:3px solid var(--gold)}
 
 <dialog id="ld"><h2 id="ldt"></h2><div id="ldb"></div><div class="row" style="margin-top:10px;justify-content:flex-end"><button onclick="ld.close()">Close</button></div></dialog>
 
-<dialog id="sheetd"><div class="row" style="align-items:center"><h2 style="margin:0">Order summary sheet</h2><span><button class="pri sm" onclick="printSheet()">Download PDF</button> <button class="sm" onclick="downloadExcel()">Download Excel</button> <button class="sm" onclick="$('sheetd').close()">Close</button></span></div><p class="mut" style="margin:6px 0 10px">PDF: in the print window choose "Save as PDF". Excel: opens in Excel or Google Sheets.</p><div id="sheetbox"></div></dialog>
+<dialog id="sheetd"><div class="row" style="align-items:center"><h2 style="margin:0">Prep sheet</h2><span><button class="pri sm" onclick="printSheet()">Print / PDF</button> <button class="sm" onclick="downloadExcel()">Download Excel</button> <button class="sm" onclick="$('sheetd').close()">Close</button></span></div><div class="row" style="margin:8px 0"><button id="shm-prep" class="sm pri" onclick="setShMode('prep')">Kitchen prep sheet</button><button id="shm-full" class="sm" onclick="setShMode('full')">Full order sheet (with money)</button></div><p class="mut" style="margin:6px 0 10px">PDF: in the print window choose "Save as PDF". Excel: opens in Excel or Google Sheets.</p><div id="sheetbox"></div></dialog>
 <div id="psheet"></div>
 <div id="rcpt"></div>
 <dialog id="rcd"><div id="rcd-b" style="background:#fff;padding:10px;border:1px solid var(--line);border-radius:8px;display:flex;justify-content:center;overflow:auto;max-height:62vh"></div><div class="row" style="margin-top:10px;justify-content:flex-end"><button onclick="$('rcd').close()">Close</button><button class="pri" onclick="printBill(rcur)">Print</button></div></dialog>
@@ -308,7 +315,7 @@ function sheetData(){
  return{l,dishes,guests:l.reduce((s,o)=>s+o.guests,0),total:l.reduce((s,o)=>s+o.total,0),paid:l.reduce((s,o)=>s+o.paid,0)}}
 const HEAD=['#','Time','Customer','Cell','Area','Venue','Meal','Guests','Items','Extras','Total ₹','Paid ₹','Due ₹','Notes'];
 function sheetRows(d){return d.l.map((o,i)=>[i+1,ft(o.time),o.name,o.phone,o.area||'',o.venue||'',o.slot,o.guests,o.items.map(x=>x.n).join(', '),exPlain(o),o.total,o.paid,Math.max(0,o.total-o.paid),o.notes||''])}
-function sheetHtml(){const d=sheetData();
+function fullHtml(){const d=sheetData();
  const t=`Hotel Navya & Catering – Order summary`,sub=`${fd(selDate)} · ${d.l.length} orders · ${d.guests} guests`;
  if(!d.l.length)return`<p class="xt">${esc(t)}</p><p class="xsub">${esc(sub)}</p><p>No orders on this date.</p>`;
  const num=new Set([0,7,10,11,12]);
@@ -317,7 +324,22 @@ function sheetHtml(){const d=sheetData();
  <tfoot><tr><td colspan="7">Total</td><td class="n">${d.guests}</td><td colspan="2"></td><td class="n">${d.total}</td><td class="n">${d.paid}</td><td class="n">${Math.max(0,d.total-d.paid)}</td><td></td></tr></tfoot></table>
  <p class="xt" style="font-size:13px">Kitchen totals (members per dish)</p>
  <table class="xs" style="width:auto;min-width:50%"><thead><tr><th>Section</th><th>Dish</th><th>Total members</th></tr></thead><tbody>${d.dishes.map(x=>`<tr><td>${esc(x.sec)}</td><td>${esc(x.n)}</td><td class="n">${x.tot}</td></tr>`).join('')}</tbody></table>`}
-function openSheet(){$('sheetbox').innerHTML=sheetHtml();$('sheetd').showModal()}
+let shMode='prep';
+function menuLabel(o){const n=o.items.map(x=>x.n),eq=a=>a.length===n.length&&a.every(x=>n.includes(x));
+ for(const[l,a]of[['Normal veg',P1],['Whole veg',P4],['Non-veg',P2],['Tiffin',P3]])if(eq(a))return`<b>${l}</b>`;
+ return n.map(esc).join(', ')}
+function prepHtml(){const d=sheetData(),sub=`${d.l.length} orders · ${d.guests} guests`;
+ const head=`<div class="pp"><div class="ph"><div><div class="pt1">Kitchen prep sheet</div><div class="pt2">${esc(fd(selDate))}</div></div><div class="pt3"><b>${d.l.length}</b> orders<br><b>${d.guests}</b> guests</div></div>`;
+ if(!d.l.length)return head+`<p>No orders on this date.</p></div>`;
+ const secs=[...new Set(d.dishes.map(x=>x.sec))];
+ const cook=secs.map(s=>`<div class="pcol"><h4>${esc(s)}</h4>${d.dishes.filter(x=>x.sec===s).map(x=>`<div class="pdish"><span class="bx"></span><span class="pn">${esc(x.n)}</span><span class="pq">${x.tot}</span></div>`).join('')}</div>`).join('');
+ const rows=d.l.map((o,i)=>{const e=exOf(o),ex=exParts(e).join(', '),tr=e.tr==='deliver'?'<b>Deliver</b>':e.tr==='pickup'?'Pickup':'';
+  return`<tr><td class="n">${i+1}</td><td class="pt"><b>${esc(ft(o.time))}</b></td><td><b>${esc(o.name)}</b><br>${esc(o.phone)}</td><td>${esc([o.venue,o.area].filter(Boolean).join(', '))}</td><td class="n"><b>${o.guests}</b></td><td>${menuLabel(o)}</td><td>${esc(ex)}${ex&&tr?'<br>':''}${tr}${o.notes?`<br><i>${esc(o.notes)}</i>`:''}</td></tr>`}).join('');
+ return head+`<h3 class="psec">What to cook (total quantity)</h3><div class="pcols">${cook||'<p>Nothing to prepare.</p>'}</div>
+ <h3 class="psec">Orders by time</h3><table class="xs pord"><thead><tr><th>#</th><th>Time</th><th>Customer</th><th>Venue</th><th>Guests</th><th>Menu</th><th>Extras &amp; notes</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td colspan="4">Total</td><td class="n">${d.guests}</td><td colspan="2"></td></tr></tfoot></table></div>`}
+const sheetHtml=()=>shMode==='prep'?prepHtml():fullHtml();
+function setShMode(m){shMode=m;$('sheetbox').innerHTML=sheetHtml();$('shm-prep').classList.toggle('pri',m==='prep');$('shm-full').classList.toggle('pri',m==='full')}
+function openSheet(){setShMode(shMode);$('sheetd').showModal()}
 function printSheet(){$('psheet').innerHTML=sheetHtml();document.body.classList.add('ps');const done=()=>document.body.classList.remove('ps');window.addEventListener('afterprint',done,{once:true});setTimeout(()=>{window.print();setTimeout(done,1500)},50)}
 function downloadExcel(){const d=sheetData();
  const q=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
