@@ -734,8 +734,10 @@ function useLocal(){try{localStorage.removeItem('navya_sb');localStorage.removeI
 function cp(){const done=()=>toast('Script copied'),fb=()=>{const t=$('sql');t.select();try{document.execCommand('copy')?done():toast('Select the text and copy it')}catch(e){toast('Select the text and copy it')}};
  navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(SQL).then(done,fb):fb()}
 /* Cloud sync (Supabase): per-record, last writer wins. Each row = {key, data jsonb}. */
-const SB_URL='https://bskojwbknbyijbvsiyvz.supabase.co',SB_KEY='sb_publishable_DF31iAn8oueREcExJdWSZA_757XCKev';   /* optional: paste your project URL and anon key here before deploying */
+const SB_URL='https://eymfshvavnfzajmurgtq.supabase.co',SB_KEY='sb_publishable_ptM_5Kbq7glgfRiCsXbLnw_PzrCwsZr';   /* optional: paste your project URL and anon key here before deploying */
 let sb=null,online=false,tm=null,chans=[],fl=Promise.resolve(),snap=null;
+/* a new database project: forget the old connection settings and sync memory (the data on this phone is kept) */
+try{if(localStorage.getItem('navya_proj')!==SB_URL){localStorage.removeItem('navya_sb');localStorage.removeItem('navya_snap');localStorage.setItem('navya_proj',SB_URL)}}catch(e){}
 try{snap=JSON.parse(localStorage.getItem('navya_snap'))}catch(e){}
 const TB={navya_orders:'id',navya_customers:'phone',navya_tx:'id',navya_settings:'key',navya_bills:'id'};
 let lastErr='';
@@ -798,7 +800,7 @@ async function pull(){
  /* Merge, never overwrite: whatever was saved on this phone and is not in the cloud yet must survive the refresh. */
  const L=localRows(),s0=snap||{};
  const merge=t=>{const cloud=R[t],loc=L[t],old=s0[t]||{},M={};
-  if(fresh)return cloud;
+  if(fresh){const F={...cloud};for(const id in loc)if(!(id in F))F[id]=loc[id];return F}   /* new phone: take the cloud, and also keep and upload anything only this phone has */
   for(const id in cloud){const l=loc[id];
    if(l===undefined){if(old[id]===undefined)M[id]=cloud[id]}            /* new from another phone; if it was known here, it was deleted here */
    else if(old[id]!==undefined&&sh(l)!==old[id])M[id]=l;                /* edited here since the last sync */
