@@ -178,7 +178,7 @@ dialog,dialog.full{border-top:3px solid var(--gold)}
 </div>
  <div id="v-bill" class="hide">
   <div class="tabs noprint"><button data-b="new" onclick="bt='new';rbill()">New bill</button><button data-b="list" onclick="bt='list';rbill()">Bills</button></div>
-  <div id="bnew"><div id="bwarn" class="mut" style="margin-bottom:8px"></div><input id="bq" type="search" placeholder="Search item" oninput="rbnew()" autocomplete="off" style="margin-bottom:8px"><div class="tabs" id="bcats"></div><div id="bitems" class="bgrid"></div></div>
+  <div id="bnew"><div id="bwarn" class="mut" style="margin-bottom:8px"></div><div class="tabs" id="bgrp"></div><input id="bq" type="search" placeholder="Search item" oninput="rbnew()" autocomplete="off" style="margin-bottom:8px"><div class="tabs" id="bcats"></div><div id="bitems" class="bgrid"></div></div>
   <div id="blist" class="hide"><div class="card"><label style="margin-top:0">Date</label><input type="date" id="bdate" onchange="rbill()" style="width:auto"><div id="bsum" style="margin-top:8px"></div></div><div id="bbills"></div></div>
  </div>
 <div id="v-set" class="hide"><div id="setpage"></div></div>
@@ -535,13 +535,13 @@ if(migrateData())keepLocal();
 let dr=null,setKey='P1',setMode='p',ecat='',edraft=[],isNew=false,delArm=false;
 /* ---------- Dining billing ---------- */
 const DCD={biz:'Hotel Navya & Catering',addr:'',phone:'',gstin:'',gstOn:false,gstRate:5,paper:'80',footer:'Thank you! Visit again'};
-const DVER=4;
-const DM0=()=>({"cats": [{"name": "Dosas", "items": [{"n": "Plain Dosa", "p": 30}, {"n": "Podi Dosa", "p": 40}, {"n": "Ghee Dosa", "p": 40}, {"n": "Kaaram Dosa", "p": 40}, {"n": "Onion Dosa", "p": 50}, {"n": "Masala Dosa", "p": 50}, {"n": "Egg Dosa", "p": 50}, {"n": "Set Dosa (2)", "p": 50}, {"n": "Upma Dosa", "p": 50}]}, {"name": "Idlies", "items": [{"n": "Single Idly", "p": 10}, {"n": "Single Vada", "p": 10}, {"n": "Idly(4)+Vada(1)", "p": 45}]}, {"name": "Fried Rice", "items": [{"n": "Veg Fried Rice", "p": 100}, {"n": "Gobi Fried Rice", "p": 100}, {"n": "Egg Fried Rice", "p": 100}, {"n": "Chicken Fried Rice", "p": 120}, {"n": "Mushroom Fried Rice", "p": 120}]}, {"name": "Curries", "items": [{"n": "Pappu", "p": 40}, {"n": "Rasam", "p": 40}, {"n": "Sambar", "p": 40}, {"n": "Guttivakaay Curry", "p": 40}, {"n": "Egg Curry", "p": 40}, {"n": "Chicken Curry (Full)", "p": 100}, {"n": "Chicken Fry (Full)", "p": 120}, {"n": "Boti (Full)", "p": 140}, {"n": "Fish Curry (Full)", "p": 100}]}, {"name": "Meals", "items": [{"n": "Meals", "p": 100}, {"n": "Full Meals", "p": 130}]}, {"name": "Others", "items": [{"n": "Upma", "p": 50}, {"n": "Pongal", "p": 50}, {"n": "Utappam", "p": 50}, {"n": "Poori(2)", "p": 50}, {"n": "Chapathi(2)", "p": 50}, {"n": "Parota(2)", "p": 50}, {"n": "Kushka", "p": 60}]}]});
+const DVER=5;
+const DM0=()=>({"cats": [{"name": "Dosas", "items": [{"n": "Plain Dosa", "p": 30}, {"n": "Podi Dosa", "p": 40}, {"n": "Ghee Dosa", "p": 40}, {"n": "Kaaram Dosa", "p": 40}, {"n": "Onion Dosa", "p": 50}, {"n": "Masala Dosa", "p": 50}, {"n": "Egg Dosa", "p": 50}, {"n": "Set Dosa (2)", "p": 50}, {"n": "Upma Dosa", "p": 50}], "g": "Breakfast"}, {"name": "Idlies", "items": [{"n": "Single Idly", "p": 10}, {"n": "Single Vada", "p": 10}, {"n": "Idly(4)+Vada(1)", "p": 45}], "g": "Breakfast"}, {"name": "Others", "g": "Breakfast", "items": [{"n": "Upma", "p": 50}, {"n": "Pongal", "p": 50}, {"n": "Utappam", "p": 50}, {"n": "Poori(2)", "p": 50}]}, {"name": "Fried Rice", "items": [{"n": "Veg Fried Rice", "p": 100}, {"n": "Gobi Fried Rice", "p": 100}, {"n": "Egg Fried Rice", "p": 100}, {"n": "Chicken Fried Rice", "p": 120}, {"n": "Mushroom Fried Rice", "p": 120}], "g": "Lunch"}, {"name": "Curries", "items": [{"n": "Pappu", "p": 40}, {"n": "Rasam", "p": 40}, {"n": "Sambar", "p": 40}, {"n": "Guttivakaay Curry", "p": 40}, {"n": "Egg Curry", "p": 40}, {"n": "Chicken Curry (Full)", "p": 100}, {"n": "Chicken Fry (Full)", "p": 120}, {"n": "Boti (Full)", "p": 140}, {"n": "Fish Curry (Full)", "p": 100}], "g": "Lunch"}, {"name": "Meals", "items": [{"n": "Meals", "p": 100}, {"n": "Full Meals", "p": 130}], "g": "Lunch"}, {"name": "Others", "items": [{"n": "Chapathi(2)", "p": 50}, {"n": "Parota(2)", "p": 50}, {"n": "Kushka", "p": 60}], "g": "Lunch"}]});
 let DM=DM0(),DC={...DCD};
 try{const d=JSON.parse(localStorage.getItem('navya_dining'));if(d&&d.menu&&Array.isArray(d.menu.cats)){DC={...DCD,...d.cfg};if(d.ver>=DVER)DM=d.menu;else localStorage.setItem('navya_dining',JSON.stringify({menu:DM,cfg:DC,ver:DVER}))}}catch(e){}
 const saveDining=()=>{try{localStorage.setItem('navya_dining',JSON.stringify({menu:DM,cfg:DC,ver:DVER}))}catch(e){}if(online)flush()};
 const mny=n=>'₹'+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:Number.isInteger(+n)?0:2,maximumFractionDigits:2});
-let bt='new',bcat=0,cart={table:'',items:[],disc:0,pay:'Cash'},rcur=null,bpend='';
+let bt='new',bcat=0,bg='Breakfast',pGrp='Breakfast',cart={table:'',items:[],disc:0,pay:'Cash'},rcur=null,bpend='';
 function calc(items,disc){const sub=items.reduce((a,i)=>a+i.p*i.q,0),d=Math.min(Math.max(0,+disc||0),sub),tx=sub-d,g=DC.gstOn?Math.round(tx*(+DC.gstRate||0))/100:0;
  const raw=tx+g,total=Math.round(raw),ro=Math.round((total-raw)*100)/100;return{sub,d,g,total,ro}}
 function rbill(){
@@ -550,12 +550,13 @@ function rbill(){
  $('bnew').classList.toggle('hide',bt!=='new');$('blist').classList.toggle('hide',bt!=='list');
  bt==='new'?rbnew():rblist()}
 function rbnew(){
- const cats=DM.cats;if(bcat>=cats.length)bcat=0;
+ const cats=DM.cats,gOf=c=>c.g||'Lunch';if(bcat>=cats.length||gOf(cats[bcat])!==bg){const f=cats.findIndex(c=>gOf(c)===bg);bcat=f<0?0:f}
  const none=cats.reduce((a,c)=>a+c.items.filter(i=>!(+i.p>0)).length,0);
  $('bwarn').textContent=none?`${none} items have no price yet and can't be billed. Set prices in Settings › Billing prices.`:'';
  const q=($('bq').value||'').trim().toLowerCase();
- $('bcats').style.display=q?'none':'';
- $('bcats').innerHTML=cats.map((c,i)=>`<button class="${i===bcat?'on':''}" onclick="bcat=${i};rbnew()">${esc(c.name)}</button>`).join('');
+ $('bcats').style.display=$('bgrp').style.display=q?'none':'';
+ $('bgrp').innerHTML=['Breakfast','Lunch'].map(g=>`<button class="${g===bg?'on':''}" onclick="bg='${g}';rbnew()">${g}</button>`).join('');
+ $('bcats').innerHTML=cats.map((c,i)=>gOf(c)===bg?`<button class="${i===bcat?'on':''}" onclick="bcat=${i};rbnew()">${esc(c.name)}</button>`:'').join('');
  const list=q?cats.flatMap((c,ci)=>c.items.map((it,j)=>[ci,j,it]).filter(x=>x[2].n.toLowerCase().includes(q))):(cats[bcat]?cats[bcat].items.map((it,j)=>[bcat,j,it]):[]);
  $('bitems').innerHTML=list.length?list.map(([ci,j,it])=>{const l=cart.items.find(x=>x.n===it.n&&x.p===+it.p),n=l?l.q:0;
   return +it.p>0?`<div class="bt ${n?'sel':''}"><button class="bt-m" onclick="addBill(${ci},${j})"><b>${esc(it.n)}</b><span class="mut">${mny(it.p)}</span></button>${n?`<span class="bt-q"><button type="button" onclick="decBill(${ci},${j})">−</button><b>${n}</b></span>`:''}</div>`:`<div class="bt"><button class="bt-m" disabled><b>${esc(it.n)}</b><span class="mut">Set price</span></button></div>`}).join(''):`<div class="empty">${q?'No item found.':cats.length?'No items in this category.':'No billing menu yet. Add a category in Settings › Billing prices.'}</div>`;
@@ -693,9 +694,9 @@ function delCat(){if(!delArm){delArm=true;$('mc-del').textContent='Tap again to 
 function sPrice(el){el.innerHTML=`${shead('Billing prices')}<p class="mut" style="margin:0 0 10px">Prices used on the Billing screen. They are separate from the catering menu.</p>
  ${DM.cats.map((c,i)=>{const z=c.items.filter(x=>!(+x.p>0)).length;return`<button class="srow" onclick="editPriceCat(${i})"><div><b>${esc(c.name)}</b><span>${c.items.length} items${z?` · <span class="bad">${z} without price</span>`:''}</span></div><span class="sr-r"><i>›</i></span></button>`}).join('')||'<p class="mut">No categories yet.</p>'}
  <button class="pri" style="width:100%;padding:12px;margin-top:4px" onclick="editPriceCat()">+ Add new category</button>`}
-function editPriceCat(i){dci=i===undefined?-1:i;const c=dci<0?{name:'',items:[]}:DM.cats[dci];dcl=c.items.map(x=>({n:x.n,p:x.p}));dcArm=false;pName=c.name;goSet('price-edit')}
+function editPriceCat(i){dci=i===undefined?-1:i;const c=dci<0?{name:'',items:[]}:DM.cats[dci];dcl=c.items.map(x=>({n:x.n,p:x.p}));dcArm=false;pName=c.name;pGrp=c.g||(dci<0?bg:'Lunch');goSet('price-edit')}
 function sPriceEdit(el){el.innerHTML=`${shead(dci<0?'New category':'Edit category','price','Back')}
- <div class="card"><label style="margin-top:0">Category name</label><input value="${esc(pName)}" oninput="pName=this.value" placeholder="e.g., Meals">
+ <div class="card"><label style="margin-top:0">Category name</label><input value="${esc(pName)}" oninput="pName=this.value" placeholder="e.g., Meals"><label>Shows under</label><select onchange="pGrp=this.value"><option ${pGrp==='Breakfast'?'selected':''}>Breakfast</option><option ${pGrp==='Lunch'?'selected':''}>Lunch</option></select>
  <label>Items and prices (${dcl.length})</label>
  ${dcl.length?dcl.map((x,i)=>`<div class="erow"><input value="${esc(x.n)}" oninput="dcl[${i}].n=this.value"><input type="number" min="0" inputmode="decimal" value="${x.p||''}" placeholder="₹" oninput="dcl[${i}].p=+this.value||0"><button type="button" class="sm" onclick="dcl.splice(${i},1);renderSet()">✕</button></div>`).join(''):'<p class="mut">No items yet.</p>'}
  <div class="erow" style="margin-top:10px"><input id="pe-n" placeholder="New item name" onkeydown="if(event.key==='Enter'){event.preventDefault();$('pe-p').focus()}"><input id="pe-p" type="number" min="0" inputmode="decimal" placeholder="₹" onkeydown="if(event.key==='Enter'){event.preventDefault();pAdd()}"><button class="sm" onclick="pAdd()">Add</button></div></div>
@@ -703,7 +704,7 @@ function sPriceEdit(el){el.innerHTML=`${shead(dci<0?'New category':'Edit categor
 function pAdd(){const n=$('pe-n').value.trim();if(!n)return;dcl.push({n,p:+$('pe-p').value||0});renderSet();$('pe-n').focus()}
 function pSave(){const nm=$('pe-n').value.trim();if(nm)dcl.push({n:nm,p:+$('pe-p').value||0});const n=pName.trim();if(!n){toast('Enter a category name');return}
  if(DM.cats.some((c,i)=>i!==dci&&c.name.toLowerCase()===n.toLowerCase())){toast('That category already exists');return}
- const c={name:n,items:dcl.map(x=>({n:String(x.n).trim(),p:+x.p||0})).filter(x=>x.n)};dci<0?DM.cats.push(c):DM.cats[dci]=c;saveDining();toast('Prices saved');goSet('price')}
+ const c={name:n,g:pGrp,items:dcl.map(x=>({n:String(x.n).trim(),p:+x.p||0})).filter(x=>x.n)};dci<0?DM.cats.push(c):DM.cats[dci]=c;saveDining();toast('Prices saved');goSet('price')}
 function pDel(){if(!dcArm){dcArm=true;$('pe-del').textContent='Tap again to delete';return}DM.cats.splice(dci,1);saveDining();toast('Category deleted');goSet('price')}
 /* bill & GST */
 function sBill(el){const sel2=(v,x)=>v===x?'selected':'';
