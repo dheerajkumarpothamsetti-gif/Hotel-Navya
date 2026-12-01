@@ -744,8 +744,13 @@ let lastErr='';
 const fmtErr=e=>{if(!e)return'';const t=typeof e==='string'?e:[e.message,e.details,e.hint,e.code&&('code '+e.code)].filter(Boolean).join(' | ');return t||(()=>{try{return JSON.stringify(e)}catch(_){return String(e)}})()};
 async function diagSb(){const el=$('diag');if(!el)return;if(!sb){el.innerHTML='<span class="bad">Not connected yet. Tap "Save &amp; connect" first.</span>';return}
  el.textContent='Checking…';const out=[];
- for(const t of Object.keys(TB)){try{const r=await sb.from(t).select('*',{count:'exact',head:true});out.push(r.error?`<div class="bad">✗ ${t}: ${esc(fmtErr(r.error))}</div>`:`<div class="ok">✓ ${t} (${r.count??0} rows)</div>`)}catch(e){out.push(`<div class="bad">✗ ${t}: ${esc(fmtErr(e))}</div>`)}}
+ for(const t of Object.keys(TB)){try{const r=await sb.from(t).select('*',{count:'exact',head:true});out.push(r.error?`<div class="bad">✗ ${t}: ${esc(fmtErr(await whyErr(t,r)))}</div>`:`<div class="ok">✓ ${t} (${r.count??0} rows)</div>`)}catch(e){out.push(`<div class="bad">✗ ${t}: ${esc(fmtErr(e))}</div>`)}}
  el.innerHTML=out.join('')}
+async function whyErr(t,r){let e=r.error;
+ if(e&&!e.message&&!e.details&&!e.code){try{const g=await sb.from(t).select(TB[t]).limit(1);
+  if(g.error&&(g.error.message||g.error.code))e=g.error;
+  else e={message:'HTTP '+(g.status||r.status||'?')+' '+(g.statusText||r.statusText||'')+' - the database refused the request (missing permission, wrong key, or paused project)'}}catch(_){}}
+ return e}
 const miss=e=>!!e&&/PGRST205|42P01|schema cache|does not exist/i.test((e.code||'')+' '+(e.message||''));
 const SQL=`create table if not exists navya_orders(id text primary key,data jsonb not null);
 create table if not exists navya_customers(phone text primary key,data jsonb not null);
@@ -754,9 +759,11 @@ create table if not exists navya_settings(key text primary key,data jsonb not nu
 create table if not exists navya_bills(id text primary key,data jsonb not null);
 
 -- anyone with the link can read and write (no login)
+grant usage on schema public to anon, authenticated;
 do $$ declare t text; begin
  foreach t in array array['navya_orders','navya_customers','navya_tx','navya_settings','navya_bills'] loop
   execute format('alter table %I enable row level security',t);
+  execute format('grant all on table %I to anon, authenticated',t);
   execute format('drop policy if exists staff_all on %I',t);
   execute format('create policy staff_all on %I for all to anon, authenticated using (true) with check (true)',t);
   begin execute format('alter publication supabase_realtime add table %I',t); exception when others then null; end;
@@ -815,7 +822,7 @@ const flush=()=>queue(doFlush).then(()=>pill(),e=>{pill('Offline, will retry');c
 async function syncNow(){if(!sb||!online)return;try{await queue(async()=>{await doFlush();await pull()});pill()}catch(e){pill('Offline, will retry');console.warn(e)}}
 async function start(){
  chans.forEach(c=>{try{sb.removeChannel(c)}catch(e){}});chans=[];online=true;
- const n=async t=>{const r=await sb.from(t).select('*',{count:'exact',head:true});if(r.error)throw r.error;return r.count||0};
+ const n=async t=>{const r=await sb.from(t).select('*',{count:'exact',head:true});if(r.error)throw await whyErr(t,r);return r.count||0};
  const nb=async()=>{const r=await sb.from('navya_bills').select('*',{count:'exact',head:true});return r.error?0:(r.count||0)};
  const total=(await n('navya_orders'))+(await n('navya_customers'))+(await n('navya_tx'))+(await nb());
  await queue(async()=>{
