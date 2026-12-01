@@ -70,6 +70,15 @@ button:disabled{opacity:.5;cursor:default}
 .bgrid button{text-align:left;padding:10px;display:flex;flex-direction:column;gap:2px;min-height:58px}
 .bgrid button:disabled{opacity:.45}
 #rcpt{display:none}
+.strow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}.stbtn{width:100%;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:left;color:inherit}
+.stn{display:flex;flex-direction:column;gap:2px;min-width:0}.stn b{font-size:16px}.stn .mut{font-size:13px}
+.stm{display:flex;gap:5px;flex:none}.stm button{padding:9px 8px;font-size:13px;min-width:58px}
+.stm .mP.on{background:#15803D;border-color:#15803D;color:#fff}.stm .mH.on{background:#B45309;border-color:#B45309;color:#fff}.stm .mA.on{background:#B91C1C;border-color:#B91C1C;color:#fff}
+.stsum{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0;font-size:14px}.stsum b{font-size:16px}.mkP b{color:#15803D}.mkH b{color:#B45309}.mkA b{color:#B91C1C}
+.stnet{font:700 18px system-ui,Arial,sans-serif;flex:none}
+.dgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.dh{text-align:center;font-size:12px;color:var(--mut)}
+.dc{padding:4px 0;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;font-size:15px}.dc small{font-size:11px;color:var(--mut)}.dc b{min-height:16px}
+.dc.mP{background:#DCFCE7;border-color:#15803D}.dc.mH{background:#FEF3C7;border-color:#B45309}.dc.mA{background:#FEE2E2;border-color:#B91C1C}
 .rc{font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;color:#000;background:#fff;page:receipt}.rc58{page:receipt58}
 .rc hr{border:0;border-top:1px dashed #000;margin:5px 0}.rc .r{display:flex;justify-content:space-between;gap:6px}.rc .c{text-align:center}
 @page receipt{size:80mm auto;margin:2mm}@page receipt58{size:58mm auto;margin:2mm}
@@ -188,10 +197,11 @@ dialog,dialog.full{border-top:3px solid var(--gold)}
   <div id="bnew"><div id="bwarn" class="mut" style="margin-bottom:8px"></div><div class="tabs" id="bgrp"></div><input id="bq" type="search" placeholder="Search item" oninput="rbnew()" autocomplete="off" style="margin-bottom:8px"><div id="bitems" class="bgrid"></div></div>
   <div id="blist" class="hide"><div class="card"><label style="margin-top:0">Date</label><input type="date" id="bdate" onchange="rbill()" style="width:auto"><div id="bsum" style="margin-top:8px"></div></div><div id="bbills"></div></div>
  </div>
+<div id="v-staff" class="hide"></div>
 <div id="v-set" class="hide"><div id="setpage"></div></div>
 </main>
 
-<nav class="noprint" id="nav"><button data-t="home" onclick="tab('home')">Home</button><button data-t="orders" onclick="tab('orders')">Orders</button><button data-t="billing" onclick="tab('billing')">Billing</button><button data-t="khata" onclick="tab('khata')">Credits</button><button data-t="settings" onclick="openSet()">Settings</button></nav>
+<nav class="noprint" id="nav"><button data-t="home" onclick="tab('home')">Home</button><button data-t="orders" onclick="tab('orders')">Orders</button><button data-t="billing" onclick="tab('billing')">Billing</button><button data-t="khata" onclick="tab('khata')">Credits</button><button data-t="staff" onclick="tab('staff')">Staff</button><button data-t="settings" onclick="openSet()">Settings</button></nav>
 
 <div id="bbar" class="hide noprint"><div><b id="bb-n"></b><div class="num" id="bb-t" style="font-size:20px"></div></div><button class="pri" onclick="openBsheet()">View bill ›</button></div>
 <dialog id="bsd" class="full"><form onsubmit="return false" novalidate>
@@ -256,6 +266,8 @@ dialog,dialog.full{border-top:3px solid var(--gold)}
 <dialog id="sheetd"><div class="row" style="align-items:center"><h2 style="margin:0">Prep sheet</h2><span><button class="pri sm" onclick="printSheet()">Print / PDF</button> <button class="sm" onclick="downloadExcel()">Download Excel</button> <button class="sm" onclick="$('sheetd').close()">Close</button></span></div><div class="row" style="margin:8px 0"><button id="shm-prep" class="sm pri" onclick="setShMode('prep')">Kitchen prep sheet</button><button id="shm-full" class="sm" onclick="setShMode('full')">Full order sheet (with money)</button></div><p class="mut" style="margin:6px 0 10px">PDF: in the print window choose "Save as PDF". Excel: opens in Excel or Google Sheets.</p><div id="sheetbox"></div></dialog>
 <div id="psheet"></div>
 <div id="rcpt"></div>
+<dialog id="stf"><h2 id="stf-t" style="margin-top:0">Add staff</h2><label style="margin-top:0">Name</label><input id="stf-n" autocomplete="off"><label>Cell (optional)</label><input id="stf-p" inputmode="tel"><label>Daily wage (₹)</label><input id="stf-r" type="number" inputmode="decimal" min="0"><label id="stf-on-w" class="chk" style="margin-top:12px;display:flex;gap:8px;align-items:center;text-transform:none;font-size:14px"><input id="stf-on" type="checkbox" style="width:auto"> Still working here</label><div class="row" style="margin-top:12px;justify-content:flex-end"><button onclick="$('stf').close()">Cancel</button><button class="pri" onclick="saveStaff()">Save</button></div></dialog>
+<dialog id="std"><div id="std-b"></div></dialog>
 <dialog id="rcd"><div id="rcd-b" style="background:#fff;padding:10px;border:1px solid var(--line);border-radius:8px;display:flex;justify-content:center;overflow:auto;max-height:62vh"></div><div class="row" style="margin-top:10px;justify-content:flex-end"><button onclick="$('rcd').close()">Close</button><button class="pri" onclick="printBill(rcur)">Print</button></div></dialog>
 <dialog id="pd"><form onsubmit="savePay(event)"><h2>Record payment</h2><p class="mut" id="pd-s"></p><input type="hidden" id="pd-id">
  <label>Amount ₹ *</label><input id="pd-a" type="number" min="1" required>
@@ -284,7 +296,7 @@ let SECS=Object.keys(MENU);
 const KEY='navya_v3';
 let S={orders:[],tx:[],cust:[]},cur='home',mcat=SECS[0],sel=[];
 try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.orders)S=x}catch(e){}
-S.bills=S.bills||[];
+S.bills=S.bills||[];S.staff=S.staff||[];S.att=S.att||{};
 const saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const save=()=>{saveLocal();if(online)flush()};
 const $=i=>document.getElementById(i);
@@ -351,14 +363,14 @@ function r(){
  {const bb=$('bbar');if(bb)bb.classList.add('hide')}
  const T=[['home','Home'],['orders','Orders & kitchen'],['khata','Credit customers']];
  document.querySelectorAll('#nav button[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===cur));
- $('hdate').value=$('odate').value=selDate;$('hbtn').classList.toggle('hide',cur!=='orders');const hm=cur==='home',k=cur==='khata',bl=cur==='billing';$('v-bill').classList.toggle('hide',!bl);const st=cur==='settings';$('v-set').classList.toggle('hide',!st);$('v-home').classList.toggle('hide',!hm);$('v-orders').classList.toggle('hide',k||hm||bl||st);$('v-khata').classList.toggle('hide',!k);$('fbar').classList.toggle('hide',k||hm||bl||st);
+ $('hdate').value=$('odate').value=selDate;$('hbtn').classList.toggle('hide',cur!=='orders');const hm=cur==='home',k=cur==='khata',bl=cur==='billing';$('v-bill').classList.toggle('hide',!bl);const sf=cur==='staff';$('v-staff').classList.toggle('hide',!sf);const st=cur==='settings';$('v-set').classList.toggle('hide',!st);$('v-home').classList.toggle('hide',!hm);$('v-orders').classList.toggle('hide',k||hm||bl||st||sf);$('v-khata').classList.toggle('hide',!k);$('fbar').classList.toggle('hide',k||hm||bl||st||sf);
  const tm=S.orders.filter(o=>o.date===day(1));
  const due=S.cust.reduce((s,c)=>s+Math.max(0,balanceOf(c.phone)),0);
  $('kpis').innerHTML=`<div><span class="mut">${esc(fd(selDate))}</span><b>${S.orders.filter(o=>o.date===selDate).length} orders</b><span class="mut">${S.orders.filter(o=>o.date===selDate).reduce((s,o)=>s+o.guests,0)} guests</span></div>
  
  <div><span class="mut">Order dues</span><b>${inr(S.orders.reduce((s,o)=>s+Math.max(0,o.total-o.paid),0))}</b></div><div><span class="mut">Dish batches</span><b id="kd">0 dishes</b></div>
  <div><span class="mut">Khata due</span><b class="bad">${inr(due)}</b><span class="mut">${S.cust.filter(c=>balanceOf(c.phone)>0).length} customers</span></div>`;
- if(hm){rh();return}if(k){rk();return}if(bl){rbill();return}if(st){renderSet();return}
+ if(hm){rh();return}if(sf){rstaff();return}if(k){rk();return}if(bl){rbill();return}if(st){renderSet();return}
  const q=$('q').value.trim().toLowerCase(),fs=$('fs').value;const list=S.orders.filter(inView).filter(o=>(!fs||o.slot===fs)&&(!q||[o.name,o.phone,o.id,o.venue,...o.items.map(i=>i.n)].some(v=>String(v||'').toLowerCase().includes(q)))).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
  $('ordlist').innerHTML=list.length?list.map(o=>{const d=Math.max(0,o.total-o.paid);return`<article class="card">
  <div class="row"><div><b>${esc(o.name)}</b> <span class="mut">${esc(o.phone)}</span><br><span class="tag">${o.guests} guests</span><span class="tag">${esc(o.slot)}</span></div>
@@ -742,14 +754,64 @@ function sBill(el){const sel2=(v,x)=>v===x?'selected':'';
  <div class="sbar"><button onclick="goSet('home')">Cancel</button><button class="pri" onclick="saveBs()">Save</button></div>`}
 function saveBs(){DC={biz:$('bs-biz').value.trim()||DCD.biz,addr:$('bs-addr').value.trim(),phone:$('bs-ph').value.trim(),paper:$('bs-paper').value,gstOn:$('bs-gst').value==='1',gstRate:Math.max(0,+$('bs-rate').value||0),gstin:$('bs-gstin').value.trim(),footer:$('bs-foot').value.trim()};saveDining();toast('Bill settings saved');goSet('home')}
 /* backup */
-function exportBackup(){const d={app:'navya',ver:1,at:new Date().toISOString(),orders:S.orders,cust:S.cust,tx:S.tx,bills:S.bills||[],menu:MENU,dining:{menu:DM,cfg:DC}};
+function exportBackup(){const d={app:'navya',ver:1,at:new Date().toISOString(),orders:S.orders,cust:S.cust,tx:S.tx,bills:S.bills||[],staff:S.staff||[],att:S.att||{},menu:MENU,dining:{menu:DM,cfg:DC}};
  const b=new Blob([JSON.stringify(d)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='navya-backup-'+day(0)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Backup downloaded')}
 function importBackup(inp){const f=inp.files[0];inp.value='';if(!f)return;const rd=new FileReader();
  rd.onload=()=>{try{const d=JSON.parse(rd.result);if(d.app!=='navya'||!Array.isArray(d.orders))throw 0;
   if(!confirm('Restore '+d.orders.length+' orders, '+d.cust.length+' customers and '+(d.bills||[]).length+' bills from this backup? Existing entries are kept; entries with the same ID are replaced by the backup.'))return;
   const mg=(cur,add,k)=>{const m=new Map(cur.map(x=>[x[k],x]));(add||[]).forEach(x=>m.set(x[k],x));return[...m.values()]};
-  S.orders=mg(S.orders,d.orders,'id');S.cust=mg(S.cust,d.cust,'phone');S.tx=mg(S.tx,d.tx,'id');S.bills=mg(S.bills||[],d.bills,'id');
+  S.orders=mg(S.orders,d.orders,'id');S.cust=mg(S.cust,d.cust,'phone');S.tx=mg(S.tx,d.tx,'id');S.bills=mg(S.bills||[],d.bills,'id');S.staff=mg(S.staff||[],d.staff,'id');S.att={...(S.att||{}),...(d.att||{})};
   save();r();if(cur==='settings')renderSet();toast('Backup restored')}catch(e){toast('This is not a Navya backup file')}};rd.readAsText(f)}
+/* ---------- staff & attendance (daily wage) ---------- */
+let sdate=day(0),smode='att',smonth=day(0).slice(0,7),sdet=null,stEdit=null;
+const sid=()=>'S'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const AK=(m,id)=>m+':'+id;
+const attOf=(m,id)=>S.att[AK(m,id)]||{d:{},adv:[]};
+const actStaff=()=>S.staff.filter(x=>x.on!==false).sort((a,b)=>a.name.localeCompare(b.name));
+function putAtt(m,id,fn){const k=AK(m,id),o=S.att[k]||{d:{},adv:[]},a={d:{...o.d},adv:[...(o.adv||[])]};fn(a);S.att[k]=a;save()}
+function markDay(id,v){const m=sdate.slice(0,7),dd=+sdate.slice(8),cu=attOf(m,id).d[dd];putAtt(m,id,a=>{if(cu===v)delete a.d[dd];else a.d[dd]=v});rstaff()}
+function markAll(){const m=sdate.slice(0,7),dd=+sdate.slice(8);actStaff().forEach(x=>{if(!attOf(m,x.id).d[dd])putAtt(m,x.id,a=>{a.d[dd]='P'})});rstaff();toast('Everyone not yet marked is now Present')}
+function sumStaff(m,x){const a=attOf(m,x.id),v=Object.values(a.d),P=v.filter(z=>z==='P').length,H=v.filter(z=>z==='H').length,A=v.filter(z=>z==='A').length,days=P+H/2,earned=Math.round(days*(+x.rate||0)),adv=(a.adv||[]).reduce((s,z)=>s+(+z.amt||0),0);return{P,H,A,days,earned,adv,net:earned-adv}}
+function sShift(n){const[y,m,d]=sdate.split('-').map(Number);sdate=ds(new Date(y,m-1,d+n));rstaff()}
+function rstaff(){const el=$('v-staff');if(!el)return;
+ const tabs=`<div class="tabs"><button class="${smode==='att'?'on':''}" onclick="smode='att';rstaff()">Attendance</button><button class="${smode==='mon'?'on':''}" onclick="smode='mon';rstaff()">Monthly pay</button><button class="${smode==='list'?'on':''}" onclick="smode='list';rstaff()">Staff list</button></div>`;
+ if(smode==='att'){const L=actStaff(),m=sdate.slice(0,7),dd=+sdate.slice(8),mk=x=>attOf(m,x.id).d[dd]||'';
+  const c={P:0,H:0,A:0,N:0};L.forEach(x=>{const v=mk(x);c[v||'N']++});
+  el.innerHTML=tabs+`<div class="card"><div class="row" style="justify-content:flex-start;gap:6px"><button class="sm" onclick="sShift(-1)">‹</button><input type="date" value="${sdate}" onchange="sdate=this.value||day(0);rstaff()" style="flex:1;min-width:0"><button class="sm" onclick="sShift(1)">›</button><button class="sm" onclick="sdate=day(0);rstaff()">Today</button></div>
+  <div class="stsum"><span class="mkP">Present <b>${c.P}</b></span><span class="mkH">Half <b>${c.H}</b></span><span class="mkA">Absent <b>${c.A}</b></span><span class="mut">Not marked <b>${c.N}</b></span></div>
+  ${L.length?`<button class="pri" style="width:100%;margin-bottom:8px" onclick="markAll()">Mark everyone not yet marked as Present</button>`:''}
+  ${L.length?L.map(x=>{const v=mk(x);return`<div class="strow"><div class="stn"><b>${esc(x.name)}</b><span class="mut">${inr(x.rate)} / day</span></div><div class="stm"><button class="mP ${v==='P'?'on':''}" onclick="markDay('${x.id}','P')">Present</button><button class="mH ${v==='H'?'on':''}" onclick="markDay('${x.id}','H')">Half</button><button class="mA ${v==='A'?'on':''}" onclick="markDay('${x.id}','A')">Absent</button></div></div>`}).join(''):`<div class="empty">No staff yet. Open the Staff list tab and add your team.</div>`}</div>`;return}
+ if(smode==='mon'){const all=S.staff.filter(x=>x.on!==false||Object.keys(attOf(smonth,x.id).d).length).sort((a,b)=>a.name.localeCompare(b.name)),R=all.map(x=>({x,s:sumStaff(smonth,x)})),T=R.reduce((a,r)=>({e:a.e+r.s.earned,v:a.v+r.s.adv,n:a.n+r.s.net}),{e:0,v:0,n:0});
+  el.innerHTML=tabs+`<div class="card"><div class="row" style="justify-content:flex-start;gap:8px"><input type="month" value="${smonth}" onchange="smonth=this.value||day(0).slice(0,7);rstaff()" style="flex:1"><button class="sm" onclick="staffCsv()">Download Excel</button></div>
+  <div class="stsum"><span>Earned <b>${inr(T.e)}</b></span><span>Advances <b>${inr(T.v)}</b></span><span>To pay <b>${inr(T.n)}</b></span></div>
+  ${R.length?R.map(({x,s})=>`<button class="strow stbtn" onclick="openStaffDet('${x.id}')"><div class="stn"><b>${esc(x.name)}</b><span class="mut">Present ${s.P} · Half ${s.H} · Absent ${s.A}</span><span class="mut">${s.days} days × ${inr(x.rate)} = ${inr(s.earned)}${s.adv?` · Advance −${inr(s.adv)}`:''}</span></div><div class="stnet ${s.net<0?'bad':''}">${s.net<0?'−'+inr(-s.net):inr(s.net)}</div></button>`).join(''):`<div class="empty">No staff yet.</div>`}
+  <p class="mut" style="margin:8px 0 0">Tap a person to see the days, fix a mark or add an advance.</p></div>`;return}
+ el.innerHTML=tabs+`<div class="card"><div class="row"><b>${S.staff.filter(x=>x.on!==false).length} active staff</b><button class="pri sm" onclick="openStaffEdit()">+ Add staff</button></div>
+  ${S.staff.length?[...S.staff].sort((a,b)=>a.name.localeCompare(b.name)).map(x=>`<button class="strow stbtn" onclick="openStaffEdit('${x.id}')"><div class="stn"><b>${esc(x.name)}${x.on===false?' <span class="mut">(left)</span>':''}</b><span class="mut">${inr(x.rate)} / day${x.phone?' · '+esc(x.phone):''}</span></div><span class="mut">Edit ›</span></button>`).join(''):''}
+  <details style="margin-top:12px"><summary><b>Add many at once</b></summary><label>Names, one per line</label><textarea id="st-bulk" rows="6" placeholder="Ramu&#10;Lakshmi&#10;Venkatesh"></textarea><label>Daily wage for all of them (₹)</label><input id="st-brate" type="number" inputmode="decimal" min="0" placeholder="e.g., 500"><button class="pri" style="width:100%;margin-top:8px" onclick="staffBulk()">Add these staff</button><p class="mut">You can change each person's wage afterwards.</p></details></div>`}
+function staffBulk(){const names=$('st-bulk').value.split('\n').map(x=>x.trim()).filter(Boolean),rate=+$('st-brate').value||0;if(!names.length){toast('Type at least one name');return}
+ names.forEach(n=>{if(!S.staff.some(x=>x.name.toLowerCase()===n.toLowerCase()))S.staff.push({id:sid(),name:n,phone:'',rate,on:true})});save();smode='att';rstaff();toast(names.length+' staff added')}
+function openStaffEdit(id){stEdit=id||null;const x=id?S.staff.find(z=>z.id===id):{name:'',phone:'',rate:'',on:true};
+ $('stf-t').textContent=id?'Edit staff':'Add staff';$('stf-n').value=x.name;$('stf-p').value=x.phone||'';$('stf-r').value=x.rate||'';$('stf-on').checked=x.on!==false;$('stf-on-w').classList.toggle('hide',!id);$('stf').showModal()}
+function saveStaff(){const n=$('stf-n').value.trim(),rate=+$('stf-r').value;if(!n){toast('Enter the name');return}if(!(rate>0)){toast('Enter the daily wage');return}
+ if(S.staff.some(z=>z.id!==stEdit&&z.name.toLowerCase()===n.toLowerCase())){toast('That name already exists');return}
+ const o={id:stEdit||sid(),name:n,phone:$('stf-p').value.trim(),rate,on:stEdit?$('stf-on').checked:true};
+ stEdit?S.staff=S.staff.map(z=>z.id===stEdit?o:z):S.staff.push(o);save();$('stf').close();rstaff();toast('Saved')}
+function openStaffDet(id){sdet=id;$('std').showModal();rdet()}
+function rdet(){const x=S.staff.find(z=>z.id===sdet);if(!x)return;const a=attOf(smonth,x.id),s=sumStaff(smonth,x),[y,mo]=smonth.split('-').map(Number),n=new Date(y,mo,0).getDate(),f=new Date(y,mo-1,1).getDay();
+ let g='';['S','M','T','W','T','F','S'].forEach(z=>g+=`<div class="dh">${z}</div>`);for(let i=0;i<f;i++)g+='<div></div>';
+ for(let d=1;d<=n;d++){const v=a.d[d]||'';g+=`<button class="dc ${v?'m'+v:''}" onclick="cycleDay(${d})"><small>${d}</small><b>${v==='H'?'½':v}</b></button>`}
+ $('std-b').innerHTML=`<div class="row"><h2 style="margin:0">${esc(x.name)}</h2><button class="sm" onclick="$('std').close();rstaff()">Close</button></div><p class="mut" style="margin:4px 0 8px">${new Date(y,mo-1,1).toLocaleDateString('en-IN',{month:'long',year:'numeric'})} · ${inr(x.rate)} / day · tap a day to change: Present → Half → Absent → blank</p><div class="dgrid">${g}</div>
+ <div class="stsum" style="margin-top:10px"><span>Present <b>${s.P}</b></span><span>Half <b>${s.H}</b></span><span>Absent <b>${s.A}</b></span></div>
+ <div class="card" style="margin:8px 0"><div class="row"><span>Earned (${s.days} ${s.days===1?'day':'days'})</span><b>${inr(s.earned)}</b></div><div class="row"><span>Advances</span><b>−${inr(s.adv)}</b></div><div class="row" style="font-size:18px"><b>To pay</b><b class="${s.net<0?'bad':''}">${s.net<0?'−'+inr(-s.net):inr(s.net)}</b></div></div>
+ <b>Advances</b>${(a.adv||[]).length?a.adv.map(z=>`<div class="row" style="margin-top:6px"><span>${esc(fd(z.date))} · ${inr(z.amt)}${z.note?' · '+esc(z.note):''}</span><button class="sm" onclick="delAdv('${z.id}')">Remove</button></div>`).join(''):'<p class="mut" style="margin:4px 0">None this month.</p>'}
+ <div class="f2" style="margin-top:8px"><div><label style="margin-top:0">Amount (₹)</label><input id="adv-a" type="number" inputmode="decimal" min="0"></div><div><label style="margin-top:0">Note (optional)</label><input id="adv-n"></div></div><button class="pri" style="width:100%;margin-top:8px" onclick="addAdv()">Add advance</button>`}
+function cycleDay(d){const nx={'':'P',P:'H',H:'A',A:''};putAtt(smonth,sdet,a=>{const c=nx[a.d[d]||''];c?a.d[d]=c:delete a.d[d]});rdet()}
+function addAdv(){const v=+$('adv-a').value;if(!(v>0)){toast('Enter the advance amount');return}const nt=$('adv-n').value.trim(),dt=smonth===day(0).slice(0,7)?day(0):smonth+'-01';putAtt(smonth,sdet,a=>{a.adv.push({id:sid(),date:dt,amt:v,note:nt})});rdet();toast('Advance added')}
+function delAdv(id){putAtt(smonth,sdet,a=>{a.adv=a.adv.filter(z=>z.id!==id)});rdet()}
+function staffCsv(){const q=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+ const rows=[['Hotel Navya & Catering - Staff pay '+smonth],[],['Name','Daily wage','Present','Half','Absent','Days paid','Earned','Advances','To pay'],...S.staff.filter(x=>x.on!==false||Object.keys(attOf(smonth,x.id).d).length).sort((a,b)=>a.name.localeCompare(b.name)).map(x=>{const s=sumStaff(smonth,x);return[x.name,x.rate,s.P,s.H,s.A,s.days,s.earned,s.adv,s.net]})];
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+rows.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='Navya-Staff-'+smonth+'.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('Excel file downloaded')}
 /* cloud sync */
 function sSync(el){const c=eff();
  el.innerHTML=`${shead('Cloud sync')}
@@ -813,7 +875,7 @@ let syncLbl='Local mode';
 const pill=m=>{syncLbl=m||(online?'Cloud live':'Local mode');document.querySelectorAll('.syncst').forEach(e=>{e.textContent=syncLbl;e.classList.toggle('ok',online&&!m)})};
 function localRows(){const o={navya_orders:{},navya_customers:{},navya_tx:{},navya_settings:{},navya_bills:{}};(S.bills||[]).forEach(x=>o.navya_bills[x.id]=x);
  S.orders.forEach(x=>o.navya_orders[x.id]=x);S.cust.forEach(x=>o.navya_customers[x.phone]=x);S.tx.forEach(x=>o.navya_tx[x.id]=x);
- o.navya_settings.menu={list:Object.entries(MENU)};o.navya_settings.presets={P1,P2,P3,P4,v:PV};o.navya_settings.dining={menu:DM,cfg:DC,ver:DVER};return o}
+ o.navya_settings.menu={list:Object.entries(MENU)};o.navya_settings.presets={P1,P2,P3,P4,v:PV};o.navya_settings.dining={menu:DM,cfg:DC,ver:DVER};(S.staff||[]).forEach(x=>o.navya_settings['staff:'+x.id]=x);Object.keys(S.att||{}).forEach(k=>o.navya_settings['att:'+k]=S.att[k]);return o}
 /* push only what changed since the last successful sync; delete only what this device removed */
 async function doFlush(){
  if(!sb||!online)throw new Error('not connected');
@@ -833,7 +895,7 @@ async function pull(){
  const R={};ts.forEach((t,i)=>{R[t]={};(x[i].data||[]).forEach(r=>R[t][r[TB[t]]]=r.data)});
  /* Merge, never overwrite: whatever was saved on this phone and is not in the cloud yet must survive the refresh. */
  const L=localRows(),s0=snap||{};
- const merge=t=>{const cloud=R[t],loc=L[t],old=s0[t]||{},M={};
+ const mergeO=(cloud,loc,old)=>{const M={};
   if(fresh){const F={...cloud};for(const id in loc)if(!(id in F))F[id]=loc[id];return F}   /* new phone: take the cloud, and also keep and upload anything only this phone has */
   for(const id in cloud){const l=loc[id];
    if(l===undefined){if(old[id]===undefined)M[id]=cloud[id]}            /* new from another phone; if it was known here, it was deleted here */
@@ -841,6 +903,9 @@ async function pull(){
    else M[id]=cloud[id]}
   for(const id in loc)if(!(id in cloud)&&(old[id]===undefined||sh(loc[id])!==old[id]))M[id]=loc[id];   /* new here, or edited here after another phone deleted it */
   return M};
+ const merge=t=>mergeO(R[t],L[t],s0[t]||{});
+ const dynF=o=>{const z={};for(const k in o)if(/^(staff|att):/.test(k))z[k]=o[k];return z};
+ {const D=mergeO(dynF(R.navya_settings),dynF(L.navya_settings),dynF(s0.navya_settings||{}));S.staff=[];S.att={};for(const k in D){if(k.startsWith('staff:'))S.staff.push(D[k]);else S.att[k.slice(4)]=D[k]}}
  S.orders=Object.values(merge('navya_orders'));S.cust=Object.values(merge('navya_customers'));S.tx=Object.values(merge('navya_tx'));if(billsOk)S.bills=Object.values(merge('navya_bills'));
  const st=R.navya_settings,ls=L.navya_settings,os=s0.navya_settings||{};
  const take=k=>st[k]!==undefined&&(fresh||os[k]===undefined||sh(ls[k])===os[k]);
@@ -860,7 +925,7 @@ async function start(){
  const nb=async()=>{const r=await sb.from('navya_bills').select('*',{count:'exact',head:true});return r.error?0:(r.count||0)};
  const total=(await n('navya_orders'))+(await n('navya_customers'))+(await n('navya_tx'))+(await nb());
  await queue(async()=>{
-  if(total===0){snap={};await doFlush()}
+  if(total===0){snap={};await doFlush();await pull()}
   else{if(snap)await doFlush();else{try{if(S.orders.length||S.cust.length)localStorage.setItem(KEY+'_backup',JSON.stringify(S))}catch(e){}}await pull()}
  });
  Object.keys(TB).forEach(t=>chans.push(sb.channel('rt-'+t).on('postgres_changes',{event:'*',schema:'public',table:t},()=>{clearTimeout(tm);tm=setTimeout(syncNow,400)}).subscribe()));
