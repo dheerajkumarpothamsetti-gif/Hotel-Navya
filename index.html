@@ -92,7 +92,7 @@ dialog.full input,dialog.full select{font-size:16px;padding:11px}
 .bt{position:relative}.bt-m{width:100%;text-align:left;padding:10px;display:flex;flex-direction:column;gap:2px;min-height:62px;font-weight:600}
 .bt.sel .bt-m{border-color:var(--acc);background:var(--accbg)}.bt-q{position:absolute;top:6px;right:6px;display:flex;align-items:center;gap:4px;background:var(--acc);color:#fff;border-radius:16px;padding:2px 4px 2px 2px}.bt-q button{width:26px;height:26px;padding:0;border-radius:50%;background:#fff;border:0;color:var(--acc);font-size:16px;line-height:1}.bt-q b{min-width:18px;text-align:center}
 #bbar{position:fixed;left:10px;right:10px;bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:7;display:flex;justify-content:space-between;align-items:center;background:var(--dark);color:#fff;border-radius:14px;padding:8px 8px 8px 16px;box-shadow:0 6px 18px rgba(0,0,0,.25)}#bbar button{padding:12px 18px}
-#bitems{padding-bottom:80px}.bgrid .bt-q button{min-height:0;padding:0;width:26px;height:26px;display:block;text-align:center;flex-direction:row}#bcats button{padding:9px 14px;font-size:14px}
+#bitems{padding-bottom:80px}.bsub{grid-column:1/-1;margin:10px 0 0;padding-bottom:4px;border-bottom:2px solid var(--acc);font-size:19px}.bsub:first-child{margin-top:0}.bgrid .bt-q button{min-height:0;padding:0;width:26px;height:26px;display:block;text-align:center;flex-direction:row}#bcats button{padding:9px 14px;font-size:14px}
 .toast{left:12px;right:12px;text-align:center}dialog .toast{position:fixed;top:12px;z-index:999;background:#A4262C}
 :root{--bg:#fff;--card:#fff;--ink:#1A1613;--mut:#7A7064;--line:#ECE6DA;--acc:#1A1613;--accbg:#F6F2E9;--ok:#3F6B4A;--bad:#9B3B33;--dark:#1A1613;--gold:#A8843A;--goldhi:#D3B26A}
 body{font-family:'Hind Guntur',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:15px;line-height:1.55;color:var(--ink)}
@@ -178,7 +178,7 @@ dialog,dialog.full{border-top:3px solid var(--gold)}
 </div>
  <div id="v-bill" class="hide">
   <div class="tabs noprint"><button data-b="new" onclick="bt='new';rbill()">New bill</button><button data-b="list" onclick="bt='list';rbill()">Bills</button></div>
-  <div id="bnew"><div id="bwarn" class="mut" style="margin-bottom:8px"></div><div class="tabs" id="bgrp"></div><input id="bq" type="search" placeholder="Search item" oninput="rbnew()" autocomplete="off" style="margin-bottom:8px"><div class="tabs" id="bcats"></div><div id="bitems" class="bgrid"></div></div>
+  <div id="bnew"><div id="bwarn" class="mut" style="margin-bottom:8px"></div><div class="tabs" id="bgrp"></div><input id="bq" type="search" placeholder="Search item" oninput="rbnew()" autocomplete="off" style="margin-bottom:8px"><div id="bitems" class="bgrid"></div></div>
   <div id="blist" class="hide"><div class="card"><label style="margin-top:0">Date</label><input type="date" id="bdate" onchange="rbill()" style="width:auto"><div id="bsum" style="margin-top:8px"></div></div><div id="bbills"></div></div>
  </div>
 <div id="v-set" class="hide"><div id="setpage"></div></div>
@@ -550,16 +550,16 @@ function rbill(){
  $('bnew').classList.toggle('hide',bt!=='new');$('blist').classList.toggle('hide',bt!=='list');
  bt==='new'?rbnew():rblist()}
 function rbnew(){
- const cats=DM.cats,gOf=c=>c.g||'Lunch';if(bcat>=cats.length||gOf(cats[bcat])!==bg){const f=cats.findIndex(c=>gOf(c)===bg);bcat=f<0?0:f}
+ const cats=DM.cats,gOf=c=>c.g||'Lunch'
  const none=cats.reduce((a,c)=>a+c.items.filter(i=>!(+i.p>0)).length,0);
  $('bwarn').textContent=none?`${none} items have no price yet and can't be billed. Set prices in Settings › Billing prices.`:'';
  const q=($('bq').value||'').trim().toLowerCase();
- $('bcats').style.display=$('bgrp').style.display=q?'none':'';
+ $('bgrp').style.display=q?'none':'';
  $('bgrp').innerHTML=['Breakfast','Lunch'].map(g=>`<button class="${g===bg?'on':''}" onclick="bg='${g}';rbnew()">${g}</button>`).join('');
- $('bcats').innerHTML=cats.map((c,i)=>gOf(c)===bg?`<button class="${i===bcat?'on':''}" onclick="bcat=${i};rbnew()">${esc(c.name)}</button>`:'').join('');
- const list=q?cats.flatMap((c,ci)=>c.items.map((it,j)=>[ci,j,it]).filter(x=>x[2].n.toLowerCase().includes(q))):(cats[bcat]?cats[bcat].items.map((it,j)=>[bcat,j,it]):[]);
- $('bitems').innerHTML=list.length?list.map(([ci,j,it])=>{const l=cart.items.find(x=>x.n===it.n&&x.p===+it.p),n=l?l.q:0;
-  return +it.p>0?`<div class="bt ${n?'sel':''}"><button class="bt-m" onclick="addBill(${ci},${j})"><b>${esc(it.n)}</b><span class="mut">${mny(it.p)}</span></button>${n?`<span class="bt-q"><button type="button" onclick="decBill(${ci},${j})">−</button><b>${n}</b></span>`:''}</div>`:`<div class="bt"><button class="bt-m" disabled><b>${esc(it.n)}</b><span class="mut">Set price</span></button></div>`}).join(''):`<div class="empty">${q?'No item found.':cats.length?'No items in this category.':'No billing menu yet. Add a category in Settings › Billing prices.'}</div>`;
+ const tile=(ci,j,it)=>{const l=cart.items.find(x=>x.n===it.n&&x.p===+it.p),n=l?l.q:0;
+  return +it.p>0?`<div class="bt ${n?'sel':''}"><button class="bt-m" onclick="addBill(${ci},${j})"><b>${esc(it.n)}</b><span class="mut">${mny(it.p)}</span></button>${n?`<span class="bt-q"><button type="button" onclick="decBill(${ci},${j})">−</button><b>${n}</b></span>`:''}</div>`:`<div class="bt"><button class="bt-m" disabled><b>${esc(it.n)}</b><span class="mut">Set price</span></button></div>`};
+ let h='';cats.forEach((c,ci)=>{if(!q&&gOf(c)!==bg)return;const its=c.items.map((it,j)=>[j,it]).filter(x=>!q||x[1].n.toLowerCase().includes(q));if(!its.length)return;h+=`<h3 class="bsub">${esc(c.name)}</h3>`+its.map(([j,it])=>tile(ci,j,it)).join('')});
+ $('bitems').innerHTML=h||`<div class="empty">${q?'No item found.':cats.length?'No items here.':'No billing menu yet. Add a category in Settings › Billing prices.'}</div>`;
  rcart()}
 function addBill(ci,ii){const it=DM.cats[ci]&&DM.cats[ci].items[ii];if(!it)return;const l=cart.items.find(x=>x.n===it.n&&x.p===+it.p);l?l.q++:cart.items.push({n:it.n,p:+it.p,q:1});rbnew()}
 function decBill(ci,ii){const it=DM.cats[ci]&&DM.cats[ci].items[ii];if(!it)return;const i=cart.items.findIndex(x=>x.n===it.n&&x.p===+it.p);if(i>=0)qty(i,-1)}
