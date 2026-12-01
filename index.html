@@ -595,6 +595,9 @@ function rcptHtml(b){const c=DC,tm=new Date(b.time),w=c.paper==='58'?'48mm':'72m
  ${row('Subtotal',b.sub.toFixed(2))}${b.disc?row('Discount','-'+b.disc.toFixed(2)):''}${b.gst?row('GST '+b.gstRate+'%',b.gst.toFixed(2)):''}${b.ro?row('Round off',(b.ro>0?'+':'-')+Math.abs(b.ro).toFixed(2)):''}
  <div class="r" style="font-size:15px"><b>TOTAL</b><b>₹${b.total.toFixed(2)}</b></div><div>Paid by: ${esc(b.pay)}${b.pay==='Credit'&&b.custName?' ('+esc(b.custName)+')':''}</div><hr><div class="c">${esc(c.footer)}</div></div>`}
 const rcptDoc=(inner,paper)=>`<!doctype html><html><head><meta charset="utf-8"><title>Bill</title><style>@page{size:${paper==='58'?'58mm':'80mm'} auto;margin:2mm}*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff;color:#000}body{font:12px/1.35 ui-monospace,Menlo,Consolas,'Courier New',monospace;-webkit-print-color-adjust:exact;print-color-adjust:exact}.rc{width:100%!important;max-width:${paper==='58'?'54mm':'76mm'};margin:0 auto}.rc hr{border:0;border-top:1px dashed #000;margin:5px 0}.r{display:flex;justify-content:space-between;gap:6px}.r span:first-child{overflow-wrap:anywhere}.c{text-align:center}</style></head><body>${inner}</body></html>`;
+/* Ctrl+P / browser Print while a bill is open: print only that receipt, not the whole app */
+window.addEventListener('beforeprint',()=>{if($('rcd').open&&rcur){$('rcpt').innerHTML=rcptHtml(rcur);document.body.classList.add('pt')}});
+window.addEventListener('afterprint',()=>document.body.classList.remove('pt'));
 function printBill(b){if(!b)return;
  const html=rcptDoc(rcptHtml(b),DC.paper),f=document.createElement('iframe');
  f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0';
