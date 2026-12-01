@@ -665,7 +665,7 @@ function importBackup(inp){const f=inp.files[0];inp.value='';if(!f)return;const 
 /* cloud sync */
 function sSync(el){const c=eff();
  el.innerHTML=`${shead('Cloud sync')}
- <div class="card"><div class="row" style="align-items:center;flex-wrap:nowrap"><div><b>Status</b><div class="mut">${online?'Connected. Changes appear on every phone within seconds.':'Not connected. Data stays on this phone only.'}</div></div><span class="syncst tag ${online?'ok':''}">${esc(syncLbl)}</span></div></div>
+ <div class="card"><div class="row" style="align-items:center;flex-wrap:nowrap"><div><b>Status</b><div class="mut">${online?'Connected. Changes appear on every phone within seconds.':'Not connected. Data stays on this phone only.'}</div></div><span class="syncst tag ${online?'ok':''}">${esc(syncLbl)}</span></div>${lastErr&&!online?`<div class="bad" style="margin-top:8px;font-size:13px">Problem: ${esc(lastErr)}</div>`:''}<div style="margin-top:8px"><button class="sm" onclick="diagSb()">Check connection &amp; tables</button></div><div id="diag" style="margin-top:8px;font-size:13px"></div></div>
  <div class="card"><h2>Supabase project</h2><label style="margin-top:0">Project URL</label><input id="sb-u" value="${esc(c.url||'')}" placeholder="https://xxxx.supabase.co"><label>Anon / publishable key</label><input id="sb-k" type="password" value="${esc(c.key||'')}">
  <div class="row" style="margin-top:12px;justify-content:flex-start"><button class="pri" onclick="saveSb()">Save &amp; connect</button><button onclick="useLocal()">Use this phone only</button></div></div>
  <div class="card"><h2>Backup</h2><p class="mut" style="margin:0 0 8px">Now on this phone: ${S.orders.length} orders, ${S.cust.length} credit customers, ${S.tx.length} credit entries, ${(S.bills||[]).length} bills. Download a copy every few days and keep it safe (WhatsApp it to yourself).</p>
@@ -684,6 +684,12 @@ const SB_URL='https://bskojwbknbyijbvsiyvz.supabase.co',SB_KEY='sb_publishable_D
 let sb=null,online=false,tm=null,chans=[],fl=Promise.resolve(),snap=null;
 try{snap=JSON.parse(localStorage.getItem('navya_snap'))}catch(e){}
 const TB={navya_orders:'id',navya_customers:'phone',navya_tx:'id',navya_settings:'key',navya_bills:'id'};
+let lastErr='';
+const fmtErr=e=>{if(!e)return'';const t=typeof e==='string'?e:[e.message,e.details,e.hint,e.code&&('code '+e.code)].filter(Boolean).join(' | ');return t||(()=>{try{return JSON.stringify(e)}catch(_){return String(e)}})()};
+async function diagSb(){const el=$('diag');if(!el)return;if(!sb){el.innerHTML='<span class="bad">Not connected yet. Tap "Save &amp; connect" first.</span>';return}
+ el.textContent='Checking…';const out=[];
+ for(const t of Object.keys(TB)){try{const r=await sb.from(t).select('*',{count:'exact',head:true});out.push(r.error?`<div class="bad">✗ ${t}: ${esc(fmtErr(r.error))}</div>`:`<div class="ok">✓ ${t} (${r.count??0} rows)</div>`)}catch(e){out.push(`<div class="bad">✗ ${t}: ${esc(fmtErr(e))}</div>`)}}
+ el.innerHTML=out.join('')}
 const miss=e=>!!e&&/PGRST205|42P01|schema cache|does not exist/i.test((e.code||'')+' '+(e.message||''));
 const SQL=`create table if not exists navya_orders(id text primary key,data jsonb not null);
 create table if not exists navya_customers(phone text primary key,data jsonb not null);
@@ -769,9 +775,9 @@ async function connect(url,key,quiet){
   sb=supabase.createClient(normUrl(url),String(key||'').trim(),{auth:{persistSession:true,autoRefreshToken:true}});
   sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'){online=false;pill('Sign in')}});
   const{data}=await sb.auth.getSession();
-  if(!data.session){try{await start();if(!quiet)toast('Cloud sync is live');return true}catch(e){online=false;if(/row-level|permission|42501|JWT/i.test((e.code||'')+' '+(e.message||''))){pill('Sign in');openLogin()}else{pill();if(!quiet)toast('Could not connect: '+(e.message||'check the SQL'))}return false}}
+  if(!data.session){try{await start();if(!quiet)toast('Cloud sync is live');return true}catch(e){online=false;if(/row-level|permission|42501|JWT/i.test((e.code||'')+' '+(e.message||''))){pill('Sign in');openLogin()}else{pill();lastErr=fmtErr(e);if(!quiet)toast('Could not connect: '+(lastErr||'unknown problem'))}return false}}
   await start();if(!quiet)toast('Cloud sync is live');return true
- }catch(e){online=false;pill();if(!quiet)toast('Could not connect: '+(e.message||'check URL, key and SQL'));return false}}
+ }catch(e){online=false;pill();lastErr=fmtErr(e);if(!quiet)toast('Could not connect: '+(lastErr||'unknown problem'));return false}}
 function openLogin(){try{$('lg-e').value=localStorage.getItem('navya_email')||''}catch(e){}$('lg').showModal()}
 async function doLogin(ev){ev.preventDefault();
  const email=$('lg-e').value.trim(),r=await sb.auth.signInWithPassword({email,password:$('lg-p').value});
