@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#1c1917">
+<title>Hotel Navya Catering</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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"><link rel="apple-touch-icon" href="data:image/png;base64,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">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--card:#ffffff;--ink:#1c1917;--mut:#6b6560;--line:#e5e2dd;--acc:#c2410c;--accbg:#fff1e6;--ok:#047857;--bad:#be123c;--dark:#1c1917;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:84px}
+header{background:#fff;color:var(--ink);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+header h1{font-size:17px;margin:0}header small{color:var(--mut)}
+main{max-width:1000px;margin:0 auto;padding:14px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 12px;font-weight:600}
+button.on,button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button.sm{padding:4px 9px;font-size:13px}
+.tabs button{white-space:nowrap}
+.grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:800px){.grid{grid-template-columns:3fr 2fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.card.hl{border-color:var(--acc)}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;flex-wrap:wrap}
+.mut{color:var(--mut);font-size:13px}.num{font-variant-numeric:tabular-nums;font-weight:700}
+.bad{color:var(--bad)}.ok{color:var(--ok)}
+.tag{display:inline-block;background:var(--accbg);color:var(--acc);border-radius:8px;padding:2px 8px;font-size:12px;font-weight:700;margin:2px 2px 0 0}
+h2{font-size:16px;margin:0 0 8px}h3{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin:12px 0 4px}
+.dish{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:12px}
+.kpis div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+.kpis b{display:block;font-size:20px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -2px 10px rgba(0,0,0,.05);padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;justify-content:center}
+nav button{flex:1;max-width:220px;background:#fff;border-color:var(--line);color:var(--ink)}
+dialog{border:1px solid var(--line);border-radius:16px;padding:16px;width:min(640px,94vw);background:var(--card);color:var(--ink);max-height:90vh}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+label{display:block;font-size:12px;font-weight:700;color:var(--mut);margin:8px 0 3px;text-transform:uppercase}
+input,select,textarea{width:100%;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;max-height:150px;overflow-y:auto;margin:6px 0}
+.chip{padding:4px 9px;font-size:13px;border-radius:16px}
+.empty{text-align:center;color:var(--mut);padding:24px}
+.hide{display:none!important}
+@media print{.pr{display:block}header,.tabs,nav,#orders,.noprint{display:none!important}.grid{display:block}body{background:#fff;color:#000}}
+.pr{display:none}.toast{position:fixed;top:64px;right:12px;z-index:99;background:var(--dark);color:#fff;padding:10px 14px;border-radius:10px;font-weight:600}
+nav button.on{background:var(--acc);border-color:var(--acc);color:#fff}dialog form>.row:last-child{position:sticky;bottom:-16px;background:var(--card);padding:10px 0}
+button:disabled{opacity:.5;cursor:default}
+.xs{border-collapse:collapse;width:100%;font-size:12px;margin-bottom:14px}
+.xs th,.xs td{border:1px solid #9a948c;padding:4px 6px;text-align:left;vertical-align:top}
+.xs th{background:#f1eee8;-webkit-print-color-adjust:exact;print-color-adjust:exact;white-space:nowrap}
+.xs td.n{text-align:right;font-variant-numeric:tabular-nums}
+.xs tfoot td{font-weight:700;background:#f7f5f1}
+.xt{font-size:15px;font-weight:700;margin:0 0 2px}.xsub{color:#555;margin:0 0 8px;font-size:12px}
+#psheet{display:none}
+#sheetd{width:min(1100px,96vw)}#sheetbox{overflow:auto;max-height:68vh;color:#000;background:#fff}
+@page{size:A4 landscape;margin:10mm}
+@media print{body.ps main,body.ps header,body.ps nav,body.ps dialog,body.ps #toasts{display:none!important}body.ps #psheet{display:block;color:#000;background:#fff}body.ps{padding:0;background:#fff}}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:8px}
+.bgrid button{text-align:left;padding:10px;display:flex;flex-direction:column;gap:2px;min-height:58px}
+.bgrid button:disabled{opacity:.45}
+#rcpt{display:none}
+.rc{font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;color:#000;background:#fff;page:receipt}.rc58{page:receipt58}
+.rc hr{border:0;border-top:1px dashed #000;margin:5px 0}.rc .r{display:flex;justify-content:space-between;gap:6px}.rc .c{text-align:center}
+@page receipt{size:80mm auto;margin:2mm}@page receipt58{size:58mm auto;margin:2mm}
+@media print{body.pt main,body.pt header,body.pt nav,body.pt dialog,body.pt #toasts,body.pt #psheet{display:none!important}body.pt #rcpt{display:block}body.pt{padding:0;background:#fff}}
+nav button{padding:8px 4px;font-size:14px}
+.srow{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;padding:14px;margin-bottom:10px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.srow b{display:block;font-size:15px}.srow>div>span{color:var(--mut);font-size:13px;font-weight:400}.srow .sr-r{display:flex;align-items:center;gap:8px;flex-shrink:0}.srow i{font-style:normal;font-size:22px;color:var(--mut)}
+.shead{display:flex;align-items:center;gap:10px;margin-bottom:12px}.shead h2{margin:0}.stitle{font-size:22px;margin:2px 0 6px}
+.sbar{position:sticky;bottom:calc(70px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;justify-content:flex-end;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;margin-top:12px;box-shadow:0 4px 14px rgba(0,0,0,.08);z-index:5}
+.erow{display:flex;gap:6px;align-items:center;margin:6px 0}.erow input{flex:1;min-width:0}.erow input[type=number]{flex:0 0 92px;width:92px}.erow .en{width:22px;color:var(--mut);font-size:13px;text-align:right}
+.olist{margin:8px 0 0;padding-left:24px}.olist li{padding:4px 0;border-bottom:1px solid var(--line)}.lr{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#setpage details{border-top:1px solid var(--line);padding:8px 0}#setpage summary{cursor:pointer;padding:4px 0}
+.tag.ok{background:#d1fae5;color:#047857}
+dialog.full{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;padding:0;border:0;border-radius:0;overflow:hidden}
+dialog.full[open]{display:flex}dialog.full form{display:flex;flex-direction:column;width:100%;height:100%}
+@media(min-width:700px){dialog.full{width:min(640px,96vw);height:min(92dvh,880px);margin:auto;border:1px solid var(--line);border-radius:16px}}
+.ohead{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
+.osteps{display:flex;gap:6px;padding:8px 14px;border-bottom:1px solid var(--line)}.osteps button{flex:1;padding:8px 4px;font-size:13px;background:#f4f2ee;border-color:#f4f2ee;color:var(--mut)}.osteps button.on{background:var(--acc);border-color:var(--acc);color:#fff}.osteps button.done{background:#d1fae5;border-color:#d1fae5;color:#047857}
+.obody{flex:1;overflow-y:auto;padding:6px 14px 18px;-webkit-overflow-scrolling:touch}.obody section{display:none}.obody section.on{display:block}
+.obar{display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:#fff}.obar button{padding:12px;flex:1}.obar #o-next,.obar #o-save{flex:2}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{flex:1;min-width:0;padding:10px 6px;font-size:14px}
+.osel{background:#faf8f5;border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:12px}
+.obal{display:flex;justify-content:space-between;align-items:center;background:#faf8f5;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px;font-size:17px;font-weight:700}
+dialog.full input,dialog.full select{font-size:16px;padding:11px}
+.chips{max-height:210px}.chip{padding:8px 12px;font-size:14px}
+.logo{height:44px;width:auto;border-radius:8px;display:block}
+.bt{position:relative}.bt-m{width:100%;text-align:left;padding:10px;display:flex;flex-direction:column;gap:2px;min-height:62px;font-weight:600}
+.bt.sel .bt-m{border-color:var(--acc);background:var(--accbg)}.bt-q{position:absolute;top:6px;right:6px;display:flex;align-items:center;gap:4px;background:var(--acc);color:#fff;border-radius:16px;padding:2px 4px 2px 2px}.bt-q button{width:26px;height:26px;padding:0;border-radius:50%;background:#fff;border:0;color:var(--acc);font-size:16px;line-height:1}.bt-q b{min-width:18px;text-align:center}
+#bbar{position:fixed;left:10px;right:10px;bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:7;display:flex;justify-content:space-between;align-items:center;background:var(--dark);color:#fff;border-radius:14px;padding:8px 8px 8px 16px;box-shadow:0 6px 18px rgba(0,0,0,.25)}#bbar button{padding:12px 18px}
+#bitems{padding-bottom:80px}.bgrid .bt-q button{min-height:0;padding:0;width:26px;height:26px;display:block;text-align:center;flex-direction:row}#bcats button{padding:9px 14px;font-size:14px}
+.toast{left:12px;right:12px;text-align:center}dialog .toast{position:fixed;top:12px;z-index:999;background:#be123c}
+</style>
+</head>
+<body>
+<header><div style="display:flex;align-items:center;gap:10px"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAACVBAMAAAAQ4dpPAAAAMFBMVEX/2AD/0gD+zgD7zQD+ywD+ygD7ygDzwQDLnwCPbQBNOQARDAADAgABAQABAAAAAAC8WddyAAAlDklEQVR42r1ceXwUVbb+blWQsCR9qxMgLElXd8IikKSSAOIoIZKAOE8WISKO2wzbOL4BgdFBmYfi4L6AwjguiAuODDsKLkCABHAl6aTTAdnS3dWJgiBJ3e4wGEJX3fdHdzbSWUDeu3/kl+6uuvXVveece3bC8asG92gAKLE1/dLwMAASsV71tORXwHJzhhg5+H+VhwHgIAAQqwS/tINQ2/8rrGqNkXQAfC9nGhgHOAPnEABQAgkSJPEWAC5GzPL/CyzDw5ABYA9nmsarN3sAQgHCCSg4o4wzwJyRQYmV0BxAd1wxsiuH5WKiAgTyNU2r3uwhVMoBADDKCYBqP+WUADCMbZyRaVZJkpIUGCWS7f8QVrWHpEPfxzStajWTemTVf8+KOOEMACQBNhkANAnAHk2TxqWZpSQFdpL+fwTLxTKAPE1zrWYkZgoAIJDPACB2DAUkRjVANfR8gNGYMQDACU6W+KalS7Zs6I5Ees1hcbcvHefyq91v+6RcADD2MmCsVSKU0CBxARzQAGjQULVZY+ZhMjiTUF58/hGrORd6afo1huWqUZDnqT60zZwLRpGnsf5TJSoRWi8Nmg89nzOuae49jCQpnJHu+Z5eC639Fb3URq8dLJcvHXnu8pfNSYomIc8jPCpJUpDYg7KTNDxMA4CQPCvycE3b7YgZA01CYGvnhbYOrliHYBklGchzH18xIAtAYGunmZJVilUAFwMkQQ4v/TkDSQf43mrNtdrXP4v7qLG580JbLuwx8jWAxYtj5MLiE8sHZGmE5nkGzpBs2YBRgvZ53q1BVGDs1TwntsWM0QgNvHtXeuLU9hesfVh6mRLYWv63AVnVZuSpi6zmJAUu1soihT00RQX61mrXO+IUjdDA1vFjhivtLVi7sFyivNH9Vs1Uw2s9uf+vNls2dMeViUZwNxMV5Lk9b8feokE6+eXTttx2FqwdWIYjPbDm2w9mcx+99P4iW/8s2ImNXsV5VSIq2OOqenm4XC1Eb7luWf8se8ZVw9LLlN32v421eISEzbdmDLvlykR1OGY+8X4uV62FpYsyprpE+epgucR+W75dOUvTbCcPP9IxFmoP2KaqXV9P1nzy7kFTZuuV8tXAciVeWvNip9GMRG+5dcxwxSVY8SuHq0YJbD3+5Gy3JF1at2x4ZmnalcNyJRbu+dtsTTN3+/SRjjB1h6i/OEbOc+/8ehIj3d9/bsDk4lYmFZe2jiovf8V9qO2zwzIrc4z90vXXABVIn+jim5UI84b0C2ey3+rtyy7ufWWr5Urc/e3rE70S3fRgeq7uTMM1G64aJc/+ypRqn3V35LLc8OvVGixX4u6dH03ShOiPHx2RZU+kuIbDKMm49O76U6M14VDtqvC4WoGli7u/WDdak6I++8vY5GtCVZez+NZv1k3yCH2/WJXrCKOCRIRHVXnii3WTmND9o3/M0iuvOSok6mXTqPkfEwtw21xyRxhcYWEZZUPWfp7CSL/P/zHLFVZWGSogyMG/gIuBpMNwUACcIU0FoCFGdgMwh91/McU+jmDlZPbjbX8WJ6gtH8HDjJK6v/eclXPnjLjV3M7bH+Wc8w5d2GwU8UPPRMzOGZc2fVugxY/hVss9dPXTD2jEtOPpWa3JlSIGkOxAAUCy9cQ8BmGqO+FjCgCc3VEAALxTckkTU7aF9pqjDweemgh0OUQTbO1vom7b8OeZYLQNVI6jR4Ca7D0FQGVW2dnvniB/ZL/X//x7AMDKiZspwLqk3vSyAv0mKOElwOrhyZ0exVP3sx8LpKwW5NVi/YySXdZZd46d2qONHXTtWiDR1a7vFkgxq8vr5uOx+WmR+RcBIlGgS918SYpJw3uFr0rS9Xs9rcyx6618XlL3VM+cnDnkJf2yq1pK+ZKhb5w7Flf31aK5xa2yoJR4rPL0Vl+3nypPbanYvGrBmKQPrBGZe5ePqji9Ltcy7kw39+ujbu7c57YnB/zljlZEnppRbT89psyGIrn2phXJw4W2N1FPfWtdChX6Dptd3IZgsEsMumwHiD1lWPLwHCxe98qSOXd+wXAnoMPB7kTd5zoBdEd42oLsGstL3pml3sauc2v3PERps+uEy/e0bM9TE6F2rx1b1Za4EgngsAOAsk88Fl9cPNB1/Y5kOwPs9mllBLDbr5usMCCmddnlGjflxGp53PitMipvLUxR21ot95C1kxjSP3tzVE2bAjGCIQM4DIg/JX+viLrO4s+LAJAmqABIBlZPoVRsU6a6+ud88dKjudqTo3HhpR73tQ5LTUj850epJnLykQmVbWt8OrDZ5GMAGAgAL1CV4gxujwMwbeLzZ7Qr66vGYToenXn2S2pMWCw33cZmsNzW0rp5d/hIv4icMqXtKUXe+zFR7segM1AAsoloTX7uPQ2Dg+DbGjGucW/cS2ePZzUqu7VoQSurZdj2jn5mhgfk8zeTxXbPtU53AJcaP5qaEihOPc9XdeRsdOVqc8ksz7wUeurfSbISFpazrmbvs5mEdm13CwGQihzgCD0tAAwArJrU+JvoWxSo6dCZ7Zh5dknM1DOfwvhd4YSwnKgPLb392/thIjuHlXXElMjJyaEAoeAA4OCCtyk9HG5UHIvbmCTlyPi7N375YD+KHzfvcIRbrbIznfY+mwlf/NOjxI68qYswBoCCl9qiVB8kH2gDQ8hQ1PgQbbQlaYRk0fMnqzLugUw+atPaMKulD9l/77cPgFhPz6xsH1OAgtoEAHqc4/oKj5ognpYpGOAFABElJfa+DojQdbtzdVuUL7qmPrX+ndzFMq882bhcjbDKtsTan1WBS9OK299CnYekBHeMoanlaeKm5JpRsh4ADBU6dGRkZKypceioycgYPL9t8jr8x7HvfHrjNskUn5fcAlbVkA/Sv30AIDvvM7e/WKJGaaUaAyDjyJLPl2z52aG/XgbRoKZKQNSU1M2bNi6gikhObtr0VjuyJuX7W/SN455UcX5Pw3LVH9X8xMfd738Cteg7E+2bXsYPBwsCQy365mNEGpjz0+E637N3PN7luh/yHBF9e3c+9+W3+uvlqzqteOfImUOnNm68bwxpk6d7DPafP/nfe0jnJP90obmJoesDn4x7IJMJB77qgA/dcWo7J9tP7Vyain/5K0/sXEEeG5FqVY89MJl8vJ7+9HAWYM84XDDBAuwhmUMWknamOzOv4osjpR7B+3xIdtXDcnz9ly8//cHHowYvFDrAhUWME+QUMY3QHF3MY+gxSgSKPIQiVilinAEQJhUEfeKdJrdHqcIqx/UPJ6eg4ekhWLpx2w1LhyaAVLxJlSs2rxIBveyKb2sq5fol+96sKPOSA18GLZqQ3Co7Wt1/H7NQ8mPHZJZRApB0owQQ0pDoYohRAOgOgKTDKAmSreJioX/am052/tlR+GTUaNP0sqabqPO/fvOcs0xFv9HKr3nrqx5VUfH0BWelzzjqFBthuconJpUuqiA+50e2ywjeHWINa7OPggyAewAANlSz+qttQROyqRiX63+21d+Aln5XXnqgNG7ixFTTwXU2uQGW44BjyNyoTCJFrG1tD9VW+VOVr8FyueLjpae/qeTdU7OUeli6cXf0xC73p9CozCZ7aFTIqKcTiClCPU0BADIA8OLQv/ZGMas0+YDmP4uKHpKWokxbEutXpXGDDmr+iO1iPcl7T5ZVzHNOVH1lTTVXzgBd31MfA6NKk4+CIkI9HnxKhbWoYRMHAuXNN5EoJPRzL34pP/TdIy2P7JiBz5C1H0xE8X6bHFotx4EjOyqfqVSFgzWX7aGuRwYlCP3bQgHQ9UgTA4CufhGO0t8DAF2hfPJqPa73FOxvfgRGnscj7zMAdEVycmiyzjtlueUpu0gbfKqSBZkuAoA+5LnuM7iPoftCNbEFMWaIOgBxyS0xMoBHX8kAcHgpAKgzHQCM8t9/WRN0ZuvjKdCLJjIKluUAAOP7p0AG+jIA0UtBOiVzAiBZbWk8io7hK9a/XUb85aNCRzUpLuBJ/FMgOulylVIQNqTqXNNwblAZA8TrclapmoevGivCGOrL1zRN8y/Xb1jCNY+msTM5kxUl900H14xbPtY0jbFT/xonCrP+qTHUPT05zdA5YxrXHOeiWxJ98hT1rgsHELG8nhMdZQf1/7o9KpOQP9paSq3XPuQMgPR9cIPruqb6Tl0AoOtdEyQGkB8+t/XpagEQ/cB8AGq/v35CLnzw9XYGxJZdCN4j0+8vqOz0XBMYJI2c9rdkeO7YUdkp8gfie4wqEAAe5cFX5hJKiTOrBSrDPrIsSPKROxwAXM55MBbaGeArAfEA4Nf7qyrmUQAkUAwg3gFE/WWsFQCq4FIB3QMkL7PLODEaHoDTGMMbRpGQRhzYR8B7q8FNNBK+8vmoxhmIqSWHKGkIasZyYTKAxFgTTFIaBSqOp2IOAwB3zHkLQODzWAAQBUCifXopQGi0F0Cph9KyRNEY6i3FHIAwPcXpaIkrPpsllwH+8hRAAIjbAaJUU3QPa3CyoHiA/5WDjtBHsSIYz4y2+QD4t8RHD1TBQd6jADhfSU5TWjGPgrPeFQwQjltqvp+gcL6Sp1i9AEUdC6fWO/9bMgERyzkgAM7iVKQhkAVTbDglPhiEZsDdRU0J1RjqZTCnSgApgWWMDwD4ARUAB/yjEs9bAFChPAp6dy+6L/SCuEXfURsIwEh5SphdFEc4GDTNVKZCAHBWNtKgcXDKWok9UAD86ycsKhqMG26sJKdjJ3IA0QdVkgqAD/IxoHIfhRWIGlkKovmWy0DCSsaH+eEsjI8pvWUeBcN/VoRzcCeP8YJR029VBgHG0ApmACCIaM37HqECQGDgh01gV5ZA9GfJAHhvVlM5kQKAhwLsjMX4A4GcrlAOJO9wlG2wkKPxFKiiuvm8hQMURikLZxHfCwpmMEAA59uZKUYFJwdpeFykMsho4kPJjV9qx1N1yehVCgAu6pcBwP9OFAAVplgnxCP3KQCvUw3dTWm6IhtDvUhZwCQCsKi7K9QwxHU+QQajvnMpEABeQSExAL5WYIHc4AUYtME7HGAhXyjRELWAjxEB+JfH0zgHAOKhMIb6mI8CiB74CQD/ptSUZSx5dhk4X6vxWG2go/68bTmiBxYwoFM+h4CaElOQ4QhJbgUWz55MQQGjKBmAI0TxQKyD3BtEGH8LAcCjD6rcWElOJ8iAJZsBIMXYB/JFAgUpZqSMGkEfgLM8OcxzLGMqqMSQDwhQPakhhmt9/DgKAOB/5WD9acaNlewUFX9IoACiD3qFeQBwm8qIByCpFBCcS7IAfv2OY6moGS3D6U4Vf0xQhIcBMLI87HN893IOZvJBAOpkcKBNmyn+7lKAgw+yV9dPUALiT1F8QZpX/YctFICjKtVZaDJmBPl9gAMAL/di1DNlAM4q8KWKh6MVUAp+MAxxiX4LBbjJqQr1aR4AbQ2ZCHz/CoUEXFiSGiKKimOpELg7upcKEJyLRgwDUPOEgSrZlFQJAMlTDwPwu7b7vlcAY6jXEVioug3ZAQCDWDjqqqGEAfGMCaA+AgASGG3dIRk98jA0IDDww0bhH70g0SaP8QG85klLyp1eADAwlAEyC/L7YgpglwlloxRw/jqLTkq0pcepYCFZ0nL0KAAQDwhGfPB4EdVWDcQawJKxmEoAxL+l0HoZzyW7vaR0HgAYhAsUAE84yFex00GOFs5bAUAgo/7uBUg1KInaa7en1VAK+DfHhzPMbD6Ac4YIcB8AwOxtTTwgChAdN6yiAGH6dhaieAs5V69Q827bE0xztzOgq/obRv0hWzO59wwLwJljkh9wHo2HvxwA4lnwxAr3pLTQ1kZwXkEAFt3FJ7A2iD55yGSHBpiiyqlSDPhOAv43WdAEA+KZXBN8qfJ9FKRex42Zn88A8dgEEcDZrBI8DwaSrgHQog/KYSwmQqmPg1EBcIIT3WJlbXuOjmSKAGc1S+AAUHHCwjBgzpyMOcEYYnkKHagCqFlxxmIsCNmU4uF4ECDqL2qQ4kGnTZs5YrgCBtDeatgH3ht0eUYAjJnUPiCZaBNY8uAZFgD8+rUsGkA1ZVWuQ5JWTCWACCueiu/jowAMBlOSU6mX2l4ToCfVAJyvVOB2QyMop5RRoCohzGIRDoBwS9AHQTwgo378si1YQtkraxnhEDQAxtAPYLrVwihhfBMAGD4TeaAA4H3WMlMDjcp9mQmAAYAYAP5IwX2crgbApOVhnISCj9aAweAR4KBaRAEOm35sM92GRP3pr/3qk9k4X5VgygjSRpftDLzvAZkmUAaAkaONxqna4HF0HrUgIiMYB93MKKhYHU5Mek2VrMFjQ/0c6KG2TV3W4sUVBfUy3gA5nZQFADgCAFEMzBpSY0ljrKEJUZ/NOuzMDSqQE7YDCCR8Yg0rkSiDSCIAgICXRSc6TG0eQELsyGWW+v+3mohvlBsA2ACVAqT8flwstQAmmMY3iWYEZweMoR84IojuBQA/JQB8Ub5WM16ACBAA3MSi0qnfKbd1YMf3m+svAEAN4KzsE4KywfjZRwH/iqeQHsRg2BpDIKQeHOcfmujCYJ64OlCVAU7K7w8XQAUD4BUACo3/hvkr7jGxNrdRPHzDJyGbozuDsSC4tjzolzZKCZkXfClzOMXTYEiJrQi+3pgaBgZheVhaJhSgTAAUDkCVauSb2oaF5KmTQ6tpWcZMsc4QT8+jnPE+XudhCwCQ05cvuQLAsVUGLKHpfVEUFIyXtv44gZB+hJKac/HRA7cxtCdS682eRnIWDlvgo8j0AQNVAPCNukx6OwAIZ0fjG4mG1Je5AAMfFE5xBmcAhQBwyiC8C0v65KqUcF61Jss1vTSoUuwzocF2MyRQDfvLo1Ju8V0eZlZDJKwP9RYQX6P6ErSlXEbLp2mAFAEIQoUJFOD7K4+kusPstmoBOIoZAAjfv0IBKOIJmdGoBr5hnEBYLnsECjTQXP29AAgc+uvgiArthk5BANQsSVXD2ssHKRXgp2DAbX4WPei9cCGZTcm4fkc6DYnUUiDi/b6loFGVwaB3cYZGQcG77pAr5lLAlORscLsm5lMApDol481kwBK8gzsyQvCid8RfbvNTAhAfhbj0p4ozjHTuHJFmkU93Jy0kRN6BCo6Lv9TFAQD1St6L3Wf0eCIStceTFADovTv/GAjQWepk9pbWInKcFFfP7HnfnqkF6j656dAfe9WiU9cIBQDplfdkJGoBRMREjLyMsKLz/Iwcf80cAcR6QfHjd/PFskG+y4lePb7rQ5mQb0qmJIsABDJyWcqxxx9UCHB6F5MVbrxzrCAYdn2DYqBXxhFrPcWr3x3/Z7wEIPrQsZl2CeIbBpMVw1hzjIq6BIC9YWKK3DyFhalB5Z17dvbMGXvntLgiT/nFFcWX5ya9DypRStAlmDUUuLS081vzQ+Hf90q4fml+4+mff5GAdGlILyp5NWROERBQQKLYVsIDl5rmi69onsQSqJuSm5P7UIBHIL4PA+XstkoxxX2pBStGPt8swCc6Ri5L1RY1kX6Dnm9y0D7XjBEjnw+b8/N8c79L8/FpJnQrQQTgowCBryhFOJ9yucqoRCXVu1NCwT/eC7NCigFRIGBY40GTjhxAbDinFf0yVwvhMTIEjG3kd1rT/HFEA2WmWKdCuGEsqiDg/gPna6KMD8e05/tX41sPCnHyK4MG6rH7UyH/l6xEQKiw+H2c4Xc7ZKUsKqFFtl3QfPTVw02osGhMAsCJBABN1CaJaNCaBE6CjgbGQ0RMQuendtkJ2FRk/TxJFT79k4wIgEk+APAVTkDy0ANK8wsFW/3J3hjDMTeNGpubJ7FLzbyhze5sVBJaHSY3AF+qiAjAcnH/aCKxmnezbbIqX12Gqe4AMvREA7oDV58krut+Fd0XEoBw6Ea/0dzHpe6ZKemGgKvJIo2qkQG7eKJnlKgA9hhdlK8OVlRmMHYYARDvPedVk08jiyshXF0WqRj9Nsy5lz7o+8ilt2HO1cWrWy3vCQvBN/dRIAIQzsuHOYPE++6QlY4VRzUloHT1ZI9LO5+gv2hR62pSyx9a8E9t+Inr5GYpGR3cV/+J0apQMVoMmhjRA58ZrQHclLeyY6vT7JPd9HWXi0+/LX+z5J7bS75Z+mKa/OBzp/vFZ1z5YhndvQzdF3ptQViWeApIGhX2dmy58pquljAV5Dm2eHbA1fcf/chz8805oz2LZsZkNLuI5HSEk3jCvzJhSvKHDDKh4p5KTaMMNzXNVWpraNA08LcZgEhu0jByrD0wX3pxbcpv1ryhiCPplpEb3ygAhNkUEqRg3mf7o+wnExO+uJfWR18dx5abAKAxPaJ9pskHNIAzaJyZB0wgReN/8UUTX+Stz0YnbvQwKkECoSAxSsfz1T/7wSMEo6/BoLAen0JMDEiIXFlDO0TyjQnYgQIkJVQk8C2+Wz7qNnlfz8lwKOVqRFbTqztE8roenxmKcgZhGe51ZUzSIBHHCwnhZnDbwqWANxSxhXIz1BPXyTIAXpwRCmpL4aL4rRX4OI4tt/hDqQWhyH5oF0n8N9+HyV9tELKGUwmXo26mgFGCNMFAiZAGoJoJVyxPDfe6H5jRa2WTPAhdjx/NGUBw7qE/hJGFe7M7KO5bBeNGaMEN472ZYYW2q3vCJHQLpYcErxCOLKYAJJOpx9yDLdyH+rk9BSoANw8UtC3QWkPF7TZbQ5B1eSse2g0PgKwPRSxCCUCmQZ8wEE5g3J3X0kyKeoFVOQzVRvQ9RuPru9RgeLa4Wc1ZeC9URtEeAHDZWeWwBw6Es8P0IdsZ77ZMkpumLFoS7jnv4QQM/9nU/77L5YlzKUQFCRsi+kolGSFHuS0k7IUMuBKbBGvDko2xRnvtBwdREmFEbYoKL7SO+gXp8/v9zbLdBGfnFXGovWgItSlvDK9uXhN04dv400MKBhys6hKonqJWxZX++EtF3B6hsBIUXN96alhD/gDXtw1urm5GOePsP/XCb7J/Gzu4t7dwX2zhlIG9IuNaLlaPtaS207jf92mehNfj+pOkFvQioRcH/3yvo+l9evRv1+66fZNeXPGLVFeSFUN69jX3cO/7r08jO53uYxipH3a9jXspiwQMbrw13iPBXhddXBddfPY/6oDKAaRPb9V08cmM7u+oI9ZV/lh9R10cbQnLefDtzsKZ6XVxzfNOxbIxf7dQDVyD7zPrH5qm8/hO0k/y74m5SCj8rleT6vJvuET/c/vSR/pEZwBA5Pv3Z5iT1QS4LZVVyQWeRFXOgJphVGQYAhxDD8iHhDuAIu8vJe8XvLjtjiWjS6vlMJT14WiVVk4QLy8/0o1BY1RJg6SBf/XvCU2khKO09KPz//65R3XtyNKfO3U/aa3syZ5/99XchAEnfMOTdek/r1kmBOWpLtbZftiTg009bt7W4+Z3e3b1eHttKIgSPrP9K2LZ4zeXxp3+c+b9I0v5ZTliRkWC8+jSVBY/KjXt8gRP8cgyJzSDgEKcvvFgcRN14+htqzgXNZ1VIYlGrzSv4H3mmb3U1ff+U6oDCLDuqzfkvYS3dr/0MrBr55rvptk3f1e0R/vdL691vphZsO55P9OFVzuNsrIqoEuRenn83Cmrgzdn8uhv7rO2TIdNvjNBlgRwBuPU0cL0BlzccnDs1AfYOTXGl80McG6fLyb1lXx/EOxPLwaF8coLWf4471a7ys1LwNiIecdWm9S7njie+Ngvc+Sefa4LMICOmI1KLryyrzRuThfe3DHkGLrF+tZ5Ror/WkpbwhKPTN3OQQkMGD2ffye9ITNV+LvdofT+G9DtHZgB4Zkx5/X/UOJgF2OPTJaBY+sOp/f6Ybp7ZY7tSRVTSSo0Rd0HUnSB6NB53R9kBlTti8xz2BY9tip7/Yg7m50jdmVrzO6non1RI++zhUu1Th5yqIaBUSZpRu6fMaP+cBSzAUX8F+3U39kbrG/yO50RQ2SkbgEURzLELBbY091EtbQ9H5sYNpfid8/ml2avPTWM6qchQnsWABXpjat7ZqcMyVWnNTdj7BkbaqY8Y/VJn77VpNqwCSyx7NaJE0E1aID7niWxE+txeayolO8EcNce2jtigWPYmWgGfcV7k+7u0llPptPN1R/n7pz+au6xW48pUO8i+xfTJWa3SauSmQRKHpvfg0ZCGOGP9VhzHSn2mCbuel6SsaHi0fXPZvJus5qyWdM6nx5WHJJQC6kWEAe/Hz/KGVdvb0aj+Be/u1di3JCE5Nisi2lscK8uytSI13J7RT919wfDHpb1uN/f5+/64tD1488sveXQ2Wn3V7z8YKcbL/URY6LGD+l649BBcVVDe5irjqaTPk0ChIYzbcP+cWffupGZt8yri2ulPtFR97hNBSSNcDPrU3vXhMtyXFU90Z7oSi+t/zawP9vQP5i1QTwn1Dz8P+MuFVhi1JT9clr+gNu39ZBPdspqplu01C8MZ8qmh9+8/ZnPo4WTDy0QWyubNIT1D2cyUAZYNeHEjeMmhtGvoMpumz2jmAoJFbIqA4YAXXT0kWvEgpvPu9MdCgBVNriok4r4Sl2skvzhFWfDmbx57rMzNzwwkcXHPdtMz2tezemyPPtjuRjM/YL55PgRE0vbKno1VBt0Z5pd8uspz16aIcgOBW6LQ3GIKSUxsqsd09pVM3TL3W/P2nV3LiPb/51ia6PI1FH3fIxKmcRkDyCcGHnX5OKOqOEGr15+g2JRLYIqdzQN1ZUYWPPgi48WrvvKZC58aEFzG+Ky0rYe8Xj5eoZagshawmNLvd3GtFJi3FyfErpFjJOIREBBO2jmDCn87E+PZ/Z9f41FiBk594TcVl214Loxeu1IdKmNRC2kX2LPHI/Mdvk78iSLM+5KvCmVabu/XPj4uJtXv5RZG//FH6Ovb7tsMtExp+qraI0EPYZGz7i52my9pANV1V7liiqYAxu+W/H4uJs3PzlZtX3w+oSa9qrQex6WnDGMRKKW0FrwiMEvdg7caO8a2d6j6JUsVXrhZ38/9qcR4zc9NFUV9i2f5ZTbg0V69MdLN4H7QCIjIy/W+ka91JtldyrtjWs0jOIhPTYXPUKnj5i84a1RrKtz/tyWu9GymlNw/UZ6+qbazrUkEoyYan05H9RpSVZ73TWpROfuyvS8vZ/kRU0fMXnjesMQzt6WWZ3ekbrqRMcsvnSSByAaOADPtENbtMSpenH6NanXD2w8uWT4zw+Oy9qw84Lhv3TjuHD1DOGK43npkNVPTfIAhIMyAEK/dx+z9c9y+X4lMJcvne9xvXBh4sd/HZ61Yf2FaOHnQePCltGFrdk3nEOe/8dEBgZiCp5Ftjzvc7bcX9PTo76rx/FX59R9/pexyZvXn7KQwukjwhf3hW8loFd2e/Mfkxg0ygBiYgA1bbkh25oLl89Gr66rgaggz+16uX9W3sCpswJbHrtOljf+acSEMgVX0uGgcOfSmR5I9bmFhmA7WTAtW8qF7rjyjiNuLUZGntu1+rrJgW0PpucG1jw2TZM2PThuVCt1OK31g6iKKdzz0p1uwoOLRTgAW55n4AxbLoySK+o+Vu1BBgL57hPLzbm49K+nR2RdWvPQbC3q/edGtIaq9e4ZVTGX3n2s52iNNVyhyiRhn+fWMbbYLMDewWZybg0ZQJHbc/z9/lkwNo8fM1zJK/qfmb5u65aNTW61aLT1FihVNf22rP8+08dCScVuGwBiLXJ3/oNNis0CXIxI1nZ695F04Fx+tba7oH8Wo3nnH7Hl6lu+WTkLJ79fdpUNY/QyZeO3r83SoElNs1dtxmbftDTJLGUHPZDhsHEPZ8FiqCKPFuzZpcqB9xbZhiuBNTu/nojN46fmXm17HcORnmdfPNakoVlgkEi0vISNS7MSKRiudmuXTxYjB3v3aZp2aJvUX+FMOukYl90/C3n2xbNRWPpc/zt+RTMie0Zgza6vJlezprgoAwS5vEQT7kwjEg22B8TlFXmaxrXqzR5zLlDtlwNbe82w5SKw5duVs7Cx87LhSvGvad3kEuO3nFwyVq5uAktWJQ0ANWNPNSOxMwglVGoymQZoXDu5DZI5G5wxK/I8d6XbchHY6n6hZ1aed1H7HWjaa3RlOJXC4l37cw0vb9BgCLRgjZZkEhDI1xgIBXJAiIGqkmDmBxkmA9VMgoQ8dmuaLRf6Pveu/bPPvveYrX9Wu82W2u2/ZZRk6Fvcb6uzuQeUgfpgYk1vIiZz8FxwGzZDRQ6CFkzwNcz00rZOM21SLoLHzqVtI6basjvQ16gDTdRcNUpgq/sF31hZ0yQNFCzMTZJGuKQBhIemJBJFYBublm41ZwN57hMrhg/d2tHWbh1qOWeUxMiBre5d+2OmcI0ED8r6GyXGG4vugoxBGWUwU2MLekyxmpMUBLZVu1b3vHlbzxm2XNiFtCtq0NeW2hIEppW/bB4mo5pJWkMQQYIGykLTBGERiWJPta//FKtkzgb2VGu7Pu5/yXNXui2HdlQ3aoDVTjg4pAFohfnokYXqhhxV6uOkPgWQchbcOo3MsZqpORvQ97m13fnpHnGWTbqCJouNsNSfvVOEtoGRdBR5tOrCfQQxY1DNCNWIiTWmG1AY+zStoWsnAvmaVv4yQObYpP5ZV6QT1cMy3B89f17sSKvMQL7m0YzNjEmgoYiJocoqOANipxBJkmKzAD1f07Rz7zAhaYokScPkK9QgG8u9o9O+6ahCoOdzjWka4Ake4wwSlQglVCJSdvBnTTv0MY2ZSiSrlAPoDvOVNWD7X2a3ZhP1SE4+AAAAAElFTkSuQmCC" alt="Hotel Navya" class="logo"><div><h1>Hotel Navya &amp; Catering</h1><small id="clock"></small></div></div>
+<div class="noprint"><button class="pri sm hide" id="hbtn" onclick="openSheet()">Print kitchen sheet</button></div></header>
+<div id="syncwarn" class="hide noprint" style="background:#dc2626;color:#fff;padding:8px 14px;font-size:13px">⚠ Not saved to the cloud yet. Your data is safe on this phone and will upload when the internet is back. Do not clear browser data.</div>
+<main>
+<div class="hide" id="kpis"></div>
+
+
+<div id="v-home" class="hide"><div class="card"><div class="row" style="align-items:flex-end"><div><label style="margin-top:0">Date</label><div class="row" style="justify-content:flex-start;gap:6px"><button class="sm" onclick="shiftDate(-1)">‹</button><input type="date" id="hdate" onchange="setDate(this.value)" style="width:auto"><button class="sm" onclick="shiftDate(1)">›</button><button class="sm" onclick="setDate('')">Today</button></div></div><div id="hsum" class="mut"></div></div></div><div id="hlist"></div><button class="pri" onclick="openOrder()" style="width:100%;padding:14px;font-size:16px;margin-top:4px">+ New order</button></div>
+<div id="fbar" class="row noprint" style="margin-bottom:12px"><input type="date" id="odate" onchange="setDate(this.value)" style="width:auto"><input id="q" placeholder="Search customer, phone, ID, venue or dish" oninput="r()" style="flex:1;min-width:200px"><select id="fs" onchange="r()" style="width:auto"><option value="">All meals</option><option>Breakfast / Tiffin</option><option>Lunch</option><option>Hi-Tea / Snacks</option><option>Dinner</option></select></div>
+<div id="v-orders" class="grid">
+ <section id="orders"><div id="ordlist"></div></section>
+ <aside><div class="card"><h2>Kitchen totals</h2><div class="mut" id="aggsub"></div><div id="agg"></div></div><div class="pr" id="pr"></div></aside>
+</div>
+
+<div id="v-khata" class="hide">
+ <div class="tabs noprint" id="ktabs"><button data-k="cat" onclick="kt='cat';rk()">Catering orders</button><button data-k="reg" onclick="kt='reg';rk()">Regular customers</button></div>
+ <div id="kreg-top" class="hide"><div class="row noprint" style="margin-bottom:10px"><h2>Credit-taking customers</h2>
+  <div><button onclick="openWa()" style="background:#25d366;border-color:#25d366;color:#fff">Send reminders to all</button> <button class="pri" onclick="openCust()">+ Add new credit customer</button></div></div>
+  <p class="mut" style="margin:-4px 0 10px">For customers who take parcels or eat daily and pay once or twice a month.</p></div>
+ <div id="kcat-top"><h2 style="margin-bottom:2px">Catering order payments</h2><p class="mut" style="margin:0 0 8px">Advance is paid when the order is booked, the rest after delivery. Record each payment against its order.</p>
+  <div class="row" id="kf" style="justify-content:flex-start;gap:6px;margin-bottom:8px"></div><div class="mut" id="ksum" style="margin-bottom:8px"></div></div>
+ <input id="ksearch" type="search" placeholder="Search by customer, cell number or order ID" oninput="rk()" autocomplete="off" style="margin-bottom:10px">
+ <div id="klist"></div>
+</div>
+ <div id="v-bill" class="hide">
+  <div class="tabs noprint"><button data-b="new" onclick="bt='new';rbill()">New bill</button><button data-b="list" onclick="bt='list';rbill()">Bills</button></div>
+  <div id="bnew"><div id="bwarn" class="mut" style="margin-bottom:8px"></div><input id="bq" type="search" placeholder="Search item" oninput="rbnew()" autocomplete="off" style="margin-bottom:8px"><div class="tabs" id="bcats"></div><div id="bitems" class="bgrid"></div></div>
+  <div id="blist" class="hide"><div class="card"><label style="margin-top:0">Date</label><input type="date" id="bdate" onchange="rbill()" style="width:auto"><div id="bsum" style="margin-top:8px"></div></div><div id="bbills"></div></div>
+ </div>
+<div id="v-set" class="hide"><div id="setpage"></div></div>
+</main>
+
+<nav class="noprint" id="nav"><button data-t="home" onclick="tab('home')">Home</button><button data-t="orders" onclick="tab('orders')">Orders</button><button data-t="billing" onclick="tab('billing')">Billing</button><button data-t="khata" onclick="tab('khata')">Credits</button><button data-t="settings" onclick="openSet()">Settings</button></nav>
+
+<div id="bbar" class="hide noprint"><div><b id="bb-n"></b><div class="num" id="bb-t" style="font-size:20px"></div></div><button class="pri" onclick="openBsheet()">View bill ›</button></div>
+<dialog id="bsd" class="full"><form onsubmit="return false" novalidate>
+ <div class="ohead"><b style="font-size:17px">Current bill</b><button type="button" class="sm" onclick="bsd.close()">✕ Close</button></div>
+ <div class="obody" id="bcart"></div>
+ <div class="obar"><button type="button" id="b-save" onclick="saveBill(false)">Save</button><button type="button" class="pri" id="b-print" onclick="saveBill(true)">Save &amp; print</button></div>
+</form></dialog>
+<dialog id="od" class="full"><form onsubmit="saveOrder(event)" novalidate>
+ <div class="ohead"><b id="odt" style="font-size:17px">New order</b><input type="hidden" id="o-id"><button type="button" class="sm" onclick="od.close()">✕ Close</button></div>
+ <div class="osteps" id="osteps"><button type="button" onclick="goStep(1)">1 Customer</button><button type="button" onclick="goStep(2)">2 Menu</button><button type="button" onclick="goStep(3)">3 Payment</button></div>
+ <div class="obody">
+  <section data-p="1">
+   <label>Customer name</label><input id="o-name" placeholder="Name" autocomplete="off">
+   <label>Cell number</label><input id="o-phone" type="tel" inputmode="numeric" placeholder="10-digit mobile number">
+   <div class="f2"><div><label>Event date</label><input id="o-date" type="date"></div><div><label>Time</label><input id="o-time" type="time"></div></div>
+   <label>Meal</label><select id="o-slot" class="hide"><option>Breakfast / Tiffin</option><option selected>Lunch</option><option>Hi-Tea / Snacks</option><option>Dinner</option></select>
+   <div class="seg" data-for="o-slot"><button type="button" data-v="Breakfast / Tiffin">Breakfast</button><button type="button" data-v="Lunch">Lunch</button><button type="button" data-v="Hi-Tea / Snacks">Hi-Tea</button><button type="button" data-v="Dinner">Dinner</button></div>
+   <label>Number of guests</label><input id="o-guests" type="number" inputmode="numeric" min="1" value="100">
+   <div class="f2"><div><label>Area</label><input id="o-area" placeholder="e.g., Brodipet"></div><div><label>Venue / address</label><input id="o-venue"></div></div>
+  </section>
+  <section data-p="2">
+   <label style="margin-top:0">Quick fill with a standard menu</label>
+   <div class="seg"><button type="button" onclick="preset(P1)">Normal veg</button><button type="button" onclick="preset(P4)">Whole veg</button><button type="button" onclick="preset(P2)">Non-veg</button><button type="button" onclick="preset(P3)">Tiffin</button></div>
+   <label>Find a dish</label><input id="o-q" type="search" placeholder="Type to search all dishes" oninput="rm()" autocomplete="off">
+   <div class="tabs" id="mcats" style="margin-top:8px"></div>
+   <div class="chips" id="mchips"></div>
+   <div class="row" style="flex-wrap:nowrap"><input id="o-custom" placeholder="Other dish, type here" style="flex:1"><button type="button" onclick="addCustom()">Add</button></div>
+   <div class="osel"><b>Selected dishes (<span id="selcount">0</span>)</b><div id="sel"></div></div>
+   <details style="margin-top:10px"><summary class="mut">Change the dish lists</summary><div class="row" style="justify-content:flex-start;gap:6px;margin-top:6px"><button type="button" class="sm" onclick="openCat(SECS.indexOf(mcat))">✎ Edit this sub category</button><button type="button" class="sm" onclick="openCat()">+ New sub category</button></div></details>
+  </section>
+  <section data-p="3">
+   <div class="card" id="o-sum" style="margin:0 0 10px"></div>
+   <div class="card" style="margin:0 0 10px"><h2 style="margin-bottom:4px">Extras &amp; delivery</h2><div id="o-ex"></div></div>
+   <div class="f2"><div><label>Total amount ₹</label><input id="o-total" type="number" inputmode="numeric" min="0" value="0" oninput="bal()"></div><div><label>Advance paid ₹</label><input id="o-paid" type="number" inputmode="numeric" min="0" value="0" oninput="bal()"></div></div>
+   <div class="obal"><span>Balance to collect</span><span class="num bad" id="o-bal">₹0</span></div>
+   <p class="mut" style="margin:4px 0">Balance is tracked in Credits › Catering orders.</p>
+   <label>Kitchen notes</label><input id="o-notes" placeholder="Optional">
+  </section>
+ </div>
+ <div class="obar"><button type="button" id="o-back" onclick="goStep(ostep-1)">← Back</button><button type="button" id="o-conf" onclick="od.close();confirmOrder($('o-id').value)">WhatsApp confirmation</button><button type="button" class="pri" id="o-next" onclick="goStep(ostep+1)">Next →</button><button class="pri" id="o-save">Save order</button></div>
+</form></dialog>
+
+<dialog id="cd"><form onsubmit="saveCust(event)">
+ <h2>Add new credit customer</h2>
+ <label>Name *</label><input id="c-name" required>
+ <label>Cell number *</label><input id="c-phone" type="tel" required>
+ <label>Company name *</label><input id="c-company" required>
+ <div class="row" style="margin-top:12px;justify-content:flex-end"><button type="button" onclick="cd.close()">Cancel</button><button class="pri">Save</button></div>
+</form></dialog>
+
+<dialog id="ed"><form onsubmit="saveEntry(event)">
+ <h2>Khata entry</h2>
+ <label>Customer</label><select id="e-cust" required></select>
+ <div class="f2"><div><label>Type</label><select id="e-type"><option value="debit">Credit given (+due)</option><option value="pay">Payment received</option></select></div><div><label>Date</label><input id="e-date" type="date" required></div></div>
+ <label>Amount ₹</label><input id="e-amt" type="number" min="1" required>
+ <label>Note</label><input id="e-note">
+ <div class="row" style="margin-top:12px;justify-content:flex-end"><button type="button" onclick="ed.close()">Cancel</button><button class="pri">Save</button></div>
+</form></dialog>
+
+<dialog id="ld"><h2 id="ldt"></h2><div id="ldb"></div><div class="row" style="margin-top:10px;justify-content:flex-end"><button onclick="ld.close()">Close</button></div></dialog>
+
+<dialog id="sheetd"><div class="row" style="align-items:center"><h2 style="margin:0">Order summary sheet</h2><span><button class="pri sm" onclick="printSheet()">Download PDF</button> <button class="sm" onclick="downloadExcel()">Download Excel</button> <button class="sm" onclick="$('sheetd').close()">Close</button></span></div><p class="mut" style="margin:6px 0 10px">PDF: in the print window choose "Save as PDF". Excel: opens in Excel or Google Sheets.</p><div id="sheetbox"></div></dialog>
+<div id="psheet"></div>
+<div id="rcpt"></div>
+<dialog id="rcd"><div id="rcd-b" style="background:#fff;padding:10px;border:1px solid var(--line);border-radius:8px;display:flex;justify-content:center;overflow:auto;max-height:62vh"></div><div class="row" style="margin-top:10px;justify-content:flex-end"><button onclick="$('rcd').close()">Close</button><button class="pri" onclick="printBill(rcur)">Print</button></div></dialog>
+<dialog id="pd"><form onsubmit="savePay(event)"><h2>Record payment</h2><p class="mut" id="pd-s"></p><input type="hidden" id="pd-id">
+ <label>Amount ₹ *</label><input id="pd-a" type="number" min="1" required>
+ <div class="f2"><div><label>Date *</label><input id="pd-d" type="date" required></div><div><label>Note</label><input id="pd-n" placeholder="Cash / UPI"></div></div>
+ <div class="row" style="margin-top:12px;justify-content:flex-end"><button type="button" onclick="$('pd').close()">Cancel</button><button class="pri">Save payment</button></div></form></dialog>
+<div id="toasts"></div>
+<dialog id="wqd"><h2>WhatsApp reminders</h2><p class="mut" id="wq-sum"></p><p class="mut">WhatsApp opens one chat at a time. Tap Open next, press send in WhatsApp, come back here and repeat.</p><button class="pri" id="wq-next" style="width:100%;margin-bottom:8px" onclick="nextWa()">Open next customer</button><div id="wq-list"></div><div class="row" style="margin-top:10px;justify-content:flex-end"><button onclick="$('wqd').close()">Close</button></div></dialog>
+<dialog id="mcd"><h2 id="mc-title">Edit sub category</h2><label>Sub category name</label><input id="mc-name"><label>Items (<span id="mc-count">0</span>)</label><div id="mc-list"></div><div class="row" style="margin-top:8px"><input id="mc-item" placeholder="Add an item" style="flex:1" onkeydown="if(event.key==='Enter'){event.preventDefault();addMi()}"><button class="sm" onclick="addMi()">Add</button></div><div class="row" style="margin-top:12px"><button id="mc-del" onclick="delCat()">Delete sub category</button><span><button onclick="$('mcd').close()">Cancel</button> <button class="pri" onclick="saveCat()">Save</button></span></div></dialog>
+<dialog id="lg"><form onsubmit="doLogin(event)"><h2>Staff sign in</h2><p class="mut">Use the shared staff login created in Supabase.</p><label>Email</label><input id="lg-e" type="email" required autocomplete="username"><label>Password</label><input id="lg-p" type="password" required autocomplete="current-password"><div class="row" style="margin-top:12px;justify-content:flex-end"><button type="button" onclick="$('lg').close()">Later</button><button class="pri">Sign in</button></div></form></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+const MENU={
+'Rice':['Veg Pulao','Mushroom Rice','Paneer Rice','Bagara Rice','Panasakaya Biryani','Karivepaku Rice','Pudina Rice','Jeera Rice','Kaju Rice','Coconut Rice','Kothimeera Rice'],
+'Curries & Main Course':['Gutthi Vankaya','Veg Kurma','Paneer Curry','Mushroom Curry','Raita','Perugu Chutney','White Rice','Tomato Pappu','Aaku Kura Pappu','Tomato Rasam','Ulava Rasam','Miriyala Rasam','Pappu Rasam','Sambar','Perugu (Curd)'],
+'Chutneys':['Pudina Chutney','Gongura Chutney','Mullangi Chutney','Beerakaya Chutney','Tomato Chutney','Kothimeera Chutney'],
+'Add-ons':['Masala Vada','Vadiyalu','Banana','Sweet Paan','Ice Cream','Plates','Water Bottle (½ Ltr)'],
+'Live Counters & Tiffins':['Live Puri','Live Dosa Counter','Plain Dosa','Onion Dosa','Podi Dosa','Masala Dosa','Ghee Dosa','Kaju Idly','Ragi Idly','Rava Idly','Plain Pongal','Ghee Kaju Pongal','Plain Upma','Special Upma (With Ghee & Kaju)','Uddina Vada','Coconut Chutney','Kaaram Chutney'],
+'Non-Veg':['Chicken Biryani','Mutton Biryani','Egg Biryani','Chicken Curry','Mutton Curry','Egg Curry','Fish Curry','Chicken 65','Chicken Fry','Fish Fry','Prawn Fry','Apollo Fish'],
+'Sweets & Beverages':['Laddu','Badusha','Jangree','Bellam Poli (Coconut)','Bellam Poli (Channa Dal)','Dry Jamun','Kova Jangree','Kova Sweet','Paayasam','Double Ka Meetha (Bread Halwa)','Special Fruit Kesari','Carrot Halwa','Tea','Coffee']};
+const ALIAS={'Double Ka Meetha':'Double Ka Meetha (Bread Halwa)','Special Upma':'Special Upma (With Ghee & Kaju)','Plates + Water Bottle':'Plates + Water Bottle (½ Ltr)','Plates + Water Bottle (1 Ltr)':'Plates + Water Bottle (½ Ltr)','Idly':'Kaju Idly'};
+const SPLIT={'Laddu / Badusha / Jangree':['Laddu','Badusha','Jangree'],'Raita / Perugu Chutney':['Raita','Perugu Chutney'],'Bellam Poli (Coconut / Channa Dal)':['Bellam Poli (Coconut)','Bellam Poli (Channa Dal)'],'Bellam Poli':['Bellam Poli (Coconut)','Bellam Poli (Channa Dal)'],'Pappu (Tomato / Aaku Kura)':['Tomato Pappu','Aaku Kura Pappu'],'Pappu':['Tomato Pappu','Aaku Kura Pappu'],'Rasam (Tomato/Ulava/Miriyala/Pappu)':['Tomato Rasam','Ulava Rasam','Miriyala Rasam','Pappu Rasam'],'Rasam':['Tomato Rasam','Ulava Rasam','Miriyala Rasam','Pappu Rasam'],'Plates + Water Bottle (½ Ltr)':['Plates','Water Bottle (½ Ltr)']};
+const BOTH=['Plates + Water Bottle (½ Ltr)'];
+const FIRST=n=>{const m=ALIAS[n]||n,x=SPLIT[m];return x?(BOTH.includes(m)?x:[x[0]]):[m]};
+const fixList=a=>[...new Set(a.flatMap(FIRST))];
+try{const m=JSON.parse(localStorage.getItem('navya_menu'));if(m&&typeof m==='object'&&Object.keys(m).length){Object.keys(MENU).forEach(k=>delete MENU[k]);Object.assign(MENU,m)}}catch(e){}
+let SECS=Object.keys(MENU);
+const KEY='navya_v3';
+let S={orders:[],tx:[],cust:[]},cur='home',mcat=SECS[0],sel=[];
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.orders)S=x}catch(e){}
+S.bills=S.bills||[];
+const saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{saveLocal();if(online)flush()};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=n=>'₹'+(Number(n)||0).toLocaleString('en-IN');
+const ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const day=o=>{const d=new Date();d.setDate(d.getDate()+o);return ds(d)};
+const fd=s=>{if(!s)return'';const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})};
+const ft=t=>{if(!t)return'';let[h,m]=t.split(':').map(Number);return(h%12||12)+':'+String(m).padStart(2,'0')+' '+(h>=12?'PM':'AM')};
+const ph=p=>String(p||'').replace(/\D/g,'').slice(-10);
+const secOf=n=>SECS.find(s=>MENU[s].includes(n))||'Curries & Main Course';
+(function(){const om={'Tiffins & Live':'Live Counters & Tiffins','Chutneys & Add-ons':'Add-ons','Curries & Mains':'Curries & Main Course','Sweets & Drinks':'Sweets & Beverages'};
+ S.orders.forEach(o=>{const seen=new Set();o.items=(o.items||[]).map(i=>{const n=ALIAS[i.n]||i.n;return{n,s:SECS.find(x=>MENU[x].includes(n))||(SECS.includes(i.s)?i.s:om[i.s]||'Curries & Main Course')}}).filter(i=>!seen.has(i.n)&&seen.add(i.n))});saveLocal()})();
+
+/* khata balance is always derived from the ledger */
+const bal=()=>{const t=+$('o-total').value||0,p=+$('o-paid').value||0;$('o-bal').textContent=inr(Math.max(0,t-p))};
+const balanceOf=p=>S.tx.filter(t=>t.phone===p).reduce((s,t)=>s+(t.type==='pay'?-t.amt:t.amt),0);
+const ensureCust=(phone,name)=>{const p=ph(phone);let c=S.cust.find(c=>c.phone===p);if(!c){c={phone:p,name};S.cust.push(c)}else if(name)c.name=name;return c};
+
+function tab(t){cur=t;r()}
+let selDate=day(0);function setDate(v){selDate=v||day(0);r()}
+function shiftDate(n){const[y,m,d]=selDate.split('-').map(Number);selDate=ds(new Date(y,m-1,d+n));r()}
+function sheetData(){
+ const l=S.orders.filter(o=>o.date===selDate).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+ const m={};l.forEach(o=>o.items.forEach(i=>{const e=m[i.n]??={sec:i.s,tot:0,parts:[]};e.tot+=o.guests;e.parts.push(o.guests)}));
+ const secs=[...SECS,...new Set(Object.values(m).map(e=>e.sec).filter(x=>!SECS.includes(x)))];
+ const dishes=[];secs.forEach(s=>Object.keys(m).filter(n=>m[n].sec===s).forEach(n=>dishes.push({sec:s,n,tot:m[n].tot,parts:m[n].parts})));
+ return{l,dishes,guests:l.reduce((s,o)=>s+o.guests,0),total:l.reduce((s,o)=>s+o.total,0),paid:l.reduce((s,o)=>s+o.paid,0)}}
+const HEAD=['#','Time','Customer','Cell','Area','Venue','Meal','Guests','Items','Extras','Total ₹','Paid ₹','Due ₹','Notes'];
+function sheetRows(d){return d.l.map((o,i)=>[i+1,ft(o.time),o.name,o.phone,o.area||'',o.venue||'',o.slot,o.guests,o.items.map(x=>x.n).join(', '),exPlain(o),o.total,o.paid,Math.max(0,o.total-o.paid),o.notes||''])}
+function sheetHtml(){const d=sheetData();
+ const t=`Hotel Navya & Catering – Order summary`,sub=`${fd(selDate)} · ${d.l.length} orders · ${d.guests} guests`;
+ if(!d.l.length)return`<p class="xt">${esc(t)}</p><p class="xsub">${esc(sub)}</p><p>No orders on this date.</p>`;
+ const num=new Set([0,7,10,11,12]);
+ return`<p class="xt">${esc(t)}</p><p class="xsub">${esc(sub)}</p>
+ <table class="xs"><thead><tr>${HEAD.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${sheetRows(d).map(r=>`<tr>${r.map((c,i)=>`<td class="${num.has(i)?'n':''}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody>
+ <tfoot><tr><td colspan="7">Total</td><td class="n">${d.guests}</td><td colspan="2"></td><td class="n">${d.total}</td><td class="n">${d.paid}</td><td class="n">${Math.max(0,d.total-d.paid)}</td><td></td></tr></tfoot></table>
+ <p class="xt" style="font-size:13px">Kitchen totals (members per dish)</p>
+ <table class="xs" style="width:auto;min-width:50%"><thead><tr><th>Section</th><th>Dish</th><th>Total members</th><th>Orders</th></tr></thead><tbody>${d.dishes.map(x=>`<tr><td>${esc(x.sec)}</td><td>${esc(x.n)}</td><td class="n">${x.tot}</td><td>${x.parts.join(' + ')}</td></tr>`).join('')}</tbody></table>`}
+function openSheet(){$('sheetbox').innerHTML=sheetHtml();$('sheetd').showModal()}
+function printSheet(){$('psheet').innerHTML=sheetHtml();document.body.classList.add('ps');const done=()=>document.body.classList.remove('ps');window.addEventListener('afterprint',done,{once:true});setTimeout(()=>{window.print();setTimeout(done,1500)},50)}
+function downloadExcel(){const d=sheetData();
+ const q=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+ const rows=[['Hotel Navya & Catering - Order summary'],[fd(selDate)+' - '+d.l.length+' orders - '+d.guests+' guests'],[],HEAD,...sheetRows(d),['Total','','','','','','',d.guests,'','',d.total,d.paid,Math.max(0,d.total-d.paid),''],[],['Kitchen totals (members per dish)'],['Section','Dish','Total members','Orders'],...d.dishes.map(x=>[x.sec,x.n,x.tot,x.parts.join(' + ')])];
+ const csv='﻿'+rows.map(r=>r.map(q).join(',')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='Navya-Orders-'+selDate+'.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('Excel file downloaded')}
+function inView(o){return o.date===selDate}
+function r(){
+ {const bb=$('bbar');if(bb)bb.classList.add('hide')}
+ const T=[['home','Home'],['orders','Orders & kitchen'],['khata','Credit customers']];
+ document.querySelectorAll('#nav button[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===cur));
+ $('hdate').value=$('odate').value=selDate;$('hbtn').classList.toggle('hide',cur!=='orders');const hm=cur==='home',k=cur==='khata',bl=cur==='billing';$('v-bill').classList.toggle('hide',!bl);const st=cur==='settings';$('v-set').classList.toggle('hide',!st);$('v-home').classList.toggle('hide',!hm);$('v-orders').classList.toggle('hide',k||hm||bl||st);$('v-khata').classList.toggle('hide',!k);$('fbar').classList.toggle('hide',k||hm||bl||st);
+ const tm=S.orders.filter(o=>o.date===day(1));
+ const due=S.cust.reduce((s,c)=>s+Math.max(0,balanceOf(c.phone)),0);
+ $('kpis').innerHTML=`<div><span class="mut">${esc(fd(selDate))}</span><b>${S.orders.filter(o=>o.date===selDate).length} orders</b><span class="mut">${S.orders.filter(o=>o.date===selDate).reduce((s,o)=>s+o.guests,0)} guests</span></div>
+ 
+ <div><span class="mut">Order dues</span><b>${inr(S.orders.reduce((s,o)=>s+Math.max(0,o.total-o.paid),0))}</b></div><div><span class="mut">Dish batches</span><b id="kd">0 dishes</b></div>
+ <div><span class="mut">Khata due</span><b class="bad">${inr(due)}</b><span class="mut">${S.cust.filter(c=>balanceOf(c.phone)>0).length} customers</span></div>`;
+ if(hm){rh();return}if(k){rk();return}if(bl){rbill();return}if(st){renderSet();return}
+ const q=$('q').value.trim().toLowerCase(),fs=$('fs').value;const list=S.orders.filter(inView).filter(o=>(!fs||o.slot===fs)&&(!q||[o.name,o.phone,o.id,o.venue,...o.items.map(i=>i.n)].some(v=>String(v||'').toLowerCase().includes(q)))).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+ $('ordlist').innerHTML=list.length?list.map(o=>{const d=Math.max(0,o.total-o.paid);return`<article class="card">
+ <div class="row"><div><b>${esc(o.name)}</b> <span class="mut">${esc(o.phone)}</span><br><span class="tag">${o.guests} guests</span><span class="tag">${esc(o.slot)}</span></div>
+ <div style="text-align:right"><b>${fd(o.date)} · ${ft(o.time)}</b><div class="mut">${esc(o.id)} · booked ${new Date(o.booked).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}</div></div></div>
+ <div class="mut" style="margin-top:6px">${esc(o.venue||'Venue TBA')}</div>
+ <div style="margin:6px 0">${o.items.map(i=>`<span class="tag">${esc(i.n)}</span>`).join('')}</div>
+ ${o.notes?`<div class="mut">Note: ${esc(o.notes)}</div>`:''}
+ <div class="row" style="margin-top:8px"><span class="num">${inr(o.total)} · <span class="${d?'bad':'ok'}">Due ${inr(d)}</span></span>
+ <span><button class="sm" onclick="openOrder('${o.id}')">Edit</button> <button class="sm" onclick="delOrder('${o.id}')">Delete</button></span></div></article>`}).join(''):'<div class="empty card">No orders for this date. Add one from Home.</div>';
+ agg(list);
+}
+function agg(list){
+ const m={};list.forEach(o=>o.items.forEach(i=>{const e=m[i.n]??={sec:SECS.includes(i.s)?i.s:secOf(i.n),tot:0,parts:[]};e.tot+=o.guests;e.parts.push(o.guests)}));
+ $('aggsub').textContent=`${fd(selDate)} · ${list.length} orders · ${list.reduce((s,o)=>s+o.guests,0)} guests`;
+ const names=Object.keys(m);$('kd').textContent=names.length+' dishes';$('pr').innerHTML='<h3>Dispatch checklist</h3>'+list.map(o=>`<p><b>${esc(o.id)} ${esc(o.name)}</b> · ${o.guests} guests · ${fd(o.date)} ${ft(o.time)}<br>${o.items.map(i=>esc(i.n)).join(' • ')}<br>${esc(o.venue||'')} ${esc(o.notes||'')}</p>`).join('');
+ if(!names.length){$('agg').innerHTML='<div class="empty">Nothing to prepare.</div>';return}
+ $('agg').innerHTML=SECS.map(s=>{const it=names.filter(n=>m[n].sec===s);return it.length?`<h3>${esc(s)}</h3>`+it.map(n=>`<div class="dish"><label style="margin:0;text-transform:none;font-size:14px;color:inherit"><input type="checkbox" style="width:auto"> ${esc(n)}${m[n].parts.length>1?` <span class="mut">(${m[n].parts.join(' + ')})</span>`:''}</label><span class="num">${m[n].tot}</span></div>`).join(''):''}).join('');
+}
+
+/* orders */
+let ostep=1,oedit=false;
+const EXN={'Plates':'plates','Water Bottle (½ Ltr)':'water','Banana':'banana','Sweet Paan':'killi','Ice Cream':'ice'};
+const exNew=()=>({plates:false,water:false,banana:false,killi:false,ice:false,iceF:'',sweet:false,sweetT:'',tr:''});
+let ex=exNew();
+const exOf=o=>{if(o.extras)return{...exNew(),...o.extras};const e=exNew();(o.items||[]).forEach(i=>{const k=EXN[i.n];if(k)e[k]=true});return e};
+function exParts(e){const a=[];if(e.plates)a.push('Plates');if(e.water)a.push('Water');if(e.ice)a.push('Ice cream'+(e.iceF?' ('+e.iceF+')':''));if(e.banana)a.push('Banana');if(e.killi)a.push('Killi');if(e.sweet)a.push('Sweet'+(e.sweetT?' ('+e.sweetT+')':''));return a}
+const trText=e=>e.tr==='deliver'?'We deliver to the venue':e.tr==='pickup'?'Customer takes from here':'';
+const exPlain=o=>{const e=exOf(o);return[...exParts(e),trText(e)].filter(Boolean).join(', ')};
+function absorbEx(){const n=sel.length;sel=sel.filter(x=>{const k=EXN[x.n];if(k){ex[k]=true;return false}return true});if(sel.length!==n)rm()}
+function exTog(k){ex[k]=!ex[k];renderEx()}
+function renderEx(){const b=(k,l)=>`<button type="button" class="${ex[k]?'on':''}" onclick="exTog('${k}')">${ex[k]?'✓ ':''}${l}</button>`;
+ $('o-ex').innerHTML=`<div class="seg" style="margin-top:6px">${b('plates','Plates')}${b('water','Water')}${b('banana','Banana')}${b('killi','Killi')}</div>
+ <div class="seg" style="margin-top:6px">${b('ice','Ice cream')}${b('sweet','Sweet')}</div>
+ ${ex.ice?`<label>Ice cream flavor</label><input value="${esc(ex.iceF)}" oninput="ex.iceF=this.value" placeholder="e.g., Vanilla, Butterscotch">`:''}
+ ${ex.sweet?`<label>Sweet type</label><input value="${esc(ex.sweetT)}" oninput="ex.sweetT=this.value" placeholder="e.g., Laddu, Badusha">`:''}
+ <label>Transport</label><div class="seg"><button type="button" class="${ex.tr==='pickup'?'on':''}" onclick="ex.tr='pickup';renderEx()">Customer takes from here</button><button type="button" class="${ex.tr==='deliver'?'on':''}" onclick="ex.tr='deliver';renderEx()">We deliver to venue</button></div>`}
+function segSync(){document.querySelectorAll('#od .seg[data-for]').forEach(g=>{const v=$(g.dataset.for).value;g.querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b.dataset.v===v);b.onclick=()=>{$(g.dataset.for).value=b.dataset.v;segSync()}})})}
+function goStep(n){
+ if(n>ostep&&ostep===1&&(!$('o-name').value.trim()||ph($('o-phone').value).length<10||!$('o-date').value)){toast('Enter name, a 10-digit cell number and the date');return}
+ ostep=Math.max(1,Math.min(3,n));
+ document.querySelectorAll('#od section').forEach(x=>x.classList.toggle('on',+x.dataset.p===ostep));
+ document.querySelectorAll('#osteps button').forEach((b,i)=>{b.classList.toggle('on',i+1===ostep);b.classList.toggle('done',i+1<ostep)});
+ $('o-back').style.display=ostep>1?'':'none';$('o-next').style.display=ostep<3?'':'none';$('o-save').style.display=ostep===3?'':'none';$('o-conf').style.display=(ostep===3&&oedit)?'':'none';
+ if(ostep===3){absorbEx();renderEx();osum()}
+ $('od').querySelector('.obody').scrollTop=0}
+function osum(){const g=+$('o-guests').value||0;$('o-sum').innerHTML=`<b>${esc($('o-name').value)}</b> <span class="mut">${esc($('o-phone').value)}</span><div class="mut">${$('o-date').value?fd($('o-date').value):''} ${$('o-time').value?ft($('o-time').value):''} · ${esc($('o-slot').value)} · ${g} guests</div><div class="mut">${sel.length} dishes${$('o-area').value?' · '+esc($('o-area').value):''}</div>`}
+function openOrder(id){
+ const o=id&&S.orders.find(x=>x.id===id);oedit=!!o;
+ $('odt').textContent=o?'Edit order '+o.id:'New order';
+ $('o-id').value=o?o.id:'';
+ $('o-name').value=o?o.name:'';$('o-phone').value=o?o.phone:'';
+ $('o-date').value=o?o.date:selDate;$('o-time').value=o?o.time:'12:30';
+ $('o-slot').value=o?o.slot:'Lunch';$('o-guests').value=o?o.guests:100;$('o-venue').value=o?o.venue:'';$('o-area').value=o?(o.area||''):'';
+ $('o-total').value=o?o.total:0;$('o-paid').value=o?o.paid:0;$('o-notes').value=o?o.notes:'';$('o-q').value='';
+ sel=o?o.items.map(i=>({...i})):[];ex=o?exOf(o):exNew();bal();segSync();rm();ostep=1;goStep(1);od.showModal();
+}
+function rm(){
+ const q=($('o-q')&&$('o-q').value||'').trim().toLowerCase();
+ $('mcats').style.display=q?'none':'';
+ $('mcats').innerHTML=SECS.map((s,i)=>`<button type="button" class="sm ${s===mcat?'on':''}" onclick="mcat=SECS[${i}];rm()">${esc(s)}</button>`).join('');
+ const items=q?SECS.flatMap((s,si)=>MENU[s].map((n,i)=>[si,i,n]).filter(x=>x[2].toLowerCase().includes(q))):MENU[mcat].map((n,i)=>[SECS.indexOf(mcat),i,n]);
+ $('mchips').innerHTML=items.length?items.map(([si,i,n])=>`<button type="button" class="chip ${sel.some(x=>x.n===n)?'pri':''}" onclick="togS(${si},${i})">${esc(n)}</button>`).join(''):'<span class="mut">No dish found. Type it in "Other dish" below and press Add.</span>';
+ $('selcount').textContent=sel.length;
+ const t=document.querySelectorAll('#osteps button')[1];if(t)t.textContent='2 Menu'+(sel.length?' ('+sel.length+')':'');
+ $('sel').innerHTML=sel.length?`<ol style="margin:6px 0 0;padding-left:24px">${sel.map((x,i)=>`<li style="padding:5px 0;border-bottom:1px solid var(--line)"><span style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>${esc(x.n)}</span><button type="button" class="sm" onclick="sel.splice(${i},1);rm()">✕</button></span></li>`).join('')}</ol>`:'<span class="mut">None yet. Tap dishes above.</span>'
+}
+function togS(si,i){const sc=SECS[si],n=MENU[sc][i],j=sel.findIndex(x=>x.n===n);j>=0?sel.splice(j,1):sel.push({n,s:sc});rm()}
+function tog(i){const n=MENU[mcat][i],j=sel.findIndex(x=>x.n===n);j>=0?sel.splice(j,1):sel.push({n,s:mcat});rm()}
+function addCustom(){const n=$('o-custom').value.trim();if(!n)return;if(!sel.some(x=>x.n.toLowerCase()===n.toLowerCase()))sel.push({n,s:mcat});$('o-custom').value='';rm()}
+function confirmText(o){
+ const due=Math.max(0,o.total-o.paid);
+ return `Namaste ${o.name}, your catering order is confirmed with Hotel Navya & Catering.\n\nOrder ID: ${o.id}\nDate: ${fd(o.date)}, ${ft(o.time)} (${o.slot})\nGuests: ${o.guests}\n`+(o.venue?`Venue: ${o.venue}\n`:'')+
+ `\nMenu:\n${o.items.map((x,i)=>`${i+1}. ${x.n}`).join('\n')}\n`+(exParts(exOf(o)).length?`\nExtras: ${exParts(exOf(o)).join(', ')}\n`:'')+(trText(exOf(o))?`Transport: ${trText(exOf(o))}\n`:'')+`\nTotal: ${inr(o.total)}\nAdvance paid: ${inr(o.paid)}\nBalance to pay: ${inr(due)}\n\nThank you for choosing us!`}
+function confirmOrder(id){const o=S.orders.find(x=>x.id===id);if(!o)return;
+ const t=confirmText(o);$('ldt').textContent='Send order confirmation';
+ $('ldb').innerHTML=`<p class="mut">To ${esc(o.name)} (${esc(o.phone)}). WhatsApp opens with this message ready; you just press send.</p><pre style="white-space:pre-wrap;font:inherit;background:#f6f6f6;border-radius:8px;padding:10px;max-height:40vh;overflow:auto">${esc(t)}</pre><a href="https://wa.me/91${o.phone}?text=${encodeURIComponent(t)}" target="_blank" rel="noopener"><button class="sm" type="button" style="background:#25d366;border-color:#25d366;color:#fff;padding:10px 16px">Open WhatsApp</button></a>`;
+ if(!ld.open)ld.showModal()}
+function savedOrder(id,isNew){const o=S.orders.find(x=>x.id===id);if(!o)return;const due=Math.max(0,o.total-o.paid);
+ const row=(k,v)=>`<div class="row" style="flex-wrap:nowrap;padding:5px 0;border-bottom:1px solid var(--line)"><span class="mut">${k}</span><span style="text-align:right">${v}</span></div>`;
+ $('ldt').innerHTML=`<span style="color:var(--ok)">✓ ${isNew?'Order taken successfully':'Order updated successfully'}</span>`;
+ $('ldb').innerHTML=`<div style="background:#d1fae5;color:#047857;border-radius:10px;padding:8px 10px;font-size:13px;margin-bottom:8px">${online?'Saved to your database. It is syncing to all phones now.':'Saved on this phone. It will upload to the database when the internet is back.'}</div>
+ <div style="max-height:46vh;overflow:auto">${row('Order ID','<b>'+esc(o.id)+'</b>')}${row('Customer',esc(o.name)+' · '+esc(o.phone))}${row('Event',fd(o.date)+', '+ft(o.time)+' · '+esc(o.slot))}${row('Guests',o.guests)}${o.area||o.venue?row('Place',esc([o.area,o.venue].filter(Boolean).join(', '))):''}${row('Dishes ('+o.items.length+')',o.items.map(x=>esc(x.n)).join(', '))}${exPlain(o)?row('Extras / transport',esc(exPlain(o))):''}${o.notes?row('Notes',esc(o.notes)):''}${row('Total','<b class="num">'+inr(o.total)+'</b>')}${row('Advance paid','<b class="num ok">'+inr(o.paid)+'</b>')}${row('Balance to collect','<b class="num '+(due?'bad':'ok')+'">'+inr(due)+'</b>')}</div>
+ <div class="row" style="margin-top:12px;gap:8px;flex-wrap:nowrap"><button type="button" style="flex:1;padding:12px;background:#25d366;border-color:#25d366;color:#fff" onclick="confirmOrder('${o.id}')">Send WhatsApp confirmation</button><button type="button" class="pri" style="flex:1;padding:12px" onclick="ld.close()">Done</button></div>`;
+ if(!ld.open)ld.showModal()}
+function saveOrder(e){
+ e.preventDefault();
+ if(ostep<3){goStep(ostep+1);return}
+ {const m=[];if(!$('o-name').value.trim())m.push('customer name');if(ph($('o-phone').value).length<10)m.push('a 10-digit cell number');if(!$('o-date').value)m.push('event date');if(!$('o-time').value)m.push('event time');if(m.length){goStep(1);toast('Order not saved. Please enter: '+m.join(', '));return}}
+ absorbEx();
+ if(!sel.length){goStep(2);toast('Pick at least one dish');return}
+ if(ex.ice&&!ex.iceF.trim()){goStep(3);toast('Please enter the ice cream flavor');return}
+ if(ex.sweet&&!ex.sweetT.trim()){goStep(3);toast('Please enter the sweet type');return}
+ if(!ex.tr){goStep(3);toast('Choose transport: customer takes from here, or we deliver to the venue');return}
+ const id=$('o-id').value||'NVY-'+Date.now().toString().slice(-6);
+ const old=S.orders.find(x=>x.id===id);
+ const o={id,name:$('o-name').value.trim(),phone:ph($('o-phone').value),date:$('o-date').value,time:$('o-time').value,slot:$('o-slot').value,
+  guests:Math.max(1,+$('o-guests').value||1),venue:$('o-venue').value.trim(),area:$('o-area').value.trim(),total:+$('o-total').value||0,paid:+$('o-paid').value||0,
+  notes:$('o-notes').value.trim(),items:sel.map(x=>({...x})),extras:{...ex,iceF:ex.iceF.trim(),sweetT:ex.sweetT.trim()},booked:old?old.booked:new Date().toISOString()};
+ const pays=old?paysOf(old).map(p=>({...p})):[],cur=pays.reduce((a,p)=>a+p.amt,0);
+ if(o.paid!==cur)pays.push({id:'P'+Date.now(),date:day(0),amt:o.paid-cur,note:old?'Adjusted in order':'Advance'});
+ o.pays=pays;
+ S.orders=S.orders.filter(x=>x.id!==id);S.orders.push(o);
+ save();od.close();r();toast('Saved '+id);setTimeout(()=>savedOrder(id,!old),150);
+}
+let pend='';function delOrder(id){if(pend!==id){pend=id;const b=event.target.closest('button');b.textContent='Tap again to delete';setTimeout(()=>{pend=''; r()},3000);return}pend='';S.orders=S.orders.filter(o=>o.id!==id);save();r()}
+
+/* khata */
+const defType=o=>o.items.some(i=>i.s==='Non-Veg')?'Non-veg':'Normal veg meal';
+const otherItems=o=>{const e=exOf(o),x=exParts(e).map(esc).join(', '),t=trText(e);return x+(t?`<div class="mut">🚚 ${esc(t)}</div>`:'')};
+function rh(){const d=selDate;const l=S.orders.filter(o=>o.date===d).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+ $('hsum').textContent=`${fd(d)} · ${l.length} ${l.length===1?'order':'orders'} · ${l.reduce((s,o)=>s+o.guests,0)} total quantity`;
+ const th='style="padding:10px;text-align:left"';
+ $('hlist').innerHTML=l.length?`<div class="card" style="padding:0;overflow-x:auto"><table style="width:100%;border-collapse:collapse"><thead><tr class="mut"><th ${th}>#</th><th ${th}>Name</th><th ${th}>Cell</th><th ${th}>Quantity</th><th ${th}>Other items</th><th ${th}>Area</th></tr></thead><tbody>${l.map((o,i)=>`<tr onclick="openOrder('${o.id}')" style="border-top:1px solid var(--line);cursor:pointer"><td style="padding:10px">${i+1}</td><td style="padding:10px"><b>${esc(o.name)}</b><div class="mut">${ft(o.time)}</div></td><td style="padding:10px"><a href="tel:${esc(o.phone)}" onclick="event.stopPropagation()" style="color:inherit">${esc(o.phone)}</a></td><td class="num" style="padding:10px">${o.guests}</td><td style="padding:10px;min-width:160px">${otherItems(o)||'<span class="mut">None</span>'}</td><td style="padding:10px">${esc(o.area||o.venue||'—')}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty card">No orders on this date.</div>'}
+let kt='cat',kf='due';
+const paysOf=o=>o.pays||(o.paid>0?[{id:'P0',date:String(o.booked||'').slice(0,10)||day(0),amt:o.paid,note:'Advance'}]:[]);
+function migrateOrders(){let ch=false;
+ const n0=S.tx.length;S.tx=S.tx.filter(t=>!t.orderId);if(S.tx.length!==n0)ch=true;
+ const keep=new Set(S.tx.map(t=>t.phone)),c0=S.cust.length;S.cust=S.cust.filter(c=>c.company||keep.has(c.phone));if(S.cust.length!==c0)ch=true;
+ S.orders.forEach(o=>{if(!o.pays&&o.paid>0){o.pays=paysOf(o);ch=true}});return ch}
+function rk(){
+ document.querySelectorAll('#ktabs button').forEach(b=>b.classList.toggle('on',b.dataset.k===kt));
+ $('kreg-top').classList.toggle('hide',kt!=='reg');$('kcat-top').classList.toggle('hide',kt!=='cat');
+ $('ksearch').placeholder=kt==='cat'?'Search by customer, cell number or order ID':'Search by name, company or cell number';
+ kt==='cat'?rkc():rkReg()}
+function rkc(){
+ const q=$('ksearch').value.trim().toLowerCase(),qd=q.replace(/\D/g,'');
+ const base=S.orders.map(o=>({o,due:Math.max(0,o.total-o.paid)})).filter(({o})=>!q||String(o.name||'').toLowerCase().includes(q)||String(o.id).toLowerCase().includes(q)||(qd&&String(o.phone).includes(qd)));
+ const pend=base.filter(x=>x.due>0),t=day(0),now=pend.filter(x=>x.o.date<=t);
+ $('ksum').textContent=`${pend.length} orders with balance · ${inr(pend.reduce((a,x)=>a+x.due,0))} to collect (${inr(now.reduce((a,x)=>a+x.due,0))} from events already done)`;
+ $('kf').innerHTML=[['due','Balance pending'],['paid','Fully paid'],['all','All']].map(([k,l])=>`<button class="sm ${kf===k?'on':''}" onclick="kf='${k}';rk()">${l}</button>`).join('');
+ const l=base.filter(x=>kf==='all'||(kf==='due'?x.due>0:x.due===0)).sort((a,b)=>kf==='due'?(a.o.date+a.o.time).localeCompare(b.o.date+b.o.time):(b.o.date+b.o.time).localeCompare(a.o.date+a.o.time));
+ $('klist').innerHTML=l.length?l.map(({o,due})=>{
+  let tag,col;if(due===0){tag='Fully paid';col='background:#d1fae5;color:#047857'}else if(o.date<=t){tag='Collect now';col='background:#ffe4e6;color:#be123c'}else{tag=o.paid>0?'Advance paid':'No advance';col=''}
+  const msg=encodeURIComponent(`Namaste ${o.name}, reminder from Hotel Navya & Catering: the balance of ${inr(due)} for your catering order on ${fd(o.date)} is pending. Thank you!`);
+  return`<div class="card ${due>0&&o.date<=t?'hl':''}"><div class="row"><div><b>${esc(o.name)}</b> <span class="mut">${esc(o.phone)}</span><div class="mut">${esc(o.id)} · ${fd(o.date)} ${ft(o.time)} · ${o.guests} guests</div></div><span class="tag" style="${col}">${tag}</span></div>
+  <div class="row" style="margin-top:8px;justify-content:flex-start;gap:18px"><div><span class="mut">Total</span><div class="num">${inr(o.total)}</div></div><div><span class="mut">Paid</span><div class="num ok">${inr(o.paid)}</div></div><div><span class="mut">Balance</span><div class="num ${due?'bad':'ok'}">${inr(due)}</div></div></div>${(()=>{const rg=balanceOf(o.phone);return rg>0?alsoBox('Regular customers (parcel / dining credit)',rg,rg+cateringDue(o.phone)):''})()}
+  <div style="margin-top:8px">${due>0?`<button class="sm pri" onclick="openPay('${o.id}')">+ Payment</button> `:''}<button class="sm" onclick="payHist('${o.id}')">History</button> <button class="sm" onclick="confirmOrder('${o.id}')">Confirmation</button> ${due>0?`<a href="https://wa.me/91${o.phone}?text=${msg}" target="_blank" rel="noopener"><button class="sm" type="button" style="background:#25d366;border-color:#25d366;color:#fff">WhatsApp reminder</button></a>`:''}</div></div>`}).join('')
+  :'<div class="empty card">'+(q?'No order matches your search.':kf==='due'?'No balance pending. All orders are paid.':'No orders here yet.')+'</div>'}
+function openPay(id){const o=S.orders.find(x=>x.id===id);if(!o)return;const due=Math.max(0,o.total-o.paid);
+ $('pd-id').value=id;$('pd-s').textContent=`${o.name} · ${o.id} · balance ${inr(due)}`;$('pd-a').value=due;$('pd-a').max=due;$('pd-d').value=day(0);$('pd-n').value='';$('pd').showModal()}
+function savePay(e){e.preventDefault();const o=S.orders.find(x=>x.id===$('pd-id').value);if(!o)return;
+ const a=+$('pd-a').value||0,due=Math.max(0,o.total-o.paid);
+ if(a<=0)return;if(a>due){toast('More than the balance due ('+inr(due)+')');return}
+ o.pays=paysOf(o).map(p=>({...p}));o.pays.push({id:'P'+Date.now(),date:$('pd-d').value||day(0),amt:a,note:$('pd-n').value.trim()||'Payment'});o.paid+=a;
+ save();$('pd').close();r();toast(o.total-o.paid<=0?'Fully paid ✓':'Payment saved')}
+function payHist(id){const o=S.orders.find(x=>x.id===id);if(!o)return;
+ $('ldt').textContent=`${o.name} · ${o.id}`;let run=0;
+ const rows=paysOf(o).map(p=>{run+=p.amt;return{...p,run}});
+ $('ldb').innerHTML=`<div class="row" style="margin-bottom:8px"><span>Total <b class="num">${inr(o.total)}</b></span><span>Paid <b class="num ok">${inr(o.paid)}</b></span><span>Balance <b class="num ${o.total>o.paid?'bad':'ok'}">${inr(Math.max(0,o.total-o.paid))}</b></span></div>`+
+ (rows.length?rows.map(p=>`<div class="dish"><div><b class="ok">${p.amt<0?'Adjustment':'Payment'}</b> <span class="mut">${fd(p.date)}</span><div class="mut">${esc(p.note)}</div></div><div style="text-align:right" class="num">${p.amt<0?'−':''}${inr(Math.abs(p.amt))}<div class="mut">Paid ${inr(p.run)}</div></div></div>`).join(''):'<div class="empty">No payments yet.</div>');
+ ld.showModal()}
+const cateringDue=p=>S.orders.filter(o=>o.phone===p).reduce((a,o)=>a+Math.max(0,o.total-o.paid),0);
+const alsoBox=(label,amt,total)=>`<div style="margin-top:8px;background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:8px 10px;font-size:13px">Also owes <b class="num">${inr(amt)}</b> in ${label}<div style="font-size:15px">Total owed (both): <b class="num bad">${inr(total)}</b></div></div>`;
+function rkReg(){
+ const q=$('ksearch').value.trim().toLowerCase();
+ const qd=q.replace(/\D/g,'');const l=S.cust.filter(c=>!q||String(c.name||'').toLowerCase().includes(q)||String(c.company||'').toLowerCase().includes(q)||(qd&&c.phone.includes(qd))).sort((a,b)=>balanceOf(b.phone)-balanceOf(a.phone));
+ $('klist').innerHTML=l.length?l.map(c=>{const b=balanceOf(c.phone);
+ const msg=encodeURIComponent(`Namaste ${c.name}, reminder from Hotel Navya & Catering: your pending balance is ${inr(b)}. Thank you!`);
+ return`<div class="card"><div class="row"><div><b>${esc(c.name)}</b>${c.company?` · ${esc(c.company)}`:''}<div class="mut">${esc(c.phone)}</div></div><div class="num ${b>0?'bad':'ok'}" style="font-size:20px">${inr(b)}</div></div>${(()=>{const cd=cateringDue(c.phone);return cd>0?alsoBox('Catering orders',cd,Math.max(0,b)+cd):''})()}
+ <div style="margin-top:8px"><button class="sm" onclick="openEntry('${c.phone}','debit')">+ Credit</button> <button class="sm" onclick="openEntry('${c.phone}','pay')">Payment</button> <button class="sm" onclick="ledger('${c.phone}')">Ledger</button> ${b>0?`<a href="https://wa.me/91${c.phone}?text=${msg}" target="_blank" rel="noopener"><button class="sm" type="button" style="background:#25d366;border-color:#25d366;color:#fff">WhatsApp reminder</button></a>`:''}</div></div>`}).join(''):'<div class="empty card">'+(q?'No customer matches your search.':'No customers yet.')+'</div>';
+}
+function openCust(){cd.querySelector('form').reset();cd.showModal()}
+function saveCust(e){e.preventDefault();const p=ph($('c-phone').value),n=$('c-name').value.trim(),co=$('c-company').value.trim();
+ if(p.length<10){toast('Enter a 10-digit cell number');return}
+ const c=ensureCust(p,n);c.company=co;save();cd.close();r();if($('bsd').open){cart.cust=p;rcart()}toast('Customer added')}
+function openEntry(p,t){
+ $('e-cust').innerHTML=S.cust.map(c=>`<option value="${c.phone}">${esc(c.name)} (${c.phone}) · ${inr(balanceOf(c.phone))}</option>`).join('');
+ if(!S.cust.length){openCust();return}
+ if(p)$('e-cust').value=p;$('e-type').value=t||'debit';$('e-date').value=day(0);$('e-amt').value='';$('e-note').value='';ed.showModal();
+}
+function saveEntry(e){e.preventDefault();S.tx.push({id:'T'+Date.now(),phone:$('e-cust').value,date:$('e-date').value,type:$('e-type').value,amt:+$('e-amt').value||0,note:$('e-note').value.trim()||($('e-type').value==='pay'?'Payment received':'Credit added')});save();ed.close();r();toast('Entry saved')}
+function ledger(p){
+ const c=S.cust.find(x=>x.phone===p);$('ldt').textContent=c.name+' · '+inr(balanceOf(p))+' due';
+ let run=0;const rows=S.tx.filter(t=>t.phone===p).sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id)).map(t=>{run+=t.type==='pay'?-t.amt:t.amt;return{...t,run}}).reverse();
+ $('ldb').innerHTML=rows.length?rows.map(t=>`<div class="dish"><div>${t.type==='pay'?'<b class="ok">Payment</b>':'<b class="bad">Credit</b>'} <span class="mut">${fd(t.date)}</span><div class="mut">${esc(t.note)}</div></div><div style="text-align:right" class="num">${t.type==='pay'?'−':'+'}${inr(t.amt)}<div class="mut">Bal ${inr(t.run)}</div></div></div>`).join(''):'<div class="empty">No entries.</div>';
+ ld.showModal();
+}
+
+let P4=['Veg Pulao','Paneer Curry','Raita','White Rice','Tomato Pappu','Tomato Rasam','Sambar','Perugu (Curd)','Gongura Chutney','Masala Vada','Vadiyalu','Laddu','Plates','Water Bottle (½ Ltr)'];
+let P1=['White Rice','Tomato Pappu','Tomato Rasam','Veg Fry','Perugu (Curd)','Gongura Chutney','Vadiyalu','Masala Vada'];
+const PV=2;
+let P2=['Chicken Biryani','Chicken Curry','Chicken 65','White Rice','Sambar','Tomato Rasam','Raita','Perugu (Curd)','Plates','Water Bottle (½ Ltr)'];
+let P3=['Kaju Idly','Masala Dosa','Uddina Vada','Ghee Kaju Pongal','Coconut Chutney','Kaaram Chutney','Sambar','Special Fruit Kesari','Coffee'];
+const D1=[...P1],D2=[...P2],D3=[...P3],D4=[...P4];
+const putP=()=>{try{localStorage.setItem('navya_presets2',JSON.stringify({P1,P2,P3,P4,v:PV}))}catch(e){}};
+try{const p=JSON.parse(localStorage.getItem('navya_presets2'));if(p&&p.P1&&p.P2&&p.P3){P2=fixList(p.P2);P3=fixList(p.P3);if(p.v>=PV){P1=fixList(p.P1);P4=fixList(p.P4||P4)}else{P4=fixList(p.P1)}}}catch(e){}
+const SECS_has=n=>Object.keys(MENU).some(k=>MENU[k].includes(n));
+function migrateData(){let ch=false;
+ for(const k of Object.keys(MENU)){const a=[...new Set(MENU[k].flatMap(n=>SPLIT[n]||[n]))];if(JSON.stringify(a)!==JSON.stringify(MENU[k])){MENU[k]=a;ch=true}}
+ const a1=fixList(P1),a2=fixList(P2),a3=fixList(P3),a4=fixList(P4);
+ if(JSON.stringify([a1,a2,a3,a4])!==JSON.stringify([P1,P2,P3,P4])){P1=a1;P2=a2;P3=a3;P4=a4;ch=true}
+ if(P1.includes('Veg Fry')&&!SECS_has('Veg Fry')){MENU['Curries & Main Course'].push('Veg Fry');ch=true}
+ SECS=Object.keys(MENU);return ch}
+const keepLocal=()=>{try{localStorage.setItem('navya_menu',JSON.stringify(MENU));localStorage.setItem('navya_presets2',JSON.stringify({P1,P2,P3,P4,v:PV}))}catch(e){}};
+if(migrateData())keepLocal();
+let dr=null,setKey='P1',setMode='p',ecat='',edraft=[],isNew=false,delArm=false;
+/* ---------- Dining billing ---------- */
+const DCD={biz:'Hotel Navya & Catering',addr:'',phone:'',gstin:'',gstOn:false,gstRate:5,paper:'80',footer:'Thank you! Visit again'};
+const DVER=2;
+const DM0=()=>({"cats": [{"name": "Breakfast", "items": [{"n": "Plain Dosa", "p": 30}, {"n": "Podi Dosa", "p": 40}, {"n": "Ghee Dosa", "p": 40}, {"n": "Kaaram Dosa", "p": 40}, {"n": "Idly(4)+Vada(1)", "p": 45}, {"n": "Upma", "p": 50}, {"n": "Pongal", "p": 50}, {"n": "Onion Dosa", "p": 50}, {"n": "Masala Dosa", "p": 50}, {"n": "Egg Dosa", "p": 50}, {"n": "Set Dosa (2)", "p": 50}, {"n": "Utappam", "p": 50}, {"n": "Poori(2)", "p": 50}, {"n": "Upma Dosa", "p": 50}]}, {"name": "Lunch", "items": [{"n": "Pappu", "p": 40}, {"n": "Rasam", "p": 40}, {"n": "Sambar", "p": 40}, {"n": "Guttivakaay Curry", "p": 40}, {"n": "Egg Curry", "p": 40}, {"n": "Chapathi(2)", "p": 50}, {"n": "Parota(2)", "p": 50}, {"n": "Kushka", "p": 60}, {"n": "Meals", "p": 100}, {"n": "Full Meals", "p": 130}, {"n": "Veg Fried Rice", "p": 100}, {"n": "Gobi Fried Rice", "p": 100}, {"n": "Egg Fried Rice", "p": 100}, {"n": "Chicken Fried Rice", "p": 120}, {"n": "Mushroom Fried Rice", "p": 120}]}]});
+let DM=DM0(),DC={...DCD};
+try{const d=JSON.parse(localStorage.getItem('navya_dining'));if(d&&d.menu&&Array.isArray(d.menu.cats)){DC={...DCD,...d.cfg};if(d.ver>=DVER)DM=d.menu;else localStorage.setItem('navya_dining',JSON.stringify({menu:DM,cfg:DC,ver:DVER}))}}catch(e){}
+const saveDining=()=>{try{localStorage.setItem('navya_dining',JSON.stringify({menu:DM,cfg:DC,ver:DVER}))}catch(e){}if(online)flush()};
+const mny=n=>'₹'+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:Number.isInteger(+n)?0:2,maximumFractionDigits:2});
+let bt='new',bcat=0,cart={table:'',items:[],disc:0,pay:'Cash'},rcur=null,bpend='';
+function calc(items,disc){const sub=items.reduce((a,i)=>a+i.p*i.q,0),d=Math.min(Math.max(0,+disc||0),sub),tx=sub-d,g=DC.gstOn?Math.round(tx*(+DC.gstRate||0))/100:0;
+ const raw=tx+g,total=Math.round(raw),ro=Math.round((total-raw)*100)/100;return{sub,d,g,total,ro}}
+function rbill(){
+ $('bbar').classList.add('hide');
+ document.querySelectorAll('#v-bill [data-b]').forEach(b=>b.classList.toggle('on',b.dataset.b===bt));
+ $('bnew').classList.toggle('hide',bt!=='new');$('blist').classList.toggle('hide',bt!=='list');
+ bt==='new'?rbnew():rblist()}
+function rbnew(){
+ const cats=DM.cats;if(bcat>=cats.length)bcat=0;
+ const none=cats.reduce((a,c)=>a+c.items.filter(i=>!(+i.p>0)).length,0);
+ $('bwarn').textContent=none?`${none} items have no price yet and can't be billed. Set prices in Settings › Billing prices.`:'';
+ const q=($('bq').value||'').trim().toLowerCase();
+ $('bcats').style.display=q?'none':'';
+ $('bcats').innerHTML=cats.map((c,i)=>`<button class="${i===bcat?'on':''}" onclick="bcat=${i};rbnew()">${esc(c.name)}</button>`).join('');
+ const list=q?cats.flatMap((c,ci)=>c.items.map((it,j)=>[ci,j,it]).filter(x=>x[2].n.toLowerCase().includes(q))):(cats[bcat]?cats[bcat].items.map((it,j)=>[bcat,j,it]):[]);
+ $('bitems').innerHTML=list.length?list.map(([ci,j,it])=>{const l=cart.items.find(x=>x.n===it.n&&x.p===+it.p),n=l?l.q:0;
+  return +it.p>0?`<div class="bt ${n?'sel':''}"><button class="bt-m" onclick="addBill(${ci},${j})"><b>${esc(it.n)}</b><span class="mut">${mny(it.p)}</span></button>${n?`<span class="bt-q"><button type="button" onclick="decBill(${ci},${j})">−</button><b>${n}</b></span>`:''}</div>`:`<div class="bt"><button class="bt-m" disabled><b>${esc(it.n)}</b><span class="mut">Set price</span></button></div>`}).join(''):`<div class="empty">${q?'No item found.':cats.length?'No items in this category.':'No billing menu yet. Add a category in Settings › Billing prices.'}</div>`;
+ rcart()}
+function addBill(ci,ii){const it=DM.cats[ci]&&DM.cats[ci].items[ii];if(!it)return;const l=cart.items.find(x=>x.n===it.n&&x.p===+it.p);l?l.q++:cart.items.push({n:it.n,p:+it.p,q:1});rbnew()}
+function decBill(ci,ii){const it=DM.cats[ci]&&DM.cats[ci].items[ii];if(!it)return;const i=cart.items.findIndex(x=>x.n===it.n&&x.p===+it.p);if(i>=0)qty(i,-1)}
+function qty(i,d){const x=cart.items[i];if(!x)return;x.q+=d;if(x.q<=0)cart.items.splice(i,1);if(!cart.items.length&&$('bsd').open)$('bsd').close();rbnew()}
+function clearCart(){cart={table:'',items:[],disc:0,pay:cart.pay==='Credit'?'Cash':cart.pay};if($('bsd').open)$('bsd').close();rbnew()}
+function openBsheet(){if(cart.items.length){rcart();$('bsd').showModal()}}
+function rcart(){
+ const has=cart.items.length>0,n=cart.items.reduce((a,x)=>a+x.q,0),t=calc(cart.items,cart.disc);
+ $('bbar').classList.toggle('hide',!(has&&cur==='billing'&&bt==='new'));$('bb-n').textContent=n+(n===1?' item':' items');$('bb-t').textContent=mny(t.total);
+ $('b-save').disabled=$('b-print').disabled=!has;
+ const tb=['Parcel',...Array.from({length:10},(_,i)=>'T'+(i+1))];
+ $('bcart').innerHTML=`<label style="margin-top:0">Table / Parcel</label><div class="tabs" style="margin-bottom:6px">${tb.map(x=>`<button class="sm ${cart.table===x?'on':''}" onclick="cart.table=cart.table==='${x}'?'':'${x}';rcart()">${x}</button>`).join('')}</div>
+ ${has?cart.items.map((x,i)=>`<div class="dish" style="align-items:center"><div style="flex:1">${esc(x.n)}<div class="mut">${mny(x.p)} each</div></div><span><button class="sm" onclick="qty(${i},-1)">−</button> <b class="num" style="display:inline-block;min-width:24px;text-align:center">${x.q}</b> <button class="sm" onclick="qty(${i},1)">+</button></span><span class="num" style="min-width:64px;text-align:right">${mny(x.p*x.q)}</span></div>`).join(''):'<div class="empty">No items yet.</div>'}
+ <label>Discount ₹</label><input id="b-disc" type="number" inputmode="numeric" min="0" value="${cart.disc||''}" oninput="cart.disc=+this.value||0;btot();rbar()" placeholder="0">
+ <div id="btot"></div>
+ <label>Paid by</label><div class="seg"><button type="button" class="${cart.pay==='Cash'?'on':''}" onclick="cart.pay='Cash';rcart()">Cash</button><button type="button" class="${cart.pay==='UPI'?'on':''}" onclick="cart.pay='UPI';rcart()">UPI</button><button type="button" class="${cart.pay==='Credit'?'on':''}" onclick="cart.pay='Credit';rcart()">Credit</button></div>
+ ${cart.pay==='Credit'?`<div class="card" style="margin-top:10px"><label style="margin-top:0">Who takes this on credit?</label>${(()=>{const c=S.cust.find(x=>x.phone===cart.cust);return c?`<div class="row" style="align-items:center;flex-wrap:nowrap;background:#d1fae5;border-radius:10px;padding:10px"><div><b>${esc(c.name)}</b>${c.company?' · '+esc(c.company):''}<div class="mut">${esc(c.phone)} · owes ${inr(balanceOf(c.phone))}</div></div><button type="button" class="sm" onclick="cart.cust='';rcart()">Change</button></div><p class="mut" style="margin:8px 0 0">This bill (${mny(t.total)}) will be added to their balance in Credits.</p>`:`<input id="b-cq" type="search" placeholder="Search name, cell number or company" oninput="bcRes()" autocomplete="off"><div id="b-cres"></div>`})()}<button type="button" class="sm" style="margin-top:8px" onclick="openCust()">+ New credit customer</button></div>`:''}
+ <p style="text-align:right;margin:10px 0 0"><button class="sm" onclick="if(confirm('Clear this bill?'))clearCart()">Clear bill</button></p>`;btot();bcRes()}
+function bcRes(){const el=$('b-cres');if(!el)return;const q=($('b-cq').value||'').trim().toLowerCase(),qd=q.replace(/\D/g,'');
+ const l=[...S.cust].filter(c=>!q||String(c.name||'').toLowerCase().includes(q)||String(c.company||'').toLowerCase().includes(q)||(qd&&String(c.phone).includes(qd))).sort((a,b)=>String(a.name).localeCompare(String(b.name))).slice(0,8);
+ el.innerHTML=l.length?l.map(c=>`<button type="button" class="srow" style="margin:6px 0 0;padding:10px" onclick="cart.cust='${c.phone}';rcart()"><div><b>${esc(c.name)}</b>${c.company?' · '+esc(c.company):''}<br><span>${esc(c.phone)} · owes ${inr(balanceOf(c.phone))}</span></div></button>`).join(''):`<p class="mut" style="margin:8px 0 0">${S.cust.length?'No customer found.':'No credit customers yet.'} Use "+ New credit customer".</p>`}
+function rbar(){const t=calc(cart.items,cart.disc);$('bb-t').textContent=mny(t.total)}
+function btot(){const el=$('btot');if(!el)return;const t=calc(cart.items,cart.disc);
+ el.innerHTML=`<div class="row" style="margin-top:8px"><span class="mut">Subtotal</span><span class="num">${mny(t.sub)}</span></div>${t.d?`<div class="row"><span class="mut">Discount</span><span class="num">−${mny(t.d)}</span></div>`:''}${DC.gstOn?`<div class="row"><span class="mut">GST (${DC.gstRate}%)</span><span class="num">${mny(t.g)}</span></div>`:''}${t.ro?`<div class="row"><span class="mut">Round off</span><span class="num">${t.ro>0?'+':'−'}${mny(Math.abs(t.ro))}</span></div>`:''}<div class="row" style="font-size:20px;margin-top:4px"><b>Total</b><b class="num">${mny(t.total)}</b></div>`}
+function saveBill(print){if(!cart.items.length)return;
+ if(cart.pay==='Credit'&&!S.cust.some(c=>c.phone===cart.cust)){toast('Choose the credit customer');return}const now=new Date(),d=ds(now),t=calc(cart.items,cart.disc),n=S.bills.filter(b=>b.date===d).length+1;
+ const b={id:'B'+Date.now(),no:d.slice(5).replace('-','')+'-'+String(n).padStart(3,'0'),date:d,time:now.toISOString(),table:cart.table.trim(),items:cart.items.map(x=>({...x})),sub:t.sub,disc:t.d,gstRate:DC.gstOn?+DC.gstRate:0,gst:t.g,ro:t.ro,total:t.total,pay:cart.pay};
+ if(b.pay==='Credit'){const cu=S.cust.find(c=>c.phone===cart.cust);b.cust=cu.phone;b.custName=cu.name;S.tx.push({id:'T'+Date.now(),phone:cu.phone,date:d,type:'debit',amt:b.total,note:'Bill '+b.no+(b.table?' · '+b.table:''),billId:b.id})}
+ S.bills.push(b);save();cart={table:'',items:[],disc:0,pay:b.pay==='Credit'?'Cash':cart.pay};if($('bsd').open)$('bsd').close();rbnew();toast('Bill '+b.no+' saved');if(print)printBill(b)}
+function rcptHtml(b){const c=DC,tm=new Date(b.time),w=c.paper==='58'?'48mm':'72mm';
+ const row=(a,z)=>`<div class="r"><span>${a}</span><span>${z}</span></div>`;
+ return`<div class="rc ${c.paper==='58'?'rc58':''}" style="width:${w}"><div class="c"><b style="font-size:15px">${esc(c.biz)}</b>${c.addr?`<div>${esc(c.addr)}</div>`:''}${c.phone?`<div>Ph: ${esc(c.phone)}</div>`:''}${c.gstOn&&c.gstin?`<div>GSTIN: ${esc(c.gstin)}</div>`:''}</div><hr>
+ ${row('Bill: '+esc(b.no),tm.toLocaleDateString('en-IN',{day:'2-digit',month:'2-digit',year:'2-digit'}))}${row(b.table?'Table: '+esc(b.table):'',tm.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}))}<hr>
+ ${b.items.map(x=>`<div>${esc(x.n)}</div>${row('&nbsp;&nbsp;'+x.q+' x '+x.p,(x.p*x.q).toFixed(2))}`).join('')}<hr>
+ ${row('Subtotal',b.sub.toFixed(2))}${b.disc?row('Discount','-'+b.disc.toFixed(2)):''}${b.gst?row('GST '+b.gstRate+'%',b.gst.toFixed(2)):''}${b.ro?row('Round off',(b.ro>0?'+':'-')+Math.abs(b.ro).toFixed(2)):''}
+ <div class="r" style="font-size:15px"><b>TOTAL</b><b>₹${b.total.toFixed(2)}</b></div><div>Paid by: ${esc(b.pay)}${b.pay==='Credit'&&b.custName?' ('+esc(b.custName)+')':''}</div><hr><div class="c">${esc(c.footer)}</div></div>`}
+function printBill(b){if(!b)return;$('rcpt').innerHTML=rcptHtml(b);document.body.classList.add('pt');const done=()=>document.body.classList.remove('pt');window.addEventListener('afterprint',done,{once:true});setTimeout(()=>{window.print();setTimeout(done,1500)},50)}
+function viewBill(id){const b=S.bills.find(x=>x.id===id);if(!b)return;rcur=b;$('rcd-b').innerHTML=rcptHtml(b);$('rcd').showModal()}
+function delBill(id){if(bpend!==id){bpend=id;const b=event.target;b.textContent='Tap again to delete';setTimeout(()=>{bpend='';rblist()},3000);return}bpend='';S.bills=S.bills.filter(b=>b.id!==id);S.tx=S.tx.filter(t=>t.billId!==id);save();rblist();toast('Bill deleted')}
+function rblist(){const d=$('bdate').value||day(0),l=S.bills.filter(b=>b.date===d).sort((a,b)=>b.time.localeCompare(a.time));
+ const sum=k=>l.filter(b=>!k||b.pay===k).reduce((a,b)=>a+b.total,0);
+ $('bsum').innerHTML=`<b>${l.length}</b> bills · Total <b class="num">${mny(sum())}</b> · Cash ${mny(sum('Cash'))} · UPI ${mny(sum('UPI'))} · Credit ${mny(sum('Credit'))}`;
+ $('bbills').innerHTML=l.length?l.map(b=>`<div class="card"><div class="row"><div style="flex:1;min-width:0"><b>${esc(b.no)}</b> <span class="mut">${new Date(b.time).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})}${b.table?' · '+esc(b.table):''}</span><div class="mut">${b.items.map(x=>esc(x.n)+' ×'+x.q).join(', ')}</div></div><div style="text-align:right"><div class="num" style="font-size:18px">${mny(b.total)}</div><span class="tag" ${b.pay==='Credit'?'style="background:#ffe4e6;color:#be123c"':''}>${esc(b.pay)}</span></div></div>${b.pay==='Credit'&&b.custName?`<div class="mut" style="margin-top:4px">On credit: <b>${esc(b.custName)}</b></div>`:''}<div style="margin-top:8px"><button class="sm" onclick="viewBill('${b.id}')">View / Print</button> <button class="sm" onclick="delBill('${b.id}')">Delete</button></div></div>`).join(''):'<div class="empty card">No bills on this date.</div>'}
+
+/* settings: billing prices */
+let dci=-1,dcl=[],dcArm=false;
+function openCat(i){isNew=i===undefined;ecat=isNew?'':SECS[i];edraft=isNew?[]:MENU[ecat].map(n=>({o:n,n}));delArm=false;$('mc-title').textContent=isNew?'Add new sub category':'Edit '+ecat;$('mc-name').value=ecat;$('mc-name').readOnly=false;$('mc-del').classList.toggle('hide',isNew);$('mc-del').textContent='Delete sub category';$('mc-item').value='';rc();$('mcd').showModal()}
+function rc(){$('mc-count').textContent=edraft.length;$('mc-list').innerHTML=edraft.length?`<ol style="margin:0;padding-left:24px;max-height:40vh;overflow-y:auto">${edraft.map((x,i)=>`<li style="padding:3px 0"><span style="display:flex;justify-content:space-between;gap:8px"><input value="${esc(x.n)}" oninput="edraft[${i}].n=this.value" style="flex:1;padding:4px 6px"><button type="button" class="sm" onclick="removeMi(${i})">✕</button></span></li>`).join('')}</ol>`:'<span class="mut">No items yet</span>'}
+function addMi(){const n=$('mc-item').value.trim();if(!n)return;if(!edraft.some(x=>x.n.toLowerCase()===n.toLowerCase()))edraft.push({o:null,n});$('mc-item').value='';rc();$('mc-item').focus()}
+function removeMi(i){edraft.splice(i,1);rc()}
+function saveMenu(){try{localStorage.setItem('navya_menu',JSON.stringify(MENU))}catch(e){}SECS=Object.keys(MENU);if(!MENU[mcat])mcat=SECS[0];if(online)flush()}
+const waUrl=c=>`https://wa.me/91${c.phone}?text=${encodeURIComponent(`Namaste ${c.name}, reminder from Hotel Navya & Catering: your pending balance is ${inr(balanceOf(c.phone))}. Thank you!`)}`;
+const dueList=()=>S.cust.filter(c=>balanceOf(c.phone)>0).sort((a,b)=>balanceOf(b.phone)-balanceOf(a.phone));
+function openWa(){rw();$('wqd').showModal()}
+function rw(){const l=dueList(),t=day(0),left=l.filter(c=>c.lastWa!==t).length;
+ $('wq-sum').textContent=`${l.length} customers with dues · ${left} not reminded today`;$('wq-next').disabled=!left;
+ $('wq-list').innerHTML=l.length?l.map(c=>`<div class="dish"><div><b>${esc(c.name)}</b>${c.company?` · ${esc(c.company)}`:''}<div class="mut">${esc(c.phone)} · ${inr(balanceOf(c.phone))}</div></div><a href="${waUrl(c)}" target="_blank" rel="noopener" onclick="markWa('${c.phone}')"><button class="sm" type="button">${c.lastWa===t?'Sent ✓ · Resend':'Send'}</button></a></div>`).join(''):'<div class="empty">No customers with a pending balance.</div>'}
+function markWa(p){const c=S.cust.find(x=>x.phone===p);if(c){c.lastWa=day(0);save()}setTimeout(rw,400)}
+function nextWa(){const t=day(0),c=dueList().find(x=>x.lastWa!==t);if(!c)return;window.open(waUrl(c),'_blank','noopener');markWa(c.phone)}
+function preset(a){sel=a.map(n=>({n,s:secOf(n)}));rm();toast('Standard menu added')}
+/* Some viewers (including the preview here) block form submission, so every Save button is handled by a click instead. */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(!b||b.type!=='submit'||!b.form)return;const f=b.form;e.preventDefault();
+ if(!f.noValidate&&f.checkValidity&&!f.checkValidity()){f.reportValidity();return}
+ if(typeof f.onsubmit==='function')f.onsubmit.call(f,{preventDefault(){}})},true);
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;const d=[...document.querySelectorAll('dialog[open]')].pop();(d||$('toasts')).appendChild(t);setTimeout(()=>t.remove(),3500)}
+/* ---------- Settings (full page) ---------- */
+let sp='home',sopen={},meName='',pName='';
+const shead=(t,to,lbl)=>`<div class="shead"><button class="sm" onclick="goSet('${to||'home'}')">‹ ${lbl||'Settings'}</button><h2>${t}</h2></div>`;
+function openSet(){sp='home';tab('settings')}
+function goSet(p){sp=p;if(p==='std'){dr={P1:[...P1],P2:[...P2],P3:[...P3],P4:[...P4]};if(!['P1','P2','P3','P4'].includes(setKey))setKey='P1'}renderSet();window.scrollTo(0,0)}
+function renderSet(){const y=window.scrollY,el=$('setpage');
+ ({home:sHome,std:sStd,menu:sMenu,'menu-edit':sMenuEdit,price:sPrice,'price-edit':sPriceEdit,bill:sBill,sync:sSync}[sp]||sHome)(el);window.scrollTo(0,y)}
+function sHome(el){
+ const R=(k,t,d,b)=>`<button class="srow" onclick="goSet('${k}')"><div><b>${t}</b><span>${d}</span></div><span class="sr-r">${b||''}<i>›</i></span></button>`;
+ el.innerHTML=`<h2 class="stitle">Settings</h2>
+ <h3>Catering</h3>${R('std','Standard menus','Dish lists added by the Veg, Non-veg and Tiffin buttons')}${R('menu','Catering menu','Add, rename or remove dishes and sub categories')}
+ <h3>Dining billing</h3>${R('price','Billing prices','Dish prices used on the Billing screen')}${R('bill','Bill &amp; GST','Business name, GST and receipt paper size')}
+ <h3>App</h3>${R('sync','Cloud sync','Share data between phones',`<span class="syncst tag ${online?'ok':''}">${esc(syncLbl)}</span>`)}`}
+/* standard menus */
+function sStd(el){const cur=dr[setKey],names={P1:'Normal veg meal',P4:'Whole veg meal',P2:'Non-veg meal',P3:'Tiffin &amp; breakfast'};
+ el.innerHTML=`${shead('Standard menus')}<p class="mut" style="margin:0 0 10px">Pick a menu, choose its dishes, then save. The buttons in the order form use these lists.</p>
+ <div class="tabs" style="flex-wrap:wrap">${Object.keys(names).map(k=>`<button class="${setKey===k?'on':''}" onclick="setKey='${k}';renderSet()">${names[k]}</button>`).join('')}</div>
+ <div class="card"><div class="row" style="align-items:center"><h2 style="margin:0">${names[setKey]}</h2><span class="mut">${cur.length} dishes</span></div>
+ ${cur.length?`<ol class="olist">${cur.map((n,i)=>`<li><div class="lr"><span>${esc(n)}</span><button type="button" class="sm" onclick="delSet(${i})">✕</button></div></li>`).join('')}</ol>`:'<p class="mut">No dishes yet. Add some below.</p>'}</div>
+ <div class="card"><h2>Add dishes</h2><div class="erow"><input id="set-custom" placeholder="Type a custom dish" onkeydown="if(event.key==='Enter'){event.preventDefault();addSetCustom()}"><button class="sm" onclick="addSetCustom()">Add</button></div>
+ ${SECS.map((s,i)=>{const n=MENU[s].filter(x=>cur.includes(x)).length;return`<details ${sopen[i]?'open':''} ontoggle="sopen[${i}]=this.open"><summary><b>${esc(s)}</b> <span class="mut">${n?n+' selected':''}</span></summary><div class="chips" style="max-height:none">${MENU[s].map(x=>`<button type="button" class="chip ${cur.includes(x)?'pri':''}" data-n="${esc(x)}" onclick="tp(this.dataset.n)">${esc(x)}</button>`).join('')}</div></details>`}).join('')}</div>
+ <div class="sbar"><button onclick="resetSet()">Reset to default</button><button class="pri" onclick="saveSet()">Save standard menus</button></div>`}
+function tp(n){const a=dr[setKey],i=a.indexOf(n);i>=0?a.splice(i,1):a.push(n);renderSet()}
+function delSet(i){dr[setKey].splice(i,1);renderSet()}
+function addSetCustom(){const n=$('set-custom').value.trim();if(!n)return;const a=dr[setKey];if(!a.some(x=>x.toLowerCase()===n.toLowerCase()))a.push(n);renderSet();$('set-custom').focus()}
+function resetSet(){dr={P1:[...D1],P2:[...D2],P3:[...D3],P4:[...D4]};renderSet()}
+function saveSet(){P1=dr.P1;P2=dr.P2;P3=dr.P3;P4=dr.P4;putP();if(online)flush();toast('Standard menus saved');goSet('home')}
+/* catering menu */
+function sMenu(el){el.innerHTML=`${shead('Catering menu')}<p class="mut" style="margin:0 0 10px">Dishes you can pick when taking a catering order. Tap a sub category to edit it.</p>
+ ${SECS.map((s,i)=>`<button class="srow" onclick="editMenuCat(${i})"><div><b>${esc(s)}</b><span>${MENU[s].length} dishes</span></div><span class="sr-r"><i>›</i></span></button>`).join('')}
+ <button class="pri" style="width:100%;padding:12px;margin-top:4px" onclick="editMenuCat()">+ Add new sub category</button>`}
+function editMenuCat(i){isNew=i===undefined;ecat=isNew?'':SECS[i];edraft=isNew?[]:MENU[ecat].map(n=>({o:n,n}));meName=ecat;delArm=false;goSet('menu-edit')}
+function sMenuEdit(el){el.innerHTML=`${shead(isNew?'New sub category':'Edit sub category','menu','Back')}
+ <div class="card"><label style="margin-top:0">Sub category name</label><input value="${esc(meName)}" oninput="meName=this.value" placeholder="e.g., Rice">
+ <label>Dishes (${edraft.length})</label>
+ ${edraft.length?edraft.map((x,i)=>`<div class="erow"><span class="en">${i+1}</span><input value="${esc(x.n)}" oninput="edraft[${i}].n=this.value"><button type="button" class="sm" onclick="edraft.splice(${i},1);renderSet()">✕</button></div>`).join(''):'<p class="mut">No dishes yet.</p>'}
+ <div class="erow" style="margin-top:10px"><input id="me-add" placeholder="Add a dish" onkeydown="if(event.key==='Enter'){event.preventDefault();meAdd()}"><button class="sm" onclick="meAdd()">Add</button></div></div>
+ <div class="sbar">${isNew?'':'<button id="me-del" onclick="meDel()">Delete</button>'}<button onclick="goSet(\'menu\')">Cancel</button><button class="pri" onclick="meSave()">Save</button></div>`}
+function meAdd(){const n=$('me-add').value.trim();if(!n)return;if(!edraft.some(x=>x.n.toLowerCase()===n.toLowerCase()))edraft.push({o:null,n});renderSet();$('me-add').focus()}
+function meSave(){const p=$('me-add').value.trim();if(p&&!edraft.some(x=>x.n.toLowerCase()===p.toLowerCase()))edraft.push({o:null,n:p});if(commitCat(meName.trim(),edraft,isNew,ecat)){toast('Menu saved');goSet('menu')}}
+function meDel(){if(!delArm){delArm=true;$('me-del').textContent='Tap again to delete';return}if(removeCat(ecat)){toast('Sub category deleted');goSet('menu')}}
+/* shared by the order form pop-up editor and this page */
+function commitCat(n,list,isNew_,old){
+ if(!n){toast('Enter a name');return false}
+ if((isNew_||n!==old)&&MENU[n]){toast('That sub category already exists');return false}
+ const items=[],ren={};
+ for(const x of list){const t=x.n.trim();if(!t||items.some(y=>y.toLowerCase()===t.toLowerCase()))continue;items.push(t);if(x.o&&x.o!==t)ren[x.o]=t}
+ if(isNew_)MENU[n]=items;else{const e=Object.entries(MENU).map(([k,v])=>k===old?[n,items]:[k,v]);Object.keys(MENU).forEach(k=>delete MENU[k]);e.forEach(([k,v])=>MENU[k]=v);if(mcat===old)mcat=n}
+ saveMenu();
+ const rn=a=>[...new Set(a.map(x=>ren[x]||x))];
+ P1=rn(P1);P2=rn(P2);P3=rn(P3);P4=rn(P4);if(dr){dr.P1=rn(dr.P1);dr.P2=rn(dr.P2);dr.P3=rn(dr.P3);dr.P4=rn(dr.P4)}
+ putP()
+ const fix=i=>{if(ren[i.n])i.n=ren[i.n];i.s=SECS.find(c=>MENU[c].includes(i.n))||i.s};
+ S.orders.forEach(o=>o.items.forEach(fix));sel.forEach(fix);save();return true}
+function removeCat(name){if(SECS.length<=1){toast('Keep at least one sub category');return false}delete MENU[name];saveMenu();return true}
+function saveCat(){if($('mc-item').value.trim())addMi();if(commitCat($('mc-name').value.trim(),edraft,isNew,ecat)){$('mcd').close();rm();toast('Menu saved')}}
+function delCat(){if(!delArm){delArm=true;$('mc-del').textContent='Tap again to delete';return}if(removeCat(ecat)){$('mcd').close();rm();toast('Sub category deleted')}}
+/* billing prices */
+function sPrice(el){el.innerHTML=`${shead('Billing prices')}<p class="mut" style="margin:0 0 10px">Prices used on the Billing screen. They are separate from the catering menu.</p>
+ ${DM.cats.map((c,i)=>{const z=c.items.filter(x=>!(+x.p>0)).length;return`<button class="srow" onclick="editPriceCat(${i})"><div><b>${esc(c.name)}</b><span>${c.items.length} items${z?` · <span class="bad">${z} without price</span>`:''}</span></div><span class="sr-r"><i>›</i></span></button>`}).join('')||'<p class="mut">No categories yet.</p>'}
+ <button class="pri" style="width:100%;padding:12px;margin-top:4px" onclick="editPriceCat()">+ Add new category</button>`}
+function editPriceCat(i){dci=i===undefined?-1:i;const c=dci<0?{name:'',items:[]}:DM.cats[dci];dcl=c.items.map(x=>({n:x.n,p:x.p}));dcArm=false;pName=c.name;goSet('price-edit')}
+function sPriceEdit(el){el.innerHTML=`${shead(dci<0?'New category':'Edit category','price','Back')}
+ <div class="card"><label style="margin-top:0">Category name</label><input value="${esc(pName)}" oninput="pName=this.value" placeholder="e.g., Meals">
+ <label>Items and prices (${dcl.length})</label>
+ ${dcl.length?dcl.map((x,i)=>`<div class="erow"><input value="${esc(x.n)}" oninput="dcl[${i}].n=this.value"><input type="number" min="0" inputmode="decimal" value="${x.p||''}" placeholder="₹" oninput="dcl[${i}].p=+this.value||0"><button type="button" class="sm" onclick="dcl.splice(${i},1);renderSet()">✕</button></div>`).join(''):'<p class="mut">No items yet.</p>'}
+ <div class="erow" style="margin-top:10px"><input id="pe-n" placeholder="New item name" onkeydown="if(event.key==='Enter'){event.preventDefault();$('pe-p').focus()}"><input id="pe-p" type="number" min="0" inputmode="decimal" placeholder="₹" onkeydown="if(event.key==='Enter'){event.preventDefault();pAdd()}"><button class="sm" onclick="pAdd()">Add</button></div></div>
+ <div class="sbar">${dci<0?'':'<button id="pe-del" onclick="pDel()">Delete</button>'}<button onclick="goSet('price')">Cancel</button><button class="pri" onclick="pSave()">Save</button></div>`}
+function pAdd(){const n=$('pe-n').value.trim();if(!n)return;dcl.push({n,p:+$('pe-p').value||0});renderSet();$('pe-n').focus()}
+function pSave(){const nm=$('pe-n').value.trim();if(nm)dcl.push({n:nm,p:+$('pe-p').value||0});const n=pName.trim();if(!n){toast('Enter a category name');return}
+ if(DM.cats.some((c,i)=>i!==dci&&c.name.toLowerCase()===n.toLowerCase())){toast('That category already exists');return}
+ const c={name:n,items:dcl.map(x=>({n:String(x.n).trim(),p:+x.p||0})).filter(x=>x.n)};dci<0?DM.cats.push(c):DM.cats[dci]=c;saveDining();toast('Prices saved');goSet('price')}
+function pDel(){if(!dcArm){dcArm=true;$('pe-del').textContent='Tap again to delete';return}DM.cats.splice(dci,1);saveDining();toast('Category deleted');goSet('price')}
+/* bill & GST */
+function sBill(el){const sel2=(v,x)=>v===x?'selected':'';
+ el.innerHTML=`${shead('Bill &amp; GST')}
+ <div class="card"><h2>Receipt</h2><label style="margin-top:0">Business name on bill</label><input id="bs-biz" value="${esc(DC.biz)}"><label>Address</label><input id="bs-addr" value="${esc(DC.addr)}">
+ <div class="f2"><div><label>Phone</label><input id="bs-ph" value="${esc(DC.phone)}"></div><div><label>Paper width</label><select id="bs-paper"><option value="80" ${sel2(DC.paper,'80')}>80 mm</option><option value="58" ${sel2(DC.paper,'58')}>58 mm</option></select></div></div>
+ <label>Footer line</label><input id="bs-foot" value="${esc(DC.footer)}"></div>
+ <div class="card"><h2>GST</h2><label style="margin-top:0">Charge GST on bills?</label><select id="bs-gst"><option value="0" ${DC.gstOn?'':'selected'}>No GST</option><option value="1" ${DC.gstOn?'selected':''}>Add GST on top of prices</option></select>
+ <div class="f2"><div><label>GST rate %</label><input id="bs-rate" type="number" min="0" step="0.5" value="${DC.gstRate}"></div><div><label>GSTIN</label><input id="bs-gstin" value="${esc(DC.gstin)}"></div></div>
+ <p class="mut" style="margin-bottom:0">Ask your accountant what a valid bill must contain. The app only prints what you enter here.</p></div>
+ <div class="sbar"><button onclick="goSet('home')">Cancel</button><button class="pri" onclick="saveBs()">Save</button></div>`}
+function saveBs(){DC={biz:$('bs-biz').value.trim()||DCD.biz,addr:$('bs-addr').value.trim(),phone:$('bs-ph').value.trim(),paper:$('bs-paper').value,gstOn:$('bs-gst').value==='1',gstRate:Math.max(0,+$('bs-rate').value||0),gstin:$('bs-gstin').value.trim(),footer:$('bs-foot').value.trim()};saveDining();toast('Bill settings saved');goSet('home')}
+/* backup */
+function exportBackup(){const d={app:'navya',ver:1,at:new Date().toISOString(),orders:S.orders,cust:S.cust,tx:S.tx,bills:S.bills||[],menu:MENU,dining:{menu:DM,cfg:DC}};
+ const b=new Blob([JSON.stringify(d)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='navya-backup-'+day(0)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Backup downloaded')}
+function importBackup(inp){const f=inp.files[0];inp.value='';if(!f)return;const rd=new FileReader();
+ rd.onload=()=>{try{const d=JSON.parse(rd.result);if(d.app!=='navya'||!Array.isArray(d.orders))throw 0;
+  if(!confirm('Restore '+d.orders.length+' orders, '+d.cust.length+' customers and '+(d.bills||[]).length+' bills from this backup? Existing entries are kept; entries with the same ID are replaced by the backup.'))return;
+  const mg=(cur,add,k)=>{const m=new Map(cur.map(x=>[x[k],x]));(add||[]).forEach(x=>m.set(x[k],x));return[...m.values()]};
+  S.orders=mg(S.orders,d.orders,'id');S.cust=mg(S.cust,d.cust,'phone');S.tx=mg(S.tx,d.tx,'id');S.bills=mg(S.bills||[],d.bills,'id');
+  save();r();if(cur==='settings')renderSet();toast('Backup restored')}catch(e){toast('This is not a Navya backup file')}};rd.readAsText(f)}
+/* cloud sync */
+function sSync(el){const c=eff();
+ el.innerHTML=`${shead('Cloud sync')}
+ <div class="card"><div class="row" style="align-items:center;flex-wrap:nowrap"><div><b>Status</b><div class="mut">${online?'Connected. Changes appear on every phone within seconds.':'Not connected. Data stays on this phone only.'}</div></div><span class="syncst tag ${online?'ok':''}">${esc(syncLbl)}</span></div></div>
+ <div class="card"><h2>Supabase project</h2><label style="margin-top:0">Project URL</label><input id="sb-u" value="${esc(c.url||'')}" placeholder="https://xxxx.supabase.co"><label>Anon / publishable key</label><input id="sb-k" type="password" value="${esc(c.key||'')}">
+ <div class="row" style="margin-top:12px;justify-content:flex-start"><button class="pri" onclick="saveSb()">Save &amp; connect</button><button onclick="useLocal()">Use this phone only</button></div></div>
+ <div class="card"><h2>Backup</h2><p class="mut" style="margin:0 0 8px">Now on this phone: ${S.orders.length} orders, ${S.cust.length} credit customers, ${S.tx.length} credit entries, ${(S.bills||[]).length} bills. Download a copy every few days and keep it safe (WhatsApp it to yourself).</p>
+ <div class="row" style="justify-content:flex-start"><button class="pri" onclick="exportBackup()">Download backup</button><button onclick="$('bk-f').click()">Restore from backup</button></div><input id="bk-f" type="file" accept=".json,application/json" class="hide" onchange="importBackup(this)"></div>
+ <div class="card"><h2>Setup script</h2><p class="mut" style="margin:0 0 8px">Run this once in Supabase › SQL Editor.</p><textarea id="sql" readonly rows="7" style="font:11px/1.4 ui-monospace,Menlo,Consolas,monospace" onclick="this.select()">${esc(SQL)}</textarea><button class="sm" style="margin-top:8px" onclick="cp()">Copy script</button></div>`}
+async function saveSb(){const old=eff().url,c={url:normUrl($('sb-u').value),key:$('sb-k').value.trim()};
+ if(!c.url||!c.key){toast('Enter the URL and the key');return}
+ if(old&&old!==c.url){snap=null;try{localStorage.removeItem('navya_snap')}catch(e){}}
+ try{localStorage.setItem('navya_sb',JSON.stringify(c))}catch(e){}
+ await connect(c.url,c.key);if(cur==='settings'&&sp==='sync')renderSet()}
+function useLocal(){try{localStorage.removeItem('navya_sb');localStorage.removeItem('navya_snap')}catch(e){}snap=null;chans.forEach(c=>{try{sb.removeChannel(c)}catch(e){}});chans=[];online=false;sb=null;pill();toast('This phone only');if(cur==='settings'&&sp==='sync')renderSet()}
+function cp(){const done=()=>toast('Script copied'),fb=()=>{const t=$('sql');t.select();try{document.execCommand('copy')?done():toast('Select the text and copy it')}catch(e){toast('Select the text and copy it')}};
+ navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(SQL).then(done,fb):fb()}
+/* Cloud sync (Supabase): per-record, last writer wins. Each row = {key, data jsonb}. */
+const SB_URL='https://bskojwbknbyijbvsiyvz.supabase.co',SB_KEY='sb_publishable_DF31iAn8oueREcExJdWSZA_757XCKev';   /* optional: paste your project URL and anon key here before deploying */
+let sb=null,online=false,tm=null,chans=[],fl=Promise.resolve(),snap=null;
+try{snap=JSON.parse(localStorage.getItem('navya_snap'))}catch(e){}
+const TB={navya_orders:'id',navya_customers:'phone',navya_tx:'id',navya_settings:'key',navya_bills:'id'};
+const miss=e=>!!e&&/PGRST205|42P01|schema cache|does not exist/i.test((e.code||'')+' '+(e.message||''));
+const SQL=`create table if not exists navya_orders(id text primary key,data jsonb not null);
+create table if not exists navya_customers(phone text primary key,data jsonb not null);
+create table if not exists navya_tx(id text primary key,data jsonb not null);
+create table if not exists navya_settings(key text primary key,data jsonb not null);
+create table if not exists navya_bills(id text primary key,data jsonb not null);
+
+-- anyone with the link can read and write (no login)
+do $$ declare t text; begin
+ foreach t in array array['navya_orders','navya_customers','navya_tx','navya_settings','navya_bills'] loop
+  execute format('alter table %I enable row level security',t);
+  execute format('drop policy if exists staff_all on %I',t);
+  execute format('create policy staff_all on %I for all to anon, authenticated using (true) with check (true)',t);
+  begin execute format('alter publication supabase_realtime add table %I',t); exception when others then null; end;
+ end loop;
+end $$;`;
+const sj=v=>JSON.stringify(v,(k,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.keys(x).sort().reduce((a,b)=>(a[b]=x[b],a),{}):x);
+const sh=v=>{const s=sj(v);let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return h+':'+s.length};
+const saveSnap=()=>{try{localStorage.setItem('navya_snap',JSON.stringify(snap))}catch(e){}};
+const cfg=()=>{try{return JSON.parse(localStorage.getItem('navya_sb'))||{}}catch(e){return{}}};
+const eff=()=>{const c=cfg();return{url:c.url||SB_URL,key:c.key||SB_KEY}};
+const normUrl=u=>String(u||'').trim().replace(/\/rest\/v1\/?$/i,'').replace(/\/+$/,'');
+let syncLbl='Local mode';
+const pill=m=>{syncLbl=m||(online?'Cloud live':'Local mode');{const w=$('syncwarn');if(w&&w.classList)w.classList.toggle('hide',!(m&&sb))}document.querySelectorAll('.syncst').forEach(e=>{e.textContent=syncLbl;e.classList.toggle('ok',online&&!m)})};
+function localRows(){const o={navya_orders:{},navya_customers:{},navya_tx:{},navya_settings:{},navya_bills:{}};(S.bills||[]).forEach(x=>o.navya_bills[x.id]=x);
+ S.orders.forEach(x=>o.navya_orders[x.id]=x);S.cust.forEach(x=>o.navya_customers[x.phone]=x);S.tx.forEach(x=>o.navya_tx[x.id]=x);
+ o.navya_settings.menu={list:Object.entries(MENU)};o.navya_settings.presets={P1,P2,P3,P4,v:PV};o.navya_settings.dining={menu:DM,cfg:DC,ver:DVER};return o}
+/* push only what changed since the last successful sync; delete only what this device removed */
+async function doFlush(){
+ if(!sb||!online)throw new Error('not connected');
+ snap=snap||{};const o=localRows();
+ for(const t in TB){try{const k=TB[t];snap[t]=snap[t]||{};const up=[],del=[];
+  for(const id in o[t]){const h=sh(o[t][id]);if(snap[t][id]!==h)up.push([id,h])}
+  for(const id in snap[t])if(!(id in o[t]))del.push(id);
+  for(let i=0;i<up.length;i+=200){const part=up.slice(i,i+200);const e=await sb.from(t).upsert(part.map(([id])=>({[k]:id,data:o[t][id]})));if(e.error)throw e.error;part.forEach(([id,h])=>snap[t][id]=h)}
+  if(del.length){const e=await sb.from(t).delete().in(k,del);if(e.error)throw e.error;del.forEach(id=>delete snap[t][id])}
+ }catch(e){if(t==='navya_bills'&&miss(e))continue;throw e}}
+ saveSnap()}
+async function pull(){
+ const fresh=!snap;
+ const ts=Object.keys(TB),x=await Promise.all(ts.map(t=>sb.from(t).select('*')));
+ const bad=x.find((y,i)=>y.error&&!(ts[i]==='navya_bills'&&miss(y.error)));if(bad)throw bad.error;
+ const billsOk=!x[ts.indexOf('navya_bills')].error;
+ const R={};ts.forEach((t,i)=>{R[t]={};(x[i].data||[]).forEach(r=>R[t][r[TB[t]]]=r.data)});
+ /* Merge, never overwrite: whatever was saved on this phone and is not in the cloud yet must survive the refresh. */
+ const L=localRows(),s0=snap||{};
+ const merge=t=>{const cloud=R[t],loc=L[t],old=s0[t]||{},M={};
+  if(fresh)return cloud;
+  for(const id in cloud){const l=loc[id];
+   if(l===undefined){if(old[id]===undefined)M[id]=cloud[id]}            /* new from another phone; if it was known here, it was deleted here */
+   else if(old[id]!==undefined&&sh(l)!==old[id])M[id]=l;                /* edited here since the last sync */
+   else M[id]=cloud[id]}
+  for(const id in loc)if(!(id in cloud)&&(old[id]===undefined||sh(loc[id])!==old[id]))M[id]=loc[id];   /* new here, or edited here after another phone deleted it */
+  return M};
+ S.orders=Object.values(merge('navya_orders'));S.cust=Object.values(merge('navya_customers'));S.tx=Object.values(merge('navya_tx'));if(billsOk)S.bills=Object.values(merge('navya_bills'));
+ const st=R.navya_settings,ls=L.navya_settings,os=s0.navya_settings||{};
+ const take=k=>st[k]!==undefined&&(fresh||os[k]===undefined||sh(ls[k])===os[k]);
+ if(take('dining')&&st.dining.ver>=DVER&&st.dining.menu&&Array.isArray(st.dining.menu.cats)){DM=st.dining.menu;DC={...DCD,...st.dining.cfg};try{localStorage.setItem('navya_dining',JSON.stringify({menu:DM,cfg:DC,ver:DVER}))}catch(e){}}
+ if(take('menu')&&Array.isArray(st.menu.list)&&st.menu.list.length){Object.keys(MENU).forEach(k=>delete MENU[k]);st.menu.list.forEach(([k,v])=>MENU[k]=v);SECS=Object.keys(MENU);if(!MENU[mcat])mcat=SECS[0];try{localStorage.setItem('navya_menu',JSON.stringify(MENU))}catch(e){}}
+ if(take('presets')&&st.presets.v>=PV&&st.presets.P1&&st.presets.P2&&st.presets.P3&&st.presets.P4){P1=st.presets.P1;P2=st.presets.P2;P3=st.presets.P3;P4=st.presets.P4;putP()}
+ const sn={};for(const t in R){sn[t]={};for(const id in R[t])sn[t][id]=sh(R[t][id])}snap=sn;saveSnap();
+ {const m1=migrateData(),m2=migrateOrders();if(m1||m2){keepLocal();save()}}
+ saveLocal();r();if($('od').open)rm();
+ await doFlush()}   /* upload what was kept */
+const queue=f=>{const p=fl.then(f);fl=p.catch(()=>{});return p};
+const flush=()=>queue(doFlush).then(()=>pill(),e=>{pill('Offline, will retry');console.warn(e)});
+async function syncNow(){if(!sb||!online)return;try{await queue(async()=>{await doFlush();await pull()});pill()}catch(e){pill('Offline, will retry');console.warn(e)}}
+async function start(){
+ chans.forEach(c=>{try{sb.removeChannel(c)}catch(e){}});chans=[];online=true;
+ const n=async t=>{const r=await sb.from(t).select('*',{count:'exact',head:true});if(r.error)throw r.error;return r.count||0};
+ const nb=async()=>{const r=await sb.from('navya_bills').select('*',{count:'exact',head:true});return r.error?0:(r.count||0)};
+ const total=(await n('navya_orders'))+(await n('navya_customers'))+(await n('navya_tx'))+(await nb());
+ await queue(async()=>{
+  if(total===0){snap={};await doFlush()}
+  else{if(snap)await doFlush();else{try{if(S.orders.length||S.cust.length)localStorage.setItem(KEY+'_backup',JSON.stringify(S))}catch(e){}}await pull()}
+ });
+ Object.keys(TB).forEach(t=>chans.push(sb.channel('rt-'+t).on('postgres_changes',{event:'*',schema:'public',table:t},()=>{clearTimeout(tm);tm=setTimeout(syncNow,400)}).subscribe()));
+ pill()}
+async function connect(url,key,quiet){
+ try{
+  if(!window.supabase){if(!quiet)toast('Cloud library could not load here');return false}
+  chans.forEach(c=>{try{sb&&sb.removeChannel(c)}catch(e){}});chans=[];
+  sb=supabase.createClient(normUrl(url),String(key||'').trim(),{auth:{persistSession:true,autoRefreshToken:true}});
+  sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'){online=false;pill('Sign in')}});
+  const{data}=await sb.auth.getSession();
+  if(!data.session){try{await start();if(!quiet)toast('Cloud sync is live');return true}catch(e){online=false;if(/row-level|permission|42501|JWT/i.test((e.code||'')+' '+(e.message||''))){pill('Sign in');openLogin()}else{pill();if(!quiet)toast('Could not connect: '+(e.message||'check the SQL'))}return false}}
+  await start();if(!quiet)toast('Cloud sync is live');return true
+ }catch(e){online=false;pill();if(!quiet)toast('Could not connect: '+(e.message||'check URL, key and SQL'));return false}}
+function openLogin(){try{$('lg-e').value=localStorage.getItem('navya_email')||''}catch(e){}$('lg').showModal()}
+async function doLogin(ev){ev.preventDefault();
+ const email=$('lg-e').value.trim(),r=await sb.auth.signInWithPassword({email,password:$('lg-p').value});
+ if(r.error){toast('Sign in failed: '+r.error.message);return}
+ $('lg').close();$('lg-p').value='';try{localStorage.setItem('navya_email',email)}catch(_){}
+ try{await start();toast('Signed in, cloud sync is live')}catch(err){online=false;pill();toast('Sync error: '+(err.message||err))}}
+async function retryStart(){try{await start()}catch(e){online=false;pill()}}
+const kick=()=>{if(!sb)return;online?syncNow():(!$('lg').open&&retryStart())};
+window.addEventListener('online',kick);document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});setInterval(kick,30000);
+const od=$('od'),cd=$('cd'),ed=$('ed'),ld=$('ld');
+const clock=()=>{$('clock').textContent=new Date().toLocaleString('en-IN',{weekday:'long',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})};
+$('hdate').value=$('bdate').value=day(0);if(migrateOrders())saveLocal();clock();setInterval(clock,30000);r();const c0=eff();if(c0.url&&c0.key)connect(c0.url,c0.key,true);
+</script>
+</body>
+</html>
