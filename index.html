@@ -549,13 +549,13 @@ function ledger(p){
  ld.showModal();
 }
 
-let P4=['Veg Pulao','Gutthi Vankaya','Raita','White Rice','Tomato Pappu','Tomato Rasam','Sambar','Perugu (Curd)','Gongura Chutney','Masala Vada','Vadiyalu','Laddu','Plates','Water Bottle (½ Ltr)'];
+let P4=['Veg Pulao','Gutthi Vankaya','Raita','White Rice','Tomato Pappu','Tomato Rasam','Sambar','Perugu (Curd)','Gongura Chutney','Masala Vada','Vadiyalu'];
 let P1=['White Rice','Tomato Pappu','Tomato Rasam','Veg Fry','Perugu (Curd)','Gongura Chutney','Vadiyalu','Masala Vada'];
 const PV=2;
 let P2=['Chicken Biryani','Chicken Curry','Chicken 65','White Rice','Sambar','Tomato Rasam','Raita','Perugu (Curd)','Plates','Water Bottle (½ Ltr)'];
 let P3=['Kaju Idly','Masala Dosa','Uddina Vada','Ghee Kaju Pongal','Coconut Chutney','Kaaram Chutney','Sambar','Special Fruit Kesari','Coffee'];
-let PM=1;/* PM=1: Whole veg uses Gutthi Vankaya instead of Paneer Curry */
-const mig1=()=>{if(PM<1){P4=P4.map(x=>x==='Paneer Curry'?'Gutthi Vankaya':x);PM=1}};
+let PM=2;/* one-time menu updates: 1 = Whole veg uses Gutthi Vankaya (not Paneer Curry); 2 = Whole veg has only its 11 dishes */
+const mig1=()=>{if(PM<1)P4=P4.map(x=>x==='Paneer Curry'?'Gutthi Vankaya':x);if(PM<2)P4=P4.filter(x=>!['Laddu','Plates','Water Bottle (½ Ltr)'].includes(x));PM=2};
 const D1=[...P1],D2=[...P2],D3=[...P3],D4=[...P4];
 const putP=()=>{try{localStorage.setItem('navya_presets2',JSON.stringify({P1,P2,P3,P4,v:PV,mig:PM}))}catch(e){}};
 try{const p=JSON.parse(localStorage.getItem('navya_presets2'));if(p&&p.P1&&p.P2&&p.P3){P2=fixList(p.P2);P3=fixList(p.P3);if(p.v>=PV){P1=fixList(p.P1);P4=fixList(p.P4||P4)}else{P4=fixList(p.P1)}PM=p.mig||0;mig1();putP()}}catch(e){}
