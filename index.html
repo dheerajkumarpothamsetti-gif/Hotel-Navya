@@ -439,7 +439,8 @@ function rm(){
  $('sel').innerHTML=sel.length?`<div style="margin:6px 0 0">${sel.map((x,i)=>`<div style="padding:5px 0;border-bottom:1px solid var(--line)"><span style="display:flex;align-items:center;gap:8px"><b class="snum">${i+1}.</b>${(v=>v.length>1?`<select class="dsel" onchange="swapDish(${i},this.value)" aria-label="Change dish">${v.map(o=>`<option ${o===x.n?'selected':''}>${esc(o)}</option>`).join('')}</select>`:`<span style="flex:1">${esc(x.n)}</span>`)(variantsOf(x.n))}<button type="button" class="sm" onclick="sel.splice(${i},1);rm()">✕</button></span></div>`).join('')}</div>`:'<span class="mut">None yet. Tap dishes above.</span>'
 }
 /* pappu / rasam / chutney / fry: the dish can be switched to another one of the same kind from a dropdown */
-function variantsOf(n){const m=/ (Pappu|Rasam|Chutney|Fry)$/.exec(n);if(!m||secOf(n)==='Non-Veg')return[];const k=m[1];return[...new Set(SECS.filter(c=>c!=='Non-Veg').flatMap(c=>MENU[c]).filter(x=>x.endsWith(' '+k)))]}
+const CURRYG=['Gutthi Vankaya Curry','Veg Kurma'];
+function variantsOf(n){if(CURRYG.includes(n))return CURRYG;const m=/ (Pappu|Rasam|Chutney|Fry)$/.exec(n);if(!m||secOf(n)==='Non-Veg')return[];const k=m[1];return[...new Set(SECS.filter(c=>c!=='Non-Veg').flatMap(c=>MENU[c]).filter(x=>x.endsWith(' '+k)))]}
 function swapDish(i,n){if(!sel[i])return;const dup=sel.findIndex((x,j)=>j!==i&&x.n===n);if(dup>=0)sel.splice(i,1);else sel[i]={n,s:secOf(n)||sel[i].s};rm()}
 function togS(si,i){const sc=SECS[si],n=MENU[sc][i],j=sel.findIndex(x=>x.n===n);j>=0?sel.splice(j,1):sel.push({n,s:sc});rm()}
 function tog(i){const n=MENU[mcat][i],j=sel.findIndex(x=>x.n===n);j>=0?sel.splice(j,1):sel.push({n,s:mcat});rm()}
@@ -553,13 +554,13 @@ function ledger(p){
  ld.showModal();
 }
 
-let P4=['Veg Pulao','Gutthi Vankaya Curry','Raita','White Rice','Tomato Pappu','Tomato Rasam','Sambar','Perugu (Curd)','Gongura Chutney','Masala Vada','Vadiyalu'];
+let P4=['Veg Pulao','Gutthi Vankaya Curry','Raita','White Rice','Tomato Pappu','Tomato Rasam','Perugu (Curd)','Gongura Chutney','Masala Vada','Vadiyalu'];
 let P1=['White Rice','Tomato Pappu','Tomato Rasam','Veg Fry','Perugu (Curd)','Gongura Chutney','Vadiyalu','Masala Vada'];
 const PV=2;
 let P2=['Chicken Biryani','Chicken Curry','Chicken 65','White Rice','Sambar','Tomato Rasam','Raita','Perugu (Curd)','Plates','Water Bottle (½ Ltr)'];
 let P3=['Kaju Idly','Masala Dosa','Uddina Vada','Ghee Kaju Pongal','Coconut Chutney','Kaaram Chutney','Sambar','Special Fruit Kesari','Coffee'];
-let PM=2;/* one-time menu updates: 1 = Whole veg uses Gutthi Vankaya (not Paneer Curry); 2 = Whole veg has only its 11 dishes */
-const mig1=()=>{if(PM<1)P4=P4.map(x=>x==='Paneer Curry'?'Gutthi Vankaya':x);if(PM<2)P4=P4.filter(x=>!['Laddu','Plates','Water Bottle (½ Ltr)'].includes(x));PM=2};
+let PM=3;/* one-time menu updates: 1 = Whole veg uses Gutthi Vankaya (not Paneer Curry); 2 = Whole veg has only its dishes; 3 = no Sambar in Whole veg */
+const mig1=()=>{if(PM<1)P4=P4.map(x=>x==='Paneer Curry'?'Gutthi Vankaya':x);if(PM<2)P4=P4.filter(x=>!['Laddu','Plates','Water Bottle (½ Ltr)'].includes(x));if(PM<3)P4=P4.filter(x=>x!=='Sambar');PM=3};
 const D1=[...P1],D2=[...P2],D3=[...P3],D4=[...P4];
 const putP=()=>{try{localStorage.setItem('navya_presets2',JSON.stringify({P1,P2,P3,P4,v:PV,mig:PM}))}catch(e){}};
 try{const p=JSON.parse(localStorage.getItem('navya_presets2'));if(p&&p.P1&&p.P2&&p.P3){P2=fixList(p.P2);P3=fixList(p.P3);if(p.v>=PV){P1=fixList(p.P1);P4=fixList(p.P4||P4)}else{P4=fixList(p.P1)}PM=p.mig||0;mig1();putP()}}catch(e){}
