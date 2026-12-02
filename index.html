@@ -559,16 +559,17 @@ function ledger(p){
  ld.showModal();
 }
 
-let P4=['Veg Pulao','Gutthi Vankaya Curry','Raita','White Rice','Tomato Pappu','Tomato Rasam','Perugu (Curd)','Gongura Chutney','Masala Vada','Vadiyalu'];
+let P4=['Veg Pulao','Gutthi Vankaya Curry','Raita','White Rice','Tomato Pappu','Tomato Rasam','Veg Fry','Perugu (Curd)','Gongura Chutney','Masala Vada','Vadiyalu'];
 let P1=['White Rice','Tomato Pappu','Tomato Rasam','Veg Fry','Perugu (Curd)','Gongura Chutney','Vadiyalu','Masala Vada'];
 const PV=2;
 let P2=['Chicken Biryani','Chicken Curry','Chicken 65','White Rice','Sambar','Tomato Rasam','Raita','Perugu (Curd)','Plates','Water Bottle (½ Ltr)'];
 let P3=['Kaju Idly','Masala Dosa','Uddina Vada','Ghee Kaju Pongal','Coconut Chutney','Kaaram Chutney','Sambar','Special Fruit Kesari','Coffee'];
-let PM=3;/* one-time menu updates: 1 = Whole veg uses Gutthi Vankaya (not Paneer Curry); 2 = Whole veg has only its dishes; 3 = no Sambar in Whole veg */
-const mig1=()=>{if(PM<1)P4=P4.map(x=>x==='Paneer Curry'?'Gutthi Vankaya':x);if(PM<2)P4=P4.filter(x=>!['Laddu','Plates','Water Bottle (½ Ltr)'].includes(x));if(PM<3)P4=P4.filter(x=>x!=='Sambar');PM=3};
+let PM=4;/* one-time menu updates: 1 = Whole veg uses Gutthi Vankaya (not Paneer Curry); 2 = Whole veg has only its dishes; 3 = no Sambar in Whole veg; 4 = Veg Fry added to Whole veg */
+const mig1=()=>{if(PM<1)P4=P4.map(x=>x==='Paneer Curry'?'Gutthi Vankaya':x);if(PM<2)P4=P4.filter(x=>!['Laddu','Plates','Water Bottle (½ Ltr)'].includes(x));if(PM<3)P4=P4.filter(x=>x!=='Sambar');if(PM<4&&!P4.includes('Veg Fry')){const i=P4.indexOf('Tomato Rasam');P4.splice(i>=0?i+1:P4.length,0,'Veg Fry')}PM=4};
 const D1=[...P1],D2=[...P2],D3=[...P3],D4=[...P4];
 const putP=()=>{try{localStorage.setItem('navya_presets2',JSON.stringify({P1,P2,P3,P4,v:PV,mig:PM}))}catch(e){}};
 try{const p=JSON.parse(localStorage.getItem('navya_presets2'));if(p&&p.P1&&p.P2&&p.P3){P2=fixList(p.P2);P3=fixList(p.P3);if(p.v>=PV){P1=fixList(p.P1);P4=fixList(p.P4||P4)}else{P4=fixList(p.P1)}PM=p.mig||0;mig1();putP()}}catch(e){}
+const FRYS=['Veg Fry','Bendi Fry','Aratikaya Fry','Dondakaya Fry','Beans Fry','Cabbage Fry','Potato Fry','Gobi Fry'];
 const SECS_has=n=>Object.keys(MENU).some(k=>MENU[k].includes(n));
 function migrateData(){let ch=false;
  /* renamed dishes: old name -> new name (menu, standard menus and saved orders) */
@@ -579,6 +580,7 @@ function migrateData(){let ch=false;
  const a1=fixList(P1),a2=fixList(P2),a3=fixList(P3),a4=fixList(P4);
  if(JSON.stringify([a1,a2,a3,a4])!==JSON.stringify([P1,P2,P3,P4])){P1=a1;P2=a2;P3=a3;P4=a4;ch=true}
  if(P1.includes('Veg Fry')&&!SECS_has('Veg Fry')){MENU['Curries & Main Course'].push('Veg Fry');ch=true}
+ for(const f of FRYS)if(!SECS_has(f)){MENU['Curries & Main Course'].push(f);ch=true}
  SECS=Object.keys(MENU);return ch}
 const keepLocal=()=>{try{localStorage.setItem('navya_menu',JSON.stringify(MENU));localStorage.setItem('navya_presets2',JSON.stringify({P1,P2,P3,P4,v:PV,mig:PM}))}catch(e){}};
 if(migrateData())keepLocal();
