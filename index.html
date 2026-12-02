@@ -235,7 +235,7 @@ dialog,dialog.full{border-top:3px solid var(--gold)}
   </section>
   <section data-p="3">
    <div class="card" id="o-sum" style="margin:0 0 10px"></div>
-   <div class="card" style="margin:0 0 10px"><h2 style="margin-bottom:4px">Extras &amp; delivery</h2><div id="o-ex"></div></div>
+   <div class="card" style="margin:0 0 10px"><h2 style="margin-bottom:4px">Extras &amp; transport</h2><div id="o-ex"></div></div>
    <div class="f2"><div><label>Total amount ₹</label><input id="o-total" type="number" inputmode="numeric" min="0" value="0" oninput="bal()"></div><div><label>Advance paid ₹</label><input id="o-paid" type="number" inputmode="numeric" min="0" value="0" oninput="bal()"></div></div>
    <div class="obal"><span>Balance to collect</span><span class="num bad" id="o-bal">₹0</span></div>
    <p class="mut" style="margin:4px 0">Balance is tracked in Credits › Catering orders.</p>
@@ -402,8 +402,8 @@ const exNew=()=>({plates:false,water:false,banana:false,killi:false,ice:false,ic
 let ex=exNew();
 const exOf=o=>{if(o.extras)return{...exNew(),...o.extras};const e=exNew();(o.items||[]).forEach(i=>{const k=EXN[i.n];if(k)e[k]=true});return e};
 function exParts(e){const a=[];if(e.plates)a.push('Plates');if(e.water)a.push('Water');if(e.ice)a.push('Ice cream'+(e.iceF?' ('+e.iceF+')':''));if(e.banana)a.push('Banana');if(e.killi)a.push('Killi');if(e.sweet)a.push('Sweet'+(e.sweetT?' ('+e.sweetT+')':''));return a}
-const trText=e=>e.tr==='deliver'?'We deliver to the venue':e.tr==='pickup'?'Customer takes from here':'';
-const exPlain=o=>{const e=exOf(o);return[...exParts(e),trText(e)].filter(Boolean).join(', ')};
+const trText=e=>e.tr==='deliver'?'Yes':e.tr==='pickup'?'No':'';
+const exPlain=o=>{const e=exOf(o);return[...exParts(e),trText(e)?'Transport: '+trText(e):''].filter(Boolean).join(', ')};
 function absorbEx(){const n=sel.length;sel=sel.filter(x=>{const k=EXN[x.n];if(k){ex[k]=true;return false}return true});if(sel.length!==n)rm()}
 function exTog(k){ex[k]=!ex[k];renderEx()}
 function renderEx(){const b=(k,l)=>`<button type="button" class="${ex[k]?'on':''}" onclick="exTog('${k}')">${ex[k]?'✓ ':''}${l}</button>`;
@@ -411,7 +411,7 @@ function renderEx(){const b=(k,l)=>`<button type="button" class="${ex[k]?'on':''
  <div class="seg" style="margin-top:6px">${b('ice','Ice cream')}${b('sweet','Sweet')}</div>
  ${ex.ice?`<label>Ice cream flavor</label><input value="${esc(ex.iceF)}" oninput="ex.iceF=this.value" placeholder="e.g., Vanilla, Butterscotch">`:''}
  ${ex.sweet?`<label>Sweet type</label><input value="${esc(ex.sweetT)}" oninput="ex.sweetT=this.value" placeholder="e.g., Laddu, Badusha">`:''}
- <label>Transport</label><div class="seg"><button type="button" class="${ex.tr==='pickup'?'on':''}" onclick="ex.tr='pickup';renderEx()">Customer takes from here</button><button type="button" class="${ex.tr==='deliver'?'on':''}" onclick="ex.tr='deliver';renderEx()">We deliver to venue</button></div>`}
+ <label>Transport</label><div class="seg"><button type="button" class="${ex.tr==='deliver'?'on':''}" onclick="ex.tr='deliver';renderEx()">Yes</button><button type="button" class="${ex.tr==='pickup'?'on':''}" onclick="ex.tr='pickup';renderEx()">No</button></div>`}
 function segSync(){document.querySelectorAll('#od .seg[data-for]').forEach(g=>{const v=$(g.dataset.for).value;g.querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b.dataset.v===v);b.onclick=()=>{$(g.dataset.for).value=b.dataset.v;segSync()}})})}
 function goStep(n){
  if(n>ostep&&ostep===1&&(!$('o-name').value.trim()||ph($('o-phone').value).length<10||!$('o-date').value)){toast('Enter name, a 10-digit cell number and the date');return}
@@ -472,7 +472,7 @@ function saveOrder(e){
  if(!sel.length){goStep(2);toast('Pick at least one dish');return}
  if(ex.ice&&!ex.iceF.trim()){goStep(3);toast('Please enter the ice cream flavor');return}
  if(ex.sweet&&!ex.sweetT.trim()){goStep(3);toast('Please enter the sweet type');return}
- if(!ex.tr){goStep(3);toast('Choose transport: customer takes from here, or we deliver to the venue');return}
+ if(!ex.tr){goStep(3);toast('Choose Transport: Yes or No');return}
  const id=$('o-id').value||'NVY-'+Date.now().toString().slice(-6);
  const old=S.orders.find(x=>x.id===id);
  const o={id,name:$('o-name').value.trim(),phone:ph($('o-phone').value),date:$('o-date').value,time:$('o-time').value,slot:$('o-slot').value,
@@ -488,7 +488,7 @@ let pend='';function delOrder(id){if(pend!==id){pend=id;const b=event.target.clo
 
 /* khata */
 const defType=o=>o.items.some(i=>i.s==='Non-Veg')?'Non-veg':'Normal veg meal';
-const otherItems=o=>{const e=exOf(o),x=exParts(e).map(esc).join(', '),t=trText(e);return x+(t?`<div class="mut">🚚 ${esc(t)}</div>`:'')};
+const otherItems=o=>{const e=exOf(o),x=exParts(e).map(esc).join(', '),t=trText(e);return x+(t?`<div class="mut">🚚 Transport: ${esc(t)}</div>`:'')};
 function rh(){const d=selDate;const l=S.orders.filter(o=>o.date===d).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
  $('hsum').textContent=`${fd(d)} · ${l.length} ${l.length===1?'order':'orders'} · ${l.reduce((s,o)=>s+o.guests,0)} total quantity`;
  const th='style="padding:10px;text-align:left"';
