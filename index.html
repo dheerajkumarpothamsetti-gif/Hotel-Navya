@@ -70,7 +70,7 @@ button:disabled{opacity:.5;cursor:default}
 .bgrid button{text-align:left;padding:10px;display:flex;flex-direction:column;gap:2px;min-height:58px}
 .bgrid button:disabled{opacity:.45}
 #rcpt{display:none}
-.dsel{flex:1;min-width:0;width:auto;padding:6px 8px;font-size:16px;border:1px dashed var(--acc);background:var(--accbg);color:inherit;border-radius:6px}
+.snum{flex:none;width:28px;text-align:left;font-weight:600}.dsel{flex:1;min-width:0;width:auto;padding:6px 8px;font-size:16px;border:1px dashed var(--acc);background:var(--accbg);color:inherit;border-radius:6px}
 .strow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}.stbtn{width:100%;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:left;color:inherit}
 .stn{display:flex;flex-direction:column;gap:2px;min-width:0}.stn b{font-size:16px}.stn .mut{font-size:13px}
 .stm{display:flex;gap:5px;flex:none}.stm button{padding:9px 8px;font-size:13px;min-width:58px}
@@ -436,7 +436,7 @@ function rm(){
  $('mchips').innerHTML=items.length?items.map(([si,i,n])=>`<button type="button" class="chip ${sel.some(x=>x.n===n)?'pri':''}" onclick="togS(${si},${i})">${esc(n)}</button>`).join(''):'<span class="mut">No dish found. Type it in "Other dish" below and press Add.</span>';
  $('selcount').textContent=sel.length;
  const t=document.querySelectorAll('#osteps button')[1];if(t)t.textContent='2 Menu'+(sel.length?' ('+sel.length+')':'');
- $('sel').innerHTML=sel.length?`<ol style="margin:6px 0 0;padding-left:24px">${sel.map((x,i)=>`<li style="padding:5px 0;border-bottom:1px solid var(--line)"><span style="display:flex;justify-content:space-between;align-items:center;gap:8px">${(v=>v.length>1?`<select class="dsel" onchange="swapDish(${i},this.value)" aria-label="Change dish">${v.map(o=>`<option ${o===x.n?'selected':''}>${esc(o)}</option>`).join('')}</select>`:`<span>${esc(x.n)}</span>`)(variantsOf(x.n))}<button type="button" class="sm" onclick="sel.splice(${i},1);rm()">✕</button></span></li>`).join('')}</ol>`:'<span class="mut">None yet. Tap dishes above.</span>'
+ $('sel').innerHTML=sel.length?`<div style="margin:6px 0 0">${sel.map((x,i)=>`<div style="padding:5px 0;border-bottom:1px solid var(--line)"><span style="display:flex;align-items:center;gap:8px"><b class="snum">${i+1}.</b>${(v=>v.length>1?`<select class="dsel" onchange="swapDish(${i},this.value)" aria-label="Change dish">${v.map(o=>`<option ${o===x.n?'selected':''}>${esc(o)}</option>`).join('')}</select>`:`<span style="flex:1">${esc(x.n)}</span>`)(variantsOf(x.n))}<button type="button" class="sm" onclick="sel.splice(${i},1);rm()">✕</button></span></div>`).join('')}</div>`:'<span class="mut">None yet. Tap dishes above.</span>'
 }
 /* pappu / rasam / chutney / fry: the dish can be switched to another one of the same kind from a dropdown */
 function variantsOf(n){const m=/ (Pappu|Rasam|Chutney|Fry)$/.exec(n);if(!m||secOf(n)==='Non-Veg')return[];const k=m[1];return[...new Set(SECS.filter(c=>c!=='Non-Veg').flatMap(c=>MENU[c]).filter(x=>x.endsWith(' '+k)))]}
