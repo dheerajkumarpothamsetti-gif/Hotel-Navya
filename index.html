@@ -347,9 +347,9 @@ function prepHtml(){const d=sheetData(),sub=`${d.l.length} orders · ${d.guests}
  const secs=[...new Set(d.dishes.map(x=>x.sec))];
  const cook=secs.map(s=>`<div class="pcol"><h4>${esc(s)}</h4>${d.dishes.filter(x=>x.sec===s).map(x=>`<div class="pdish"><span class="bx"></span><span class="pn">${esc(x.n)}</span><span class="pq">${x.tot}</span></div>`).join('')}</div>`).join('');
  const has=(o,l)=>o.items.filter(x=>l.includes(x.n)).map(x=>x.n),dash=a=>a.length?a.map(esc).join(', '):'-';
- const rows=d.l.map((o,i)=>`<tr><td class="n">${i+1}</td><td class="pt"><b>${esc(ft(o.time))}</b></td><td><b>${esc([o.venue,o.area].filter(Boolean).join(', ')||'-')}</b><br>${esc(o.phone)}</td><td>${dash(has(o,CURRYG))}</td><td>${dash(o.items.filter(x=>x.s==='Rice'&&x.n!=='White Rice').map(x=>x.n))}</td><td class="n pq2"><b>${o.guests}</b></td></tr>`).join('');
+ const rows=d.l.map((o,i)=>`<tr><td class="n">${i+1}</td><td class="pt"><b>${esc(ft(o.time))}</b></td><td><b>${esc(o.name)}</b><br>${esc([o.venue,o.area].filter(Boolean).join(', '))}${o.venue||o.area?'<br>':''}${esc(o.phone)}</td><td>${dash(has(o,CURRYG))}</td><td>${dash(o.items.filter(x=>x.s==='Rice'&&x.n!=='White Rice'&&x.n!=='Veg Pulao').map(x=>x.n))}</td><td class="n pq2"><b>${o.guests}</b></td></tr>`).join('');
  return head+`<h3 class="psec">What to cook (total quantity)</h3><div class="pcols">${cook||'<p>Nothing to prepare.</p>'}</div>
- <h3 class="psec">Orders by time</h3><table class="xs pord"><thead><tr><th>#</th><th>Time</th><th>Place &amp; cell</th><th>Kurma / Vankaya curry</th><th>Other rice</th><th>Qty</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td colspan="5">Total</td><td class="n">${d.guests}</td></tr></tfoot></table></div>`}
+ <h3 class="psec">Orders by time</h3><table class="xs pord"><thead><tr><th>#</th><th>Time</th><th>Name, place &amp; cell</th><th>Kurma / Vankaya curry</th><th>Other rice</th><th>Qty</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td colspan="5">Total</td><td class="n">${d.guests}</td></tr></tfoot></table></div>`}
 const sheetHtml=()=>shMode==='prep'?prepHtml():fullHtml();
 function setShMode(m){shMode=m;$('sheetbox').innerHTML=sheetHtml();$('shm-prep').classList.toggle('pri',m==='prep');$('shm-full').classList.toggle('pri',m==='full')}
 function openSheet(){setShMode(shMode);$('sheetd').showModal()}
