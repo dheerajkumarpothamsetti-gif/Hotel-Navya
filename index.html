@@ -236,7 +236,7 @@ dialog,dialog.full{border-top:3px solid var(--gold)}
   <section data-p="3">
    <div class="card" id="o-sum" style="margin:0 0 10px"></div>
    <div class="card" style="margin:0 0 10px"><h2 style="margin-bottom:4px">Extras &amp; transport</h2><div id="o-ex"></div></div>
-   <div class="f2"><div><label>Total amount ₹</label><input id="o-total" type="number" inputmode="numeric" min="0" value="0" oninput="bal()"></div><div><label>Advance paid ₹</label><input id="o-paid" type="number" inputmode="numeric" min="0" value="0" oninput="bal()"></div></div>
+   <div class="f2"><div><label>Total amount ₹ *</label><input id="o-total" type="number" inputmode="numeric" min="0" placeholder="Required" oninput="bal()"></div><div><label>Advance paid ₹ *</label><input id="o-paid" type="number" inputmode="numeric" min="0" placeholder="Enter 0 if none" oninput="bal()"></div></div>
    <div class="obal"><span>Balance to collect</span><span class="num bad" id="o-bal">₹0</span></div>
    <p class="mut" style="margin:4px 0">Balance is tracked in Credits › Catering orders.</p>
    <label>Kitchen notes</label><input id="o-notes" placeholder="Optional">
@@ -429,7 +429,7 @@ function openOrder(id){
  $('o-name').value=o?o.name:'';$('o-phone').value=o?o.phone:'';
  $('o-date').value=o?o.date:selDate;$('o-time').value=o?o.time:'12:30';
  $('o-slot').value=o?o.slot:'Lunch';$('o-guests').value=o?o.guests:100;$('o-venue').value=o?o.venue:'';$('o-area').value=o?(o.area||''):'';
- $('o-total').value=o?o.total:0;$('o-paid').value=o?o.paid:0;$('o-notes').value=o?o.notes:'';$('o-q').value='';
+ $('o-total').value=o?o.total:'';$('o-paid').value=o?o.paid:'';$('o-notes').value=o?o.notes:'';$('o-q').value='';
  sel=o?o.items.map(i=>({...i})):[];ex=o?exOf(o):exNew();bal();segSync();rm();ostep=1;goStep(1);od.showModal();
 }
 function rm(){
@@ -473,6 +473,7 @@ function saveOrder(e){
  if(ex.ice&&!ex.iceF.trim()){goStep(3);toast('Please enter the ice cream flavor');return}
  if(ex.sweet&&!ex.sweetT.trim()){goStep(3);toast('Please enter the sweet type');return}
  if(!ex.tr){goStep(3);toast('Choose Transport: Yes or No');return}
+ {const tv=$('o-total').value.trim(),pv=$('o-paid').value.trim(),m=[];if(tv===''||!(+tv>=0))m.push('the total amount');if(pv===''||!(+pv>=0))m.push('the advance paid (enter 0 if none)');if(m.length){goStep(3);toast('Order not saved. Please enter '+m.join(' and '));return}if(+pv>+tv){goStep(3);toast('Advance cannot be more than the total amount');return}}
  const id=$('o-id').value||'NVY-'+Date.now().toString().slice(-6);
  const old=S.orders.find(x=>x.id===id);
  const o={id,name:$('o-name').value.trim(),phone:ph($('o-phone').value),date:$('o-date').value,time:$('o-time').value,slot:$('o-slot').value,
