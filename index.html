@@ -549,14 +549,16 @@ function ledger(p){
  ld.showModal();
 }
 
-let P4=['Veg Pulao','Paneer Curry','Raita','White Rice','Tomato Pappu','Tomato Rasam','Sambar','Perugu (Curd)','Gongura Chutney','Masala Vada','Vadiyalu','Laddu','Plates','Water Bottle (½ Ltr)'];
+let P4=['Veg Pulao','Gutthi Vankaya','Raita','White Rice','Tomato Pappu','Tomato Rasam','Sambar','Perugu (Curd)','Gongura Chutney','Masala Vada','Vadiyalu','Laddu','Plates','Water Bottle (½ Ltr)'];
 let P1=['White Rice','Tomato Pappu','Tomato Rasam','Veg Fry','Perugu (Curd)','Gongura Chutney','Vadiyalu','Masala Vada'];
 const PV=2;
 let P2=['Chicken Biryani','Chicken Curry','Chicken 65','White Rice','Sambar','Tomato Rasam','Raita','Perugu (Curd)','Plates','Water Bottle (½ Ltr)'];
 let P3=['Kaju Idly','Masala Dosa','Uddina Vada','Ghee Kaju Pongal','Coconut Chutney','Kaaram Chutney','Sambar','Special Fruit Kesari','Coffee'];
+let PM=1;/* PM=1: Whole veg uses Gutthi Vankaya instead of Paneer Curry */
+const mig1=()=>{if(PM<1){P4=P4.map(x=>x==='Paneer Curry'?'Gutthi Vankaya':x);PM=1}};
 const D1=[...P1],D2=[...P2],D3=[...P3],D4=[...P4];
-const putP=()=>{try{localStorage.setItem('navya_presets2',JSON.stringify({P1,P2,P3,P4,v:PV}))}catch(e){}};
-try{const p=JSON.parse(localStorage.getItem('navya_presets2'));if(p&&p.P1&&p.P2&&p.P3){P2=fixList(p.P2);P3=fixList(p.P3);if(p.v>=PV){P1=fixList(p.P1);P4=fixList(p.P4||P4)}else{P4=fixList(p.P1)}}}catch(e){}
+const putP=()=>{try{localStorage.setItem('navya_presets2',JSON.stringify({P1,P2,P3,P4,v:PV,mig:PM}))}catch(e){}};
+try{const p=JSON.parse(localStorage.getItem('navya_presets2'));if(p&&p.P1&&p.P2&&p.P3){P2=fixList(p.P2);P3=fixList(p.P3);if(p.v>=PV){P1=fixList(p.P1);P4=fixList(p.P4||P4)}else{P4=fixList(p.P1)}PM=p.mig||0;mig1();putP()}}catch(e){}
 const SECS_has=n=>Object.keys(MENU).some(k=>MENU[k].includes(n));
 function migrateData(){let ch=false;
  for(const k of Object.keys(MENU)){const a=[...new Set(MENU[k].flatMap(n=>SPLIT[n]||[n]))];if(JSON.stringify(a)!==JSON.stringify(MENU[k])){MENU[k]=a;ch=true}}
@@ -564,7 +566,7 @@ function migrateData(){let ch=false;
  if(JSON.stringify([a1,a2,a3,a4])!==JSON.stringify([P1,P2,P3,P4])){P1=a1;P2=a2;P3=a3;P4=a4;ch=true}
  if(P1.includes('Veg Fry')&&!SECS_has('Veg Fry')){MENU['Curries & Main Course'].push('Veg Fry');ch=true}
  SECS=Object.keys(MENU);return ch}
-const keepLocal=()=>{try{localStorage.setItem('navya_menu',JSON.stringify(MENU));localStorage.setItem('navya_presets2',JSON.stringify({P1,P2,P3,P4,v:PV}))}catch(e){}};
+const keepLocal=()=>{try{localStorage.setItem('navya_menu',JSON.stringify(MENU));localStorage.setItem('navya_presets2',JSON.stringify({P1,P2,P3,P4,v:PV,mig:PM}))}catch(e){}};
 if(migrateData())keepLocal();
 let dr=null,setKey='P1',setMode='p',ecat='',edraft=[],isNew=false,delArm=false;
 /* ---------- Dining billing ---------- */
@@ -875,7 +877,7 @@ let syncLbl='Local mode';
 const pill=m=>{syncLbl=m||(online?'Cloud live':'Local mode');document.querySelectorAll('.syncst').forEach(e=>{e.textContent=syncLbl;e.classList.toggle('ok',online&&!m)})};
 function localRows(){const o={navya_orders:{},navya_customers:{},navya_tx:{},navya_settings:{},navya_bills:{}};(S.bills||[]).forEach(x=>o.navya_bills[x.id]=x);
  S.orders.forEach(x=>o.navya_orders[x.id]=x);S.cust.forEach(x=>o.navya_customers[x.phone]=x);S.tx.forEach(x=>o.navya_tx[x.id]=x);
- o.navya_settings.menu={list:Object.entries(MENU)};o.navya_settings.presets={P1,P2,P3,P4,v:PV};o.navya_settings.dining={menu:DM,cfg:DC,ver:DVER};(S.staff||[]).forEach(x=>o.navya_settings['staff:'+x.id]=x);Object.keys(S.att||{}).forEach(k=>o.navya_settings['att:'+k]=S.att[k]);return o}
+ o.navya_settings.menu={list:Object.entries(MENU)};o.navya_settings.presets={P1,P2,P3,P4,v:PV,mig:PM};o.navya_settings.dining={menu:DM,cfg:DC,ver:DVER};(S.staff||[]).forEach(x=>o.navya_settings['staff:'+x.id]=x);Object.keys(S.att||{}).forEach(k=>o.navya_settings['att:'+k]=S.att[k]);return o}
 /* push only what changed since the last successful sync; delete only what this device removed */
 async function doFlush(){
  if(!sb||!online)throw new Error('not connected');
@@ -911,7 +913,7 @@ async function pull(){
  const take=k=>st[k]!==undefined&&(fresh||os[k]===undefined||sh(ls[k])===os[k]);
  if(take('dining')&&st.dining.ver>=DVER&&st.dining.menu&&Array.isArray(st.dining.menu.cats)){DM=st.dining.menu;DC={...DCD,...st.dining.cfg};try{localStorage.setItem('navya_dining',JSON.stringify({menu:DM,cfg:DC,ver:DVER}))}catch(e){}}
  if(take('menu')&&Array.isArray(st.menu.list)&&st.menu.list.length){Object.keys(MENU).forEach(k=>delete MENU[k]);st.menu.list.forEach(([k,v])=>MENU[k]=v);SECS=Object.keys(MENU);if(!MENU[mcat])mcat=SECS[0];try{localStorage.setItem('navya_menu',JSON.stringify(MENU))}catch(e){}}
- if(take('presets')&&st.presets.v>=PV&&st.presets.P1&&st.presets.P2&&st.presets.P3&&st.presets.P4){P1=st.presets.P1;P2=st.presets.P2;P3=st.presets.P3;P4=st.presets.P4;putP()}
+ if(take('presets')&&st.presets.v>=PV&&st.presets.P1&&st.presets.P2&&st.presets.P3&&st.presets.P4){P1=st.presets.P1;P2=st.presets.P2;P3=st.presets.P3;P4=st.presets.P4;PM=st.presets.mig||0;mig1();putP()}
  const sn={};for(const t in R){sn[t]={};for(const id in R[t])sn[t][id]=sh(R[t][id])}snap=sn;saveSnap();
  {const m1=migrateData(),m2=migrateOrders();if(m1||m2){keepLocal();save()}}
  saveLocal();r();if($('od').open)rm();
