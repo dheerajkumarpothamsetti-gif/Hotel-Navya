@@ -64,7 +64,7 @@ button:disabled{opacity:.5;cursor:default}
 .pcols{columns:2;column-gap:22px}.pcol{break-inside:avoid;margin-bottom:10px}.pcol h4{margin:0 0 3px;font-size:14px;border-bottom:1.5px solid #000}
 .pdish{display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px dotted #888;font-size:14px}.pdish .pn{flex:1}.pdish .pq{font:800 19px system-ui,Arial,sans-serif;min-width:48px;text-align:right}
 .bx{width:15px;height:15px;border:2px solid #000;border-radius:2px;flex:none}
-.pord td,.pord th{font-size:13px;padding:6px 5px}.pq2 b{font-size:17px}.pord tr{break-inside:avoid}.pord td.pt{white-space:nowrap}
+.pord td,.pord th{font-size:13px;padding:6px 5px}.hmt{width:100%;border-collapse:collapse;font-size:13px;margin:0;table-layout:fixed}.hmt th,.hmt td{border:0;border-top:1px solid var(--line);padding:8px 5px;text-align:left;vertical-align:top;overflow-wrap:break-word;word-break:normal}.hmt th{border-top:0;font-size:12px;white-space:normal;line-height:1.2}.pcell{white-space:nowrap;font-size:12.5px}.hmt td.n:last-child{white-space:nowrap}.hmt th:first-child,.hmt td:first-child{padding-left:8px}.hmt td.n:last-child,.hmt th:last-child{text-align:right;padding-right:8px}.hmt td.pt{white-space:nowrap}.hmt tfoot td{font-weight:700;background:#f6f3ee}.pq2 b{font-size:17px}.pord tr{break-inside:avoid}.pord td.pt{white-space:nowrap}
 @media print{body.ps main,body.ps header,body.ps nav,body.ps dialog,body.ps #toasts{display:none!important}body.ps #psheet{display:block;color:#000;background:#fff}body.ps{padding:0;background:#fff}}
 .bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:8px}
 .bgrid button{text-align:left;padding:10px;display:flex;flex-direction:column;gap:2px;min-height:58px}
@@ -341,13 +341,16 @@ let shMode='prep';
 function menuLabel(o){const n=o.items.map(x=>x.n),eq=a=>a.length===n.length&&a.every(x=>n.includes(x));
  for(const[l,a]of[['Normal veg',P1],['Whole veg',P4],['Non-veg',P2],['Tiffin',P3]])if(eq(a))return`<b>${l}</b>`;
  return n.map(esc).join(', ')}
+const dashL=a=>a.length?a.map(esc).join(', '):'-';
+const curryOf=o=>dashL(o.items.filter(x=>CURRYG.includes(x.n)).map(x=>x.n));
+const riceOf=o=>dashL(o.items.filter(x=>(x.s||secOf(x.n))==='Rice'&&x.n!=='White Rice'&&x.n!=='Veg Pulao').map(x=>x.n));
+const whoOf=o=>`<b>${esc(o.name)}</b><br>${esc([o.venue,o.area].filter(Boolean).join(', '))}${o.venue||o.area?'<br>':''}<span class="pcell">${esc(o.phone)}</span>`;
 function prepHtml(){const d=sheetData(),sub=`${d.l.length} orders · ${d.guests} guests`;
  const head=`<div class="pp"><div class="ph"><div><div class="pt1">Kitchen prep sheet</div><div class="pt2">${esc(fd(selDate))}</div></div><div class="pt3"><b>${d.l.length}</b> orders<br><b>${d.guests}</b> guests</div></div>`;
  if(!d.l.length)return head+`<p>No orders on this date.</p></div>`;
  const secs=[...new Set(d.dishes.map(x=>x.sec))];
  const cook=secs.map(s=>`<div class="pcol"><h4>${esc(s)}</h4>${d.dishes.filter(x=>x.sec===s).map(x=>`<div class="pdish"><span class="bx"></span><span class="pn">${esc(x.n)}</span><span class="pq">${x.tot}</span></div>`).join('')}</div>`).join('');
- const has=(o,l)=>o.items.filter(x=>l.includes(x.n)).map(x=>x.n),dash=a=>a.length?a.map(esc).join(', '):'-';
- const rows=d.l.map((o,i)=>`<tr><td class="n">${i+1}</td><td class="pt"><b>${esc(ft(o.time))}</b></td><td><b>${esc(o.name)}</b><br>${esc([o.venue,o.area].filter(Boolean).join(', '))}${o.venue||o.area?'<br>':''}${esc(o.phone)}</td><td>${dash(has(o,CURRYG))}</td><td>${dash(o.items.filter(x=>x.s==='Rice'&&x.n!=='White Rice'&&x.n!=='Veg Pulao').map(x=>x.n))}</td><td class="n pq2"><b>${o.guests}</b></td></tr>`).join('');
+ const rows=d.l.map((o,i)=>`<tr><td class="n">${i+1}</td><td class="pt"><b>${esc(ft(o.time))}</b></td><td>${whoOf(o)}</td><td>${curryOf(o)}</td><td>${riceOf(o)}</td><td class="n pq2"><b>${o.guests}</b></td></tr>`).join('');
  return head+`<h3 class="psec">What to cook (total quantity)</h3><div class="pcols">${cook||'<p>Nothing to prepare.</p>'}</div>
  <h3 class="psec">Orders by time</h3><table class="xs pord"><thead><tr><th>#</th><th>Time</th><th>Name, place &amp; cell</th><th>Kurma / Vankaya curry</th><th>Other rice</th><th>Qty</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td colspan="5">Total</td><td class="n">${d.guests}</td></tr></tfoot></table></div>`}
 const sheetHtml=()=>shMode==='prep'?prepHtml():fullHtml();
@@ -488,7 +491,7 @@ const otherItems=o=>{const e=exOf(o),x=exParts(e).map(esc).join(', '),t=trText(e
 function rh(){const d=selDate;const l=S.orders.filter(o=>o.date===d).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
  $('hsum').textContent=`${fd(d)} · ${l.length} ${l.length===1?'order':'orders'} · ${l.reduce((s,o)=>s+o.guests,0)} total quantity`;
  const th='style="padding:10px;text-align:left"';
- $('hlist').innerHTML=l.length?`<div class="card" style="padding:0;overflow-x:auto"><table style="width:100%;border-collapse:collapse"><thead><tr class="mut"><th ${th}>#</th><th ${th}>Name</th><th ${th}>Cell</th><th ${th}>Quantity</th><th ${th}>Other items</th><th ${th}>Area</th></tr></thead><tbody>${l.map((o,i)=>`<tr onclick="openOrder('${o.id}')" style="border-top:1px solid var(--line);cursor:pointer"><td style="padding:10px">${i+1}</td><td style="padding:10px"><b>${esc(o.name)}</b><div class="mut">${ft(o.time)}</div></td><td style="padding:10px"><a href="tel:${esc(o.phone)}" onclick="event.stopPropagation()" style="color:inherit">${esc(o.phone)}</a></td><td class="num" style="padding:10px">${o.guests}</td><td style="padding:10px;min-width:160px">${otherItems(o)||'<span class="mut">None</span>'}</td><td style="padding:10px">${esc(o.area||o.venue||'—')}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty card">No orders on this date.</div>'}
+ $('hlist').innerHTML=l.length?`<div class="card" style="padding:0;overflow-x:auto"><table class="xs pord hmt"><colgroup><col style="width:5%"><col style="width:14%"><col style="width:33%"><col style="width:19%"><col style="width:16%"><col style="width:13%"></colgroup><thead><tr><th>#</th><th>Time</th><th>Name, place &amp; cell</th><th>Curry</th><th>Other rice</th><th>Qty</th></tr></thead><tbody>${l.map((o,i)=>`<tr onclick="openOrder('${o.id}')" style="cursor:pointer"><td class="n">${i+1}</td><td class="pt"><b>${esc(ft(o.time)).replace(' ','<br>')}</b></td><td>${whoOf(o)}</td><td>${curryOf(o)}</td><td>${riceOf(o)}</td><td class="n pq2"><b>${o.guests}</b></td></tr>`).join('')}</tbody><tfoot><tr><td colspan="5">Total</td><td class="n">${l.reduce((t,o)=>t+o.guests,0)}</td></tr></tfoot></table></div>`:'<div class="empty card">No orders on this date.</div>'}
 let kt='cat',kf='due';
 const paysOf=o=>o.pays||(o.paid>0?[{id:'P0',date:String(o.booked||'').slice(0,10)||day(0),amt:o.paid,note:'Advance'}]:[]);
 function migrateOrders(){let ch=false;
