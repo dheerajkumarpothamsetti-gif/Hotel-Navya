@@ -280,7 +280,7 @@ dialog,dialog.full{border-top:3px solid var(--gold)}
 <script>
 const MENU={
 'Rice':['Veg Pulao','Mushroom Rice','Paneer Rice','Bagara Rice','Panasakaya Biryani','Karivepaku Rice','Pudina Rice','Jeera Rice','Kaju Rice','Coconut Rice','Kothimeera Rice'],
-'Curries & Main Course':['Gutthi Vankaya','Veg Kurma','Paneer Curry','Mushroom Curry','Raita','Perugu Chutney','White Rice','Tomato Pappu','Aaku Kura Pappu','Tomato Rasam','Ulava Rasam','Miriyala Rasam','Pappu Rasam','Sambar','Perugu (Curd)'],
+'Curries & Main Course':['Gutthi Vankaya Curry','Veg Kurma','Paneer Curry','Mushroom Curry','Raita','Perugu Chutney','White Rice','Tomato Pappu','Aaku Kura Pappu','Tomato Rasam','Ulava Rasam','Miriyala Rasam','Pappu Rasam','Sambar','Perugu (Curd)'],
 'Chutneys':['Pudina Chutney','Gongura Chutney','Mullangi Chutney','Beerakaya Chutney','Tomato Chutney','Kothimeera Chutney'],
 'Add-ons':['Masala Vada','Vadiyalu','Banana','Sweet Paan','Ice Cream','Plates','Water Bottle (½ Ltr)'],
 'Live Counters & Tiffins':['Live Puri','Live Dosa Counter','Plain Dosa','Onion Dosa','Podi Dosa','Masala Dosa','Ghee Dosa','Kaju Idly','Ragi Idly','Rava Idly','Plain Pongal','Ghee Kaju Pongal','Plain Upma','Special Upma (With Ghee & Kaju)','Uddina Vada','Coconut Chutney','Kaaram Chutney'],
@@ -489,7 +489,7 @@ const paysOf=o=>o.pays||(o.paid>0?[{id:'P0',date:String(o.booked||'').slice(0,10
 function migrateOrders(){let ch=false;
  const n0=S.tx.length;S.tx=S.tx.filter(t=>!t.orderId);if(S.tx.length!==n0)ch=true;
  const keep=new Set(S.tx.map(t=>t.phone)),c0=S.cust.length;S.cust=S.cust.filter(c=>c.company||keep.has(c.phone));if(S.cust.length!==c0)ch=true;
- S.orders.forEach(o=>{if(!o.pays&&o.paid>0){o.pays=paysOf(o);ch=true}});return ch}
+ S.orders.forEach(o=>{if(!o.pays&&o.paid>0){o.pays=paysOf(o);ch=true}(o.items||[]).forEach(i=>{if(i&&i.n==='Gutthi Vankaya'){i.n='Gutthi Vankaya Curry';ch=true}})});return ch}
 function rk(){
  document.querySelectorAll('#ktabs button').forEach(b=>b.classList.toggle('on',b.dataset.k===kt));
  $('kreg-top').classList.toggle('hide',kt!=='reg');$('kcat-top').classList.toggle('hide',kt!=='cat');
@@ -549,7 +549,7 @@ function ledger(p){
  ld.showModal();
 }
 
-let P4=['Veg Pulao','Gutthi Vankaya','Raita','White Rice','Tomato Pappu','Tomato Rasam','Sambar','Perugu (Curd)','Gongura Chutney','Masala Vada','Vadiyalu'];
+let P4=['Veg Pulao','Gutthi Vankaya Curry','Raita','White Rice','Tomato Pappu','Tomato Rasam','Sambar','Perugu (Curd)','Gongura Chutney','Masala Vada','Vadiyalu'];
 let P1=['White Rice','Tomato Pappu','Tomato Rasam','Veg Fry','Perugu (Curd)','Gongura Chutney','Vadiyalu','Masala Vada'];
 const PV=2;
 let P2=['Chicken Biryani','Chicken Curry','Chicken 65','White Rice','Sambar','Tomato Rasam','Raita','Perugu (Curd)','Plates','Water Bottle (½ Ltr)'];
@@ -561,6 +561,10 @@ const putP=()=>{try{localStorage.setItem('navya_presets2',JSON.stringify({P1,P2,
 try{const p=JSON.parse(localStorage.getItem('navya_presets2'));if(p&&p.P1&&p.P2&&p.P3){P2=fixList(p.P2);P3=fixList(p.P3);if(p.v>=PV){P1=fixList(p.P1);P4=fixList(p.P4||P4)}else{P4=fixList(p.P1)}PM=p.mig||0;mig1();putP()}}catch(e){}
 const SECS_has=n=>Object.keys(MENU).some(k=>MENU[k].includes(n));
 function migrateData(){let ch=false;
+ /* renamed dishes: old name -> new name (menu, standard menus and saved orders) */
+ const RN={'Gutthi Vankaya':'Gutthi Vankaya Curry'},rn=l=>l.map(n=>RN[n]||n),sm=(a,b)=>a.join('|')===b.join('|');
+ for(const k of Object.keys(MENU)){const a=rn(MENU[k]);if(!sm(a,MENU[k])){MENU[k]=a;ch=true}}
+ for(const q of['P1','P2','P3','P4']){const cur=q==='P1'?P1:q==='P2'?P2:q==='P3'?P3:P4,a=rn(cur);if(!sm(a,cur)){if(q==='P1')P1=a;else if(q==='P2')P2=a;else if(q==='P3')P3=a;else P4=a;ch=true}}
  for(const k of Object.keys(MENU)){const a=[...new Set(MENU[k].flatMap(n=>SPLIT[n]||[n]))];if(JSON.stringify(a)!==JSON.stringify(MENU[k])){MENU[k]=a;ch=true}}
  const a1=fixList(P1),a2=fixList(P2),a3=fixList(P3),a4=fixList(P4);
  if(JSON.stringify([a1,a2,a3,a4])!==JSON.stringify([P1,P2,P3,P4])){P1=a1;P2=a2;P3=a3;P4=a4;ch=true}
