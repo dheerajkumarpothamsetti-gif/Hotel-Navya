@@ -405,7 +405,11 @@ const exOf=o=>{if(o.extras)return{...exNew(),...o.extras};const e=exNew();(o.ite
 function exParts(e){const a=[];if(e.plates)a.push('Plates');if(e.water)a.push('Water');if(e.ice)a.push('Ice cream'+(e.iceF?' ('+e.iceF+')':''));if(e.banana)a.push('Banana');if(e.killi)a.push('Killi');if(e.sweet)a.push('Sweet'+(e.sweetT?' ('+e.sweetT+')':''));return a}
 const trText=e=>e.tr==='deliver'?'Yes':e.tr==='pickup'?'No':'';
 const exPlain=o=>{const e=exOf(o);return[...exParts(e),trText(e)?'Transport: '+trText(e):''].filter(Boolean).join(', ')};
-function absorbEx(){const n=sel.length;sel=sel.filter(x=>{const k=EXN[x.n];if(k){ex[k]=true;return false}return true});if(sel.length!==n)rm()}
+let swAuto='';
+function absorbEx(){const n=sel.length;sel=sel.filter(x=>{const k=EXN[x.n];if(k){ex[k]=true;return false}return true});if(sel.length!==n)rm();
+ const sw=sel.filter(x=>x.s==='Sweets & Beverages'&&!['Tea','Coffee'].includes(x.n)).map(x=>x.n).join(', ');
+ if(sw){if(!ex.sweetT.trim()||ex.sweetT===swAuto){ex.sweet=true;ex.sweetT=sw;swAuto=sw}else ex.sweet=true}
+ else if(swAuto&&ex.sweetT===swAuto){ex.sweet=false;ex.sweetT='';swAuto=''}}
 function exTog(k){ex[k]=!ex[k];renderEx()}
 function renderEx(){const b=(k,l)=>`<button type="button" class="${ex[k]?'on':''}" onclick="exTog('${k}')">${ex[k]?'✓ ':''}${l}</button>`;
  $('o-ex').innerHTML=`<div class="seg" style="margin-top:6px">${b('plates','Plates')}${b('water','Water')}${b('banana','Banana')}${b('killi','Killi')}</div>
@@ -431,7 +435,7 @@ function openOrder(id){
  $('o-date').value=o?o.date:selDate;$('o-time').value=o?o.time:'12:30';
  $('o-slot').value=o?o.slot:'Lunch';$('o-guests').value=o?o.guests:100;$('o-venue').value=o?o.venue:'';$('o-area').value=o?(o.area||''):'';
  $('o-total').value=o?o.total:'';$('o-paid').value=o?o.paid:'';$('o-notes').value=o?o.notes:'';$('o-q').value='';
- sel=o?o.items.map(i=>({...i})):[];ex=o?exOf(o):exNew();bal();segSync();rm();ostep=1;goStep(1);od.showModal();
+ sel=o?o.items.map(i=>({...i})):[];ex=o?exOf(o):exNew();swAuto="";bal();segSync();rm();ostep=1;goStep(1);od.showModal();
 }
 function rm(){
  const q=($('o-q')&&$('o-q').value||'').trim().toLowerCase();
