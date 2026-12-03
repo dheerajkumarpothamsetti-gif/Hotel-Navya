@@ -284,7 +284,7 @@ const MENU={
 'Curries & Main Course':['Gutthi Vankaya Curry','Veg Kurma','Paneer Curry','Mushroom Curry','Raita','Perugu Chutney','White Rice','Tomato Pappu','Aaku Kura Pappu','Tomato Rasam','Ulava Rasam','Miriyala Rasam','Pappu Rasam','Sambar','Perugu (Curd)'],
 'Chutneys':['Pudina Chutney','Gongura Chutney','Mullangi Chutney','Beerakaya Chutney','Tomato Chutney','Kothimeera Chutney'],
 'Add-ons':['Masala Vada','Vadiyalu','Banana','Sweet Paan','Ice Cream','Plates','Water Bottle (½ Ltr)'],
-'Live Counters & Tiffins':['Live Puri','Live Dosa Counter','Plain Idly','Palli Chutney','Plain Dosa','Onion Dosa','Podi Dosa','Masala Dosa','Ghee Dosa','Kaju Idly','Ragi Idly','Rava Idly','Plain Pongal','Ghee Kaju Pongal','Plain Upma','Special Upma (With Ghee & Kaju)','Uddina Vada','Coconut Chutney','Kaaram Chutney'],
+'Live Counters & Tiffins':['Live Puri','Live Dosa Counter','Plain Idly','Palli Chutney','Plain Dosa','Onion Dosa','Podi Dosa','Masala Dosa','Ghee Dosa','Kaju Idly','Ragi Idly','Rava Idly','Plain Pongal','Ghee Kaju Pongal','Plain Upma','Special Upma (With Ghee & Kaju)','Uddi Vada','Coconut Chutney','Kaaram Chutney'],
 'Non-Veg':['Chicken Biryani','Mutton Biryani','Egg Biryani','Chicken Curry','Mutton Curry','Egg Curry','Fish Curry','Chicken 65','Chicken Fry','Fish Fry','Prawn Fry','Apollo Fish'],
 'Sweets & Beverages':['Laddu','Badusha','Jangree','Bellam Poli (Coconut)','Bellam Poli (Channa Dal)','Dry Jamun','Kova Jangree','Kova Sweet','Paayasam','Double Ka Meetha (Bread Halwa)','Special Fruit Kesari','Carrot Halwa','Tea','Coffee']};
 const ALIAS={'Double Ka Meetha':'Double Ka Meetha (Bread Halwa)','Special Upma':'Special Upma (With Ghee & Kaju)','Plates + Water Bottle':'Plates + Water Bottle (½ Ltr)','Plates + Water Bottle (1 Ltr)':'Plates + Water Bottle (½ Ltr)','Idly':'Kaju Idly'};
@@ -444,7 +444,7 @@ function rm(){
  $('sel').innerHTML=sel.length?`<div style="margin:6px 0 0">${sel.map((x,i)=>`<div style="padding:5px 0;border-bottom:1px solid var(--line)"><span style="display:flex;align-items:center;gap:8px"><b class="snum">${i+1}.</b>${(v=>v.length>1?`<select class="dsel" onchange="swapDish(${i},this.value)" aria-label="Change dish">${v.map(o=>`<option ${o===x.n?'selected':''}>${esc(o)}</option>`).join('')}</select>`:`<span style="flex:1">${esc(x.n)}</span>`)(variantsOf(x.n))}<button type="button" class="sm" onclick="sel.splice(${i},1);rm()">✕</button></span></div>`).join('')}</div>`:'<span class="mut">None yet. Tap dishes above.</span>'
 }
 /* pappu / rasam / chutney / fry: the dish can be switched to another one of the same kind from a dropdown */
-const CURRYG=['Gutthi Vankaya Curry','Veg Kurma'],TIFG=['Plain Pongal','Ghee Kaju Pongal','Plain Upma','Special Upma (With Ghee & Kaju)'],VADAG=['Uddina Vada','Masala Vada'],TIFFIN_ONLY=['Palli Chutney'];
+const CURRYG=['Gutthi Vankaya Curry','Veg Kurma'],TIFG=['Plain Pongal','Ghee Kaju Pongal','Plain Upma','Special Upma (With Ghee & Kaju)'],VADAG=['Uddi Vada','Masala Vada'],TIFFIN_ONLY=['Palli Chutney'];
 function variantsOf(n){if(CURRYG.includes(n))return CURRYG;if(TIFG.includes(n))return TIFG;if(VADAG.includes(n))return VADAG;if(TIFFIN_ONLY.includes(n))return[];const m=/ (Pappu|Rasam|Chutney|Fry)$/.exec(n);if(!m||secOf(n)==='Non-Veg')return[];const k=m[1];return[...new Set(SECS.filter(c=>c!=='Non-Veg').flatMap(c=>MENU[c]).filter(x=>x.endsWith(' '+k)&&!TIFFIN_ONLY.includes(x)))]}
 function swapDish(i,n){if(!sel[i])return;const dup=sel.findIndex((x,j)=>j!==i&&x.n===n);if(dup>=0)sel.splice(i,1);else sel[i]={n,s:secOf(n)||sel[i].s};rm()}
 function togS(si,i){const sc=SECS[si],n=MENU[sc][i],j=sel.findIndex(x=>x.n===n);j>=0?sel.splice(j,1):sel.push({n,s:sc});rm()}
@@ -497,10 +497,11 @@ function rh(){const d=selDate;const l=S.orders.filter(o=>o.date===d).sort((a,b)=
  $('hlist').innerHTML=l.length?`<div class="card" style="padding:0;overflow-x:auto"><table class="xs pord hmt"><colgroup><col style="width:5%"><col style="width:35%"><col style="width:26%"><col style="width:19%"><col style="width:15%"></colgroup><thead><tr><th>#</th><th>Details</th><th>Curry</th><th>Other rice</th><th>Qty</th></tr></thead><tbody>${l.map((o,i)=>`<tr><td class="n">${i+1}</td><td>${whoOf(o)}</td><td>${curryOf(o)}</td><td>${riceOf(o)}</td><td class="n pq2"><b>${o.guests}</b><br><span class="icnt">(${o.items.length})</span><br><button type="button" class="sm hedit" onclick="openOrder('${o.id}')">Edit</button></td></tr>`).join('')}</tbody><tfoot><tr><td colspan="4">Total</td><td class="n">${l.reduce((t,o)=>t+o.guests,0)}</td></tr></tfoot></table></div>`:'<div class="empty card">No orders on this date.</div>'}
 let kt='cat',kf='due';
 const paysOf=o=>o.pays||(o.paid>0?[{id:'P0',date:String(o.booked||'').slice(0,10)||day(0),amt:o.paid,note:'Advance'}]:[]);
+const RNO={'Gutthi Vankaya':'Gutthi Vankaya Curry','Uddina Vada':'Uddi Vada'};
 function migrateOrders(){let ch=false;
  const n0=S.tx.length;S.tx=S.tx.filter(t=>!t.orderId);if(S.tx.length!==n0)ch=true;
  const keep=new Set(S.tx.map(t=>t.phone)),c0=S.cust.length;S.cust=S.cust.filter(c=>c.company||keep.has(c.phone));if(S.cust.length!==c0)ch=true;
- S.orders.forEach(o=>{if(!o.pays&&o.paid>0){o.pays=paysOf(o);ch=true}(o.items||[]).forEach(i=>{if(i&&i.n==='Gutthi Vankaya'){i.n='Gutthi Vankaya Curry';ch=true}})});return ch}
+ S.orders.forEach(o=>{if(!o.pays&&o.paid>0){o.pays=paysOf(o);ch=true}(o.items||[]).forEach(i=>{const r=i&&RNO[i.n];if(r){i.n=r;ch=true}})});return ch}
 function rk(){
  document.querySelectorAll('#ktabs button').forEach(b=>b.classList.toggle('on',b.dataset.k===kt));
  $('kreg-top').classList.toggle('hide',kt!=='reg');$('kcat-top').classList.toggle('hide',kt!=='cat');
@@ -564,9 +565,9 @@ let P4=['Veg Pulao','Gutthi Vankaya Curry','Raita','White Rice','Tomato Pappu','
 let P1=['White Rice','Tomato Pappu','Tomato Rasam','Veg Fry','Perugu (Curd)','Gongura Chutney','Vadiyalu','Masala Vada'];
 const PV=2;
 let P2=['Chicken Biryani','Chicken Curry','Chicken 65','White Rice','Sambar','Tomato Rasam','Raita','Perugu (Curd)','Plates','Water Bottle (½ Ltr)'];
-let P3=['Plain Idly','Plain Pongal','Uddina Vada','Sambar','Palli Chutney'];
+let P3=['Plain Idly','Plain Pongal','Uddi Vada','Sambar','Palli Chutney'];
 let PM=5;/* one-time menu updates: 1 = Whole veg uses Gutthi Vankaya (not Paneer Curry); 2 = Whole veg has only its dishes; 3 = no Sambar in Whole veg; 4 = Veg Fry added to Whole veg; 5 = new Tiffin menu */
-const mig1=()=>{if(PM<1)P4=P4.map(x=>x==='Paneer Curry'?'Gutthi Vankaya':x);if(PM<2)P4=P4.filter(x=>!['Laddu','Plates','Water Bottle (½ Ltr)'].includes(x));if(PM<3)P4=P4.filter(x=>x!=='Sambar');if(PM<4&&!P4.includes('Veg Fry')){const i=P4.indexOf('Tomato Rasam');P4.splice(i>=0?i+1:P4.length,0,'Veg Fry')}if(PM<5)P3=['Plain Idly','Plain Pongal','Uddina Vada','Sambar','Palli Chutney'];PM=5};
+const mig1=()=>{if(PM<1)P4=P4.map(x=>x==='Paneer Curry'?'Gutthi Vankaya':x);if(PM<2)P4=P4.filter(x=>!['Laddu','Plates','Water Bottle (½ Ltr)'].includes(x));if(PM<3)P4=P4.filter(x=>x!=='Sambar');if(PM<4&&!P4.includes('Veg Fry')){const i=P4.indexOf('Tomato Rasam');P4.splice(i>=0?i+1:P4.length,0,'Veg Fry')}if(PM<5)P3=['Plain Idly','Plain Pongal','Uddi Vada','Sambar','Palli Chutney'];PM=5};
 const D1=[...P1],D2=[...P2],D3=[...P3],D4=[...P4];
 const putP=()=>{try{localStorage.setItem('navya_presets2',JSON.stringify({P1,P2,P3,P4,v:PV,mig:PM}))}catch(e){}};
 try{const p=JSON.parse(localStorage.getItem('navya_presets2'));if(p&&p.P1&&p.P2&&p.P3){P2=fixList(p.P2);P3=fixList(p.P3);if(p.v>=PV){P1=fixList(p.P1);P4=fixList(p.P4||P4)}else{P4=fixList(p.P1)}PM=p.mig||0;mig1();putP()}}catch(e){}
@@ -574,7 +575,7 @@ const FRYS=['Veg Fry','Bendi Fry','Aratikaya Fry','Dondakaya Fry','Beans Fry','C
 const SECS_has=n=>Object.keys(MENU).some(k=>MENU[k].includes(n));
 function migrateData(){let ch=false;
  /* renamed dishes: old name -> new name (menu, standard menus and saved orders) */
- const RN={'Gutthi Vankaya':'Gutthi Vankaya Curry'},rn=l=>l.map(n=>RN[n]||n),sm=(a,b)=>a.join('|')===b.join('|');
+ const RN={'Gutthi Vankaya':'Gutthi Vankaya Curry','Uddina Vada':'Uddi Vada'},rn=l=>l.map(n=>RN[n]||n),sm=(a,b)=>a.join('|')===b.join('|');
  for(const k of Object.keys(MENU)){const a=rn(MENU[k]);if(!sm(a,MENU[k])){MENU[k]=a;ch=true}}
  for(const q of['P1','P2','P3','P4']){const cur=q==='P1'?P1:q==='P2'?P2:q==='P3'?P3:P4,a=rn(cur);if(!sm(a,cur)){if(q==='P1')P1=a;else if(q==='P2')P2=a;else if(q==='P3')P3=a;else P4=a;ch=true}}
  for(const k of Object.keys(MENU)){const a=[...new Set(MENU[k].flatMap(n=>SPLIT[n]||[n]))];if(JSON.stringify(a)!==JSON.stringify(MENU[k])){MENU[k]=a;ch=true}}
