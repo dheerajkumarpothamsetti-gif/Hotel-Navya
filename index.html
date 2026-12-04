@@ -352,7 +352,7 @@ function prepHtml(){const d=sheetData(),sub=`${d.l.length} orders · ${d.guests}
  if(!d.l.length)return head+`<p>No orders on this date.</p></div>`;
  const secs=[...new Set(d.dishes.map(x=>x.sec))];
  const cook=secs.map(s=>`<div class="pcol"><h4>${esc(s)}</h4>${d.dishes.filter(x=>x.sec===s).map(x=>`<div class="pdish"><span class="bx"></span><span class="pn">${esc(x.n)}</span><span class="pq">${x.tot}</span></div>`).join('')}</div>`).join('');
- const rows=d.l.map((o,i)=>`<tr><td class="n">${i+1}</td><td>${whoOf(o)}</td><td>${curryOf(o)}</td><td>${riceOf(o)}</td><td class="n pq2"><b>${o.guests}</b><br><span class="icnt">(${o.items.length})</span></td></tr>`).join('');
+ const rows=d.l.map((o,i)=>`<tr><td class="n">${i+1}</td><td>${whoOf(o)}</td><td>${curryOf(o)}</td><td>${riceOf(o)}</td><td class="n pq2"><b>${o.guests}</b><br><span class="icnt">(${nItems(o)})</span></td></tr>`).join('');
  return head+`<h3 class="psec">What to cook (total quantity)</h3><div class="pcols">${cook||'<p>Nothing to prepare.</p>'}</div>
  <h3 class="psec">Orders by time</h3><table class="xs pord"><thead><tr><th>#</th><th>Details</th><th>Curry, fry, rasam &amp; chutney</th><th>Other rice</th><th>Qty (items)</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td colspan="4">Total</td><td class="n">${d.guests}</td></tr></tfoot></table></div>`}
 const sheetHtml=()=>shMode==='prep'?prepHtml():fullHtml();
@@ -403,6 +403,9 @@ const exNew=()=>({plates:false,water:false,banana:false,killi:false,ice:false,ic
 let ex=exNew();
 const exOf=o=>{if(o.extras)return{...exNew(),...o.extras};const e=exNew();(o.items||[]).forEach(i=>{const k=EXN[i.n];if(k)e[k]=true});return e};
 function exParts(e){const a=[];if(e.plates)a.push('Plates');if(e.water)a.push('Water');if(e.ice)a.push('Ice cream'+(e.iceF?' ('+e.iceF+')':''));if(e.banana)a.push('Banana');if(e.killi)a.push('Killi');if(e.sweet)a.push('Sweet'+(e.sweetT?' ('+e.sweetT+')':''));return a}
+function nItems(o){const e=exOf(o),have=(o.items||[]).map(i=>i.n);let c=have.length;if(e.ice)c++;if(e.banana)c++;if(e.killi)c++;
+ if(e.sweet){const t=(e.sweetT||'').split(/[,\/&+]/).map(x=>x.trim()).filter(Boolean).filter(x=>!have.includes(x));c+=Math.max(t.length,have.some(n=>(MENU['Sweets & Beverages']||[]).includes(n)&&!['Tea','Coffee'].includes(n))&&!t.length?0:t.length||1)}
+ return c}
 const trText=e=>e.tr==='deliver'?'Yes':e.tr==='pickup'?'No':'';
 const exPlain=o=>{const e=exOf(o);return[...exParts(e),trText(e)?'Transport: '+trText(e):''].filter(Boolean).join(', ')};
 let swAuto='';
@@ -498,7 +501,7 @@ const otherItems=o=>{const e=exOf(o),x=exParts(e).map(esc).join(', '),t=trText(e
 function rh(){const d=selDate;const l=S.orders.filter(o=>o.date===d).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
  $('hsum').textContent=`${fd(d)} · ${l.length} ${l.length===1?'order':'orders'} · ${l.reduce((s,o)=>s+o.guests,0)} total quantity`;
  const th='style="padding:10px;text-align:left"';
- $('hlist').innerHTML=l.length?`<div class="card" style="padding:0;overflow-x:auto"><table class="xs pord hmt"><colgroup><col style="width:5%"><col style="width:35%"><col style="width:26%"><col style="width:19%"><col style="width:15%"></colgroup><thead><tr><th>#</th><th>Details</th><th>Curry</th><th>Other rice</th><th>Qty</th></tr></thead><tbody>${l.map((o,i)=>`<tr><td class="n">${i+1}</td><td>${whoOf(o)}</td><td>${curryOf(o)}</td><td>${riceOf(o)}</td><td class="n pq2"><b>${o.guests}</b><br><span class="icnt">(${o.items.length})</span><br><button type="button" class="sm hedit" onclick="openOrder('${o.id}')">Edit</button></td></tr>`).join('')}</tbody><tfoot><tr><td colspan="4">Total</td><td class="n">${l.reduce((t,o)=>t+o.guests,0)}</td></tr></tfoot></table></div>`:'<div class="empty card">No orders on this date.</div>'}
+ $('hlist').innerHTML=l.length?`<div class="card" style="padding:0;overflow-x:auto"><table class="xs pord hmt"><colgroup><col style="width:5%"><col style="width:35%"><col style="width:26%"><col style="width:19%"><col style="width:15%"></colgroup><thead><tr><th>#</th><th>Details</th><th>Curry</th><th>Other rice</th><th>Qty</th></tr></thead><tbody>${l.map((o,i)=>`<tr><td class="n">${i+1}</td><td>${whoOf(o)}</td><td>${curryOf(o)}</td><td>${riceOf(o)}</td><td class="n pq2"><b>${o.guests}</b><br><span class="icnt">(${nItems(o)})</span><br><button type="button" class="sm hedit" onclick="openOrder('${o.id}')">Edit</button></td></tr>`).join('')}</tbody><tfoot><tr><td colspan="4">Total</td><td class="n">${l.reduce((t,o)=>t+o.guests,0)}</td></tr></tfoot></table></div>`:'<div class="empty card">No orders on this date.</div>'}
 let kt='cat',kf='due';
 const paysOf=o=>o.pays||(o.paid>0?[{id:'P0',date:String(o.booked||'').slice(0,10)||day(0),amt:o.paid,note:'Advance'}]:[]);
 const RNO={'Gutthi Vankaya':'Gutthi Vankaya Curry','Uddina Vada':'Uddi Vada'};
